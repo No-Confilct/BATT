@@ -1,7 +1,9 @@
+import PerfomanceInfoPage from "./pages/PerfomanceInfoPage";
+
 function App() {
   return (
     <div>
-      <h1>Hello World!</h1>
+      <PerfomanceInfoPage />
     </div>
   );
 }
