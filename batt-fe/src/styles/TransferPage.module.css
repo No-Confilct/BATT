@@ -1,0 +1,8 @@
+.pageContainer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}

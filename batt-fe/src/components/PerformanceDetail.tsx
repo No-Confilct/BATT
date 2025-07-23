@@ -61,10 +61,10 @@ export default function BasicTabs() {
           textColor="inherit"
           sx={{
             "& .MuiTabs-indicator": {
-              backgroundColor: "black", // 하단 인디케이터 색상
+              backgroundColor: "black",
             },
             "& .MuiTab-root.Mui-selected": {
-              color: "black", // 선택된 탭의 텍스트 색상
+              color: "black",
               fontWeight: "bold",
             },
           }}

@@ -1,11 +1,7 @@
-import PerfomanceInfoPage from "./pages/PerfomanceInfoPage";
+import "./app/globals.css";
 
 function App() {
-  return (
-    <div>
-      <PerfomanceInfoPage />
-    </div>
-  );
+  return <div className="App">Hello World!</div>;
 }
 
 export default App;

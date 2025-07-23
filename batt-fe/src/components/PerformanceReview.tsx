@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "../styles/PerformanceReview.module.css";
-import Modal from "./Modal";
+import ReviewModal from "./ReviewModal";
 import Star from "@mui/icons-material/Star";
 import StarBorder from "@mui/icons-material/StarBorder";
 import StarHalf from "@mui/icons-material/StarHalf";
@@ -170,7 +170,7 @@ const PerformanceReview = () => {
       </div>
 
       {/* 운영규정 모달 */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+      <ReviewModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <h2>게시판 운영 규정</h2>
         <p>
           <strong>제1조 (목적)</strong> 본 규정은 BATT 리뷰 게시판의 건전한 이용
@@ -192,7 +192,7 @@ const PerformanceReview = () => {
           <strong>제3조 (이용자 제재)</strong> 규정을 반복적으로 위반하는
           이용자는 경고 없이 게시판 이용 권한이 영구적으로 제한될 수 있습니다.
         </p>
-      </Modal>
+      </ReviewModal>
     </div>
   );
 };

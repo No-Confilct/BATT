@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "../styles/PerformanceInfoPage.module.css";
 import PerformanceInfo from "../components/PerformanceInfo";
 import BookingCalendar from "../components/BookingCalendar";
