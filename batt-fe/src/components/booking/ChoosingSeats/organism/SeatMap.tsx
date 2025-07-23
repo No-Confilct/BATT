@@ -6,7 +6,7 @@ const sampeleSeats = [
   { id: 3, x: 90, y: 10, seatClass: 'R' },
   { id: 4, x: 130, y: 10, seatClass: 'S' },
 ]
-type Props = {
+interface Props {
     selectedSeats: number[]
     setSelectedSeats: React.Dispatch<React.SetStateAction<number[]>>
 }

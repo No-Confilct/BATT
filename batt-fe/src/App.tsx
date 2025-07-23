@@ -1,11 +1,11 @@
-import { CssBaseline, GlobalStyles } from '@mui/material';
-import BookingPage from './pages/BookingPage.tsx';
+import { CssBaseline } from "@mui/material";
+import BookingPage from "./pages/BookingPage.tsx";
 
 function App() {
   return (
     <>
-    <CssBaseline />
-    {/* <GlobalStyles
+      <CssBaseline />
+      {/* <GlobalStyles
     styles={{
       '*': {
         boxSizing: 'border-box',
@@ -14,9 +14,9 @@ function App() {
       },
     }}
     /> */}
-    <div>
-      <BookingPage />
-    </div>
+      <div>
+        <BookingPage />
+      </div>
     </>
   );
 }
