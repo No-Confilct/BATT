@@ -1,5 +1,11 @@
 {
-  "data" : [
+  "pageInfo": {
+    "totalElements": 100,
+    "totalPages": 10,
+    "currentPage": 1,
+    "pageSize": 10
+  },
+  "data": [
     {
       "id": 1,
       "title": "(인기순)뮤지컬 <레미제라블>",
@@ -95,7 +101,7 @@
       "title": "뮤지컬 <레미제라블>",
       "venueName": "예술의전당 오페라극장",
       "posterImageUrl": "https://cdn.example.com/poster/lesmis.jpg",
-      "status": "OPEN",
+      "status": "SCHEDULE",
       "bookingOpenDate": "2025-07-17T18:00:00",
       "performanceStartDate": "2025-08-01",
       "performanceEndDate": "2025-09-15"
@@ -105,7 +111,7 @@
       "title": "연극 <오이디푸스>",
       "venueName": "국립극장 해오름극장",
       "posterImageUrl": "https://cdn.example.com/poster/oedipus.jpg",
-      "status": "OPEN",
+      "status": "SCHEDULE",
       "bookingOpenDate": "2025-07-17T18:00:00",
       "performanceStartDate": "2025-07-20",
       "performanceEndDate": "2025-08-10"
@@ -115,10 +121,10 @@
       "title": "뮤지컬 <멤피스>",
       "venueName": "충무아트센터 대극장",
       "posterImageUrl": "http://example.com/poster/memphis.jpg",
-      "status": "OPEN",
+      "status": "SCHEDULE",
       "bookingOpenDate": "2025-07-17T18:00:00",
       "performanceStartDate": "2025-06-17",
       "performanceEndDate": "2025-09-21"
     }
-    ]
+  ]
 }

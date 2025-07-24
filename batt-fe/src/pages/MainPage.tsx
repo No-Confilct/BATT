@@ -5,8 +5,11 @@ import SortSelector from "../components/SortSelector";
 import axios from "axios";
 import type { Performance } from "../types/Performance";
 import { AspectRatio } from "@mui/joy";
+import { Pagination } from "@mui/material";
 
 const MainPage = () => {
+	const [totalPages, setTotalPages] = useState<number>(1);
+	const [currentPage, setCurrentPage] = useState<number>(1);
 	const [performances, setPerformances] = useState<Performance[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [selectedStandard, setSelectedStandard] = useState<string>("rating_desc")
@@ -18,6 +21,8 @@ const MainPage = () => {
 				// const response = await axios.get(`/api/performances/${selectedStandard}?page=${page}&limit=12`);				
 				const response = await fetch(`/data/${selectedStandard}.json`);
 				const data = await response.json();
+				setTotalPages(data.pageInfo.totalPages);
+				setCurrentPage(data.pageInfo.currentPage);
 				setPerformances(data.data);
 			} catch (error) {
 				console.error("공연 정보를 불러오는 데 실패했습니다.", error);
@@ -55,7 +60,9 @@ const MainPage = () => {
 
 			<SortSelector onSelectChange={setSelectedStandard} />
 			{isLoading ? <p>loading...</p> : <MainPerformanceList performances={performances} />}
-
+				<Pagination count={totalPages} size="large" defaultPage={currentPage}>
+					
+				</Pagination>
 		</Box>
 	)
 }

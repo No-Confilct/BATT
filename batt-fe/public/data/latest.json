@@ -1,5 +1,11 @@
 {
-  "data" : [
+  "pageInfo": {
+    "totalElements": 100,
+    "totalPages": 10,
+    "currentPage": 1,
+    "pageSize": 10
+  },
+  "data": [
     {
       "id": 1,
       "title": "(최신순)뮤지컬 <레미제라블>",
@@ -120,5 +126,5 @@
       "performanceStartDate": "2025-06-17",
       "performanceEndDate": "2025-09-21"
     }
-    ]
+  ]
 }
