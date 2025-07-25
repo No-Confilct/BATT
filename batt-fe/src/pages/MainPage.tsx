@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
-import MainPerformanceList from "../components/MainPerformanceList";
+import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
 import axios from "axios";
 import type { Performance } from "../types/Performance";
 import { AspectRatio } from "@mui/joy";
-import { Pagination } from "@mui/material";
+import PaginationComponent from "../components/PaginationComponent";
+
+const pageLimit: number = 12;
 
 const MainPage = () => {
 	const [totalPages, setTotalPages] = useState<number>(1);
-	const [currentPage, setCurrentPage] = useState<number>(1);
+	const [page, setPage] = useState<number>(1);
 	const [performances, setPerformances] = useState<Performance[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [selectedStandard, setSelectedStandard] = useState<string>("rating_desc")
@@ -17,12 +19,10 @@ const MainPage = () => {
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
-				// status=OPEN or status=SCHEDULE인 공연을 {page}의 limit=12개.
-				// const response = await axios.get(`/api/performances/${selectedStandard}?page=${page}&limit=12`);				
+				// const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);				
 				const response = await fetch(`/data/${selectedStandard}.json`);
 				const data = await response.json();
 				setTotalPages(data.pageInfo.totalPages);
-				setCurrentPage(data.pageInfo.currentPage);
 				setPerformances(data.data);
 			} catch (error) {
 				console.error("공연 정보를 불러오는 데 실패했습니다.", error);
@@ -31,7 +31,7 @@ const MainPage = () => {
 			};
 		};
 		fetchData();
-	}, [selectedStandard]);
+	}, [selectedStandard, page]);
 
 	return (
 		<Box
@@ -42,27 +42,24 @@ const MainPage = () => {
 			}}
 		>
 			<Box>
-			<AspectRatio
-				sx={{ 
-					width: "1440px",
-					mb: "30px"
-				}}
-				maxHeight="468px"
-				// objectFit="contain"
+				<AspectRatio
+					sx={{
+						width: "1440px",
+						mb: "30px"
+					}}
+					maxHeight="468px"
 				>
-				<img
-					src="/src/assets/advs.png"
-					alt="default image"
-				/>
-			</AspectRatio>
+					<img
+						src="/src/assets/advs.png"
+						alt="default image"
+					/>
+				</AspectRatio>
 
 			</Box>
 
-			<SortSelector onSelectChange={setSelectedStandard} />
+			<SortSelector setSelectedStandard={setSelectedStandard} setPage={setPage} />
 			{isLoading ? <p>loading...</p> : <MainPerformanceList performances={performances} />}
-				<Pagination count={totalPages} size="large" defaultPage={currentPage}>
-					
-				</Pagination>
+			<PaginationComponent totalPages={totalPages} setPage={setPage} currentPage={page} />
 		</Box>
 	)
 }

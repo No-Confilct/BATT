@@ -1,24 +1,25 @@
 import { useEffect, useState } from "react";
-import TransferPerformanceList from "../components/TransferPerformanceList";
-import type { Performance } from "../types/Performance";
+import TransferPerformanceList from "../components/transferPerformanceList/TransferPerformanceList";
+import type { Performance, TransferPerformance } from "../types/Performance";
 import { Box } from "@mui/joy";
-import { Pagination } from "@mui/material";
+import PaginationComponent from "../components/PaginationComponent";
+
+const pageLimit: number = 10;
 
 
 const TransferPerformancePage = () => {
   const [totalPages, setTotalPages] = useState<number>(1);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [performances, setPerformances] = useState<Performance[]>([]);
+  const [page, setPage] = useState<number>(1);
+  const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // const response = await axios.get(`/api/v1/performances/transfers`);				
+				// const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);				
         const response = await fetch(`/data/transfer_performance.json`);
         const data = await response.json();
         setTotalPages(data.pageInfo.totalPages);
-        setCurrentPage(data.pageInfo.currentPage);
         setPerformances(data.performances);
       } catch (error) {
         console.error("공연 정보를 불러오는 데 실패했습니다.", error);
@@ -27,7 +28,7 @@ const TransferPerformancePage = () => {
       };
     };
     fetchData();
-  }, []);
+  }, [page]);
 
   return (
     <Box
@@ -40,9 +41,7 @@ const TransferPerformancePage = () => {
       <Box>
       </Box>
       {isLoading ? <p>loading...</p> : <TransferPerformanceList performances={performances} />}
-      <Pagination count={totalPages} size="large" defaultPage={currentPage}>
-
-      </Pagination>
+			<PaginationComponent totalPages={totalPages} setPage={setPage} currentPage={page} />
 
     </Box>
   );

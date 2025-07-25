@@ -1,5 +1,5 @@
 import { Box } from "@mui/joy";
-import React, { useState } from "react";
+import React from "react";
 import Select from '@mui/joy/Select';
 import Option from '@mui/joy/Option';
 
@@ -17,18 +17,20 @@ const sortStandards: standard[] = [
 
 
 interface Props {
-  onSelectChange: (value: string) => void;
+  setSelectedStandard: React.Dispatch<React.SetStateAction<string>>;
+  setPage: React.Dispatch<React.SetStateAction<number>>;
 };
 
 
-const SortSelector = ({ onSelectChange }: Props) => {
+const SortSelector:React.FC<Props> = ({ setSelectedStandard, setPage }) => {
 
   const handleChange = (
     event: any,
     newValue: string | null,
   ) => {
     if (newValue !== null) {
-      onSelectChange(newValue)
+      setSelectedStandard(newValue)
+      setPage(1)
     }
   }
 

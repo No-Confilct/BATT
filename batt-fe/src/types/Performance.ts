@@ -9,3 +9,6 @@ export type Performance = {
     performanceEndDate: string;
 }
 
+export type TransferPerformance = Performance & {
+  transferTicketCount: number;
+};
