@@ -2,8 +2,8 @@ package ssafy.batt.domain.schedule;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.schedule.Status.SCHEDULED;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
@@ -44,16 +44,16 @@ public class PerformanceSchedule extends BaseEntity {
   private Integer availableSeat;
 
   @Enumerated(STRING)
-  private Status status = Status.SCHEDULED;
+  private Status status = SCHEDULED;
 
   private LocalDateTime performanceStartDate;
 
   private LocalDateTime performanceEndDate;
 
-  @OneToMany(mappedBy = "performanceSchedule", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "performanceSchedule")
   private final List<Seat> seats = new ArrayList<>();
 
-  @OneToMany(mappedBy = "performanceSchedule", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "performanceSchedule")
   private final List<Booking> bookings = new ArrayList<>();
 
 }

@@ -3,7 +3,6 @@ package ssafy.batt.domain.payment;
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -45,7 +44,7 @@ public class Payment extends BaseEntity {
   @Enumerated(STRING)
   private Status status = Status.PENDING;
 
-  @OneToMany(mappedBy = "payment", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "payment")
   private final List<Refund> refunds = new ArrayList<>();
 
 }

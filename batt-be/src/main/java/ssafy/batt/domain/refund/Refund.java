@@ -2,6 +2,7 @@ package ssafy.batt.domain.refund;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.refund.Status.PENDING;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -35,6 +36,6 @@ public class Refund extends BaseEntity {
   private String reason;
 
   @Enumerated(STRING)
-  private Status status = Status.PENDING;
+  private Status status = PENDING;
 
 }

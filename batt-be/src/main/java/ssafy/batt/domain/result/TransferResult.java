@@ -2,6 +2,7 @@ package ssafy.batt.domain.result;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.result.Status.COMPLETED;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -39,6 +40,6 @@ public class TransferResult extends BaseEntity {
   private Integer sellerRewardCoin;
 
   @Enumerated(STRING)
-  private Status status = Status.COMPLETED;
+  private Status status = COMPLETED;
 
 }

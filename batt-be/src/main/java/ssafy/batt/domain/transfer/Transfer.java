@@ -2,8 +2,8 @@ package ssafy.batt.domain.transfer;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.transfer.Status.*;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
@@ -49,15 +49,15 @@ public class Transfer extends BaseEntity {
   private LocalDateTime auctionEndDate;
 
   @Enumerated(STRING)
-  private Status status = Status.ACTIVE;
+  private Status status = ACTIVE;
 
-  @OneToMany(mappedBy = "transferAuction", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "transferAuction")
   private List<Bid> bids = new ArrayList<>();
 
-  @OneToMany(mappedBy = "transferAuction", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "transferAuction")
   private List<Deposit> deposits = new ArrayList<>();
 
-  @OneToOne(mappedBy = "transferAuction", cascade = CascadeType.ALL)
+  @OneToOne(mappedBy = "transferAuction")
   private TransferResult transferResult;
 
 }

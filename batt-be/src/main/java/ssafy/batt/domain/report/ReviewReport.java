@@ -2,6 +2,7 @@ package ssafy.batt.domain.report;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.report.Status.PENDING;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -39,9 +40,6 @@ public class ReviewReport extends BaseEntity {
   private String reportContent;
 
   @Enumerated(STRING)
-  private Status status = Status.PENDING;
+  private Status status = PENDING;
 
-  public enum Status {
-    PENDING, PROCESSED, REJECTED
-  }
 }

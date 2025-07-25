@@ -35,9 +35,4 @@ public class AdminActionLog extends BaseEntity {
   private TargetType targetType;
 
   private String description;
-
-
-  public enum TargetType {
-    REVIEW, PERFORMANCE, USER
-  }
 }

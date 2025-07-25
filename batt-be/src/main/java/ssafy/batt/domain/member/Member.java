@@ -2,8 +2,8 @@ package ssafy.batt.domain.member;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.member.Role.USER;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -61,24 +61,24 @@ public class Member extends BaseEntity {
   private LocalDateTime deletedAt;
 
   @Enumerated(STRING)
-  private Role role = Role.USER;
+  private Role role = USER;
 
-  @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "member")
   private final List<Booking> bookings = new ArrayList<>();
 
-  @OneToMany(mappedBy = "seller", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "seller")
   private final List<Transfer> transfers = new ArrayList<>();
 
-  @OneToMany(mappedBy = "bidder", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "bidder")
   private final List<Bid> bids = new ArrayList<>();
 
-  @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "member")
   private final List<Deposit> deposits = new ArrayList<>();
 
-  @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "member")
   private final List<Coin> coinTransactions = new ArrayList<>();
 
-  @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "member")
   private final List<Review> reviews = new ArrayList<>();
 
 }

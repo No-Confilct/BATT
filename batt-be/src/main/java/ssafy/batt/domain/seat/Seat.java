@@ -2,8 +2,8 @@ package ssafy.batt.domain.seat;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.seat.Status.AVAILABLE;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -43,9 +43,9 @@ public class Seat extends BaseEntity {
   private Integer price;
 
   @Enumerated(STRING)
-  private Status status = Status.AVAILABLE;
+  private Status status = AVAILABLE;
 
-  @OneToMany(mappedBy = "seat", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "seat")
   private final List<BookingSeat> bookingSeats = new ArrayList<>();
 
 }

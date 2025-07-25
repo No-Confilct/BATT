@@ -2,6 +2,7 @@ package ssafy.batt.domain.deposit;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.deposit.Status.DEPOSITED;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -37,11 +38,8 @@ public class Deposit extends BaseEntity {
   private Integer depositAmount;
 
   @Enumerated(STRING)
-  private Status status = Status.DEPOSITED;
+  private Status status = DEPOSITED;
 
   private LocalDateTime refundDate;
 
-  public enum Status {
-    DEPOSITED, REFUNDED, USED
-  }
 }

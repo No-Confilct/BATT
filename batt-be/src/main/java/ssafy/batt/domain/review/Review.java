@@ -2,7 +2,6 @@ package ssafy.batt.domain.review;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -47,6 +46,6 @@ public class Review extends BaseEntity {
   @Column(columnDefinition = "TEXT")
   private String content;
 
-  @OneToMany(mappedBy = "review", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "review")
   private List<ReviewReport> reports = new ArrayList<>();
 }

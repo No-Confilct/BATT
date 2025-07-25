@@ -2,8 +2,8 @@ package ssafy.batt.domain.booking;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.domain.booking.Status.PENDING;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -51,7 +51,7 @@ public class Booking extends BaseEntity {
   private Integer totalAmount;
 
   @Enumerated(STRING)
-  private Status status = Status.PENDING;
+  private Status status = PENDING;
 
   @Enumerated(STRING)
   private PaymentMethod paymentMethod;
@@ -62,16 +62,16 @@ public class Booking extends BaseEntity {
 
   private Integer cancellationFee;
 
-  @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "booking")
   private final List<BookingSeat> bookingSeats = new ArrayList<>();
 
-  @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "booking")
   private final List<Payment> payments = new ArrayList<>();
 
-  @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "booking")
   private final List<Transfer> transfers = new ArrayList<>();
 
-  @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "booking")
   private final List<Review> reviews = new ArrayList<>();
 
 }
