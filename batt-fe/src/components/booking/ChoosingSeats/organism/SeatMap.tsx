@@ -1,38 +1,63 @@
+import { IconButton } from "@mui/joy";
+import type { Seat } from "../../../../types/Seat"
 import SeatItem from "../molecules/SeatItem"
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
+import { useState } from "react";
 
-const sampeleSeats = [
-  { id: 1, x: 10, y: 10, seatClass: 'VIP' },
-  { id: 2, x: 50, y: 10, seatClass: 'R' },
-  { id: 3, x: 90, y: 10, seatClass: 'R' },
-  { id: 4, x: 130, y: 10, seatClass: 'S' },
-]
 interface Props {
-    selectedSeats: number[]
-    setSelectedSeats: React.Dispatch<React.SetStateAction<number[]>>
+  seats: Seat[]
+  selectedSeats: Seat[]
+  setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
 }
+export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Props) {
+  const [scale, setScale] = useState(1)
+  const toggle = (seat: Seat) => {
+    setSelectedSeats((prev) =>
+      prev.find(s => s.id === seat.id) ? prev.filter((s) => s.id !== seat.id) : [...prev, seat])
+  }
+  return (
+    <div>
+      <div
+        style={{
+          width: "100%",
+          height: "500px",
+          overflow: "scroll",
+          scrollbarWidth: "none",
+        }}>
+        <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+          <svg width={800} height={500}>
 
-export default function SeatMap({selectedSeats, setSelectedSeats}: Props) {
-    const toggle = (id: number) => {
-        setSelectedSeats((prev) =>
-        prev.includes(id) ? prev.filter((s) => s!== id) : [...prev, id])
-    }
-    return (
-        <svg width={800} height={600}>
-            {sampeleSeats.map(seat => (
-                <SeatItem
-                    key={seat.id}
-                    id={seat.id}
-                    x={seat.x}
-                    y={seat.y}
-                    seatClass={seat.seatClass}
-                    isSelected={selectedSeats.includes(seat.id)}
-                    onClick={() => {
-                        toggle(seat.id)
-                        console.log(`Seat ${seat.id} clicked`)
-                    }}
-                />
+            {seats.map(seat => (
+              <SeatItem
+                key={seat.id}
+                id={seat.id}
+                x={seat.x + 5}
+                y={seat.y + 5}
+                seatClass={seat.seatClass}
+                isSelected={selectedSeats.some(s => s.id === seat.id)}
+                onClick={() => {
+                  toggle(seat)
+                  console.log(`Seat ${seat.id} clicked`)
+                }}
+              />
             ))}
-
-        </svg>
-    )
+          </svg>
+        </div>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "center",
+        }}>
+        <IconButton aria-label="zoom-in">
+          <AddIcon onClick={() => setScale((prev) => Math.min(prev + 0.2, 3))} />
+        </IconButton>
+        <IconButton aria-label="zoom-out">
+          <RemoveIcon onClick={() => setScale((prev) => Math.max(prev - 0.2, 0.5))} />
+        </IconButton>
+      </div>
+    </div>
+  )
 }

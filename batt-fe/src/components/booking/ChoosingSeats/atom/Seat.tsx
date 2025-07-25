@@ -13,7 +13,6 @@ export default function Seat({
     isSelected,
     fillColor,
 }: Props) {
-    console.log(isSelected)
     return (
         <rect
             x={x}

@@ -1,7 +1,7 @@
 import Seat from "../atom/Seat"
 
 interface Props {
-  id: number
+  id: String
   x: number
   y: number
   seatClass: string
@@ -9,7 +9,6 @@ interface Props {
   onClick: () => void;
 }
 const getColor = (seatClass: string) => {
-  console.log(`Seat class: ${seatClass}`)
   switch (seatClass) {
     case 'VIP':
       return '#BA55D3'; // Purple

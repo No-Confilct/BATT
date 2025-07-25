@@ -1,24 +1,58 @@
+import type { Seat } from "@/types/Seat"
 import SelectedSeatCard from "../molecules/SelectedSeatCard"
-
+import NextButton from "../atom/NextButton"
 interface Props {
-    selectedSeats: number[]
-    onRemoveSeat: (id: number) => void
+  selectedSeats: Seat[]
+  onRemoveSeat: (id: string) => void
 }
 
 export default function SelectedSeatsList({
-    selectedSeats,
-    onRemoveSeat,
+  selectedSeats,
+  onRemoveSeat,
 }: Props) {
-    return (
-        <div>
-            <h3>선택한 좌석 <span>{selectedSeats.length}</span></h3>
-            {selectedSeats.map((seatId) => (
-                <SelectedSeatCard
-                    key={seatId}
-                    seatId={seatId}
-                    onRemove={onRemoveSeat}
-                />
-            ))}
+  return (
+    <div
+    >
+      <div
+        style={{
+          height: "500px"
+        }}
+      >
+        <h3>선택한 좌석 <span>{selectedSeats.length}</span></h3>
+        <div
+          style={{
+            overflowY: "auto"
+          }}
+        >
+          {selectedSeats.map((seat) => (
+            <SelectedSeatCard
+              key={seat.id}
+              seat={seat}
+              onRemove={onRemoveSeat}
+            />
+          ))}
+          {selectedSeats.length === 0 && (
+            <p>선택된 좌석이 없습니다. 좌석을 선택해주세요.</p>
+          )}
         </div>
-    )
+      </div>
+      <div
+        style={{
+          bottom: "0",
+          width: "100%",
+          left: "0",
+          right: "0",
+          padding: "0 20px",
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "center",
+          marginTop: "20px",
+        }}
+      >
+        <NextButton
+          isAble={selectedSeats.length > 0}
+          text="다음" />
+      </div>
+    </div>
+  )
 }
