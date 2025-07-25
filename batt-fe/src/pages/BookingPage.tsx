@@ -5,6 +5,7 @@ import { useState } from "react";
 import SelectedSeatsList from "../components/booking/ChoosingSeats/organism/SelectedSeatsList.tsx";
 import type { Seat } from "../types/Seat.ts";
 import seatData from "@/assets/seats.json"; // Assuming you have a JSON file with seat data
+import CheckInfo from "../components/booking/CheckingInfo/organims/CheckInfo.tsx";
 const seats: Seat[] = (seatData as any[]).map(seat => ({
   ...seat,
   seatClass: seat.seatClass as Seat['seatClass'],
@@ -12,7 +13,7 @@ const seats: Seat[] = (seatData as any[]).map(seat => ({
 
 export default function BookingPage() {
   const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
-  const sampeleSeats: Seat[] = seats
+  // const sampeleSeats: Seat[] = seats
 
   return (
     <Grid
@@ -29,12 +30,12 @@ export default function BookingPage() {
       <Grid
         size={8}
       >
-        {/* <CheckInfo */}
-        <SeatMap
-          seats={sampeleSeats}
+        <CheckInfo />
+        {/* <SeatMap
+          seats={seats}
           selectedSeats={selectedSeats}
           setSelectedSeats={setSelectedSeats}
-        />
+        /> */}
       </Grid>
       <Grid
         size={4}
