@@ -28,12 +28,11 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
 host:
-  backend: ${LOCAL.BACKEND_HOST}
-  frontend: ${LOCAL.FRONTEND_HOST}
+  backend: ${HOST.LOCAL.BACKEND_HOST}
+  frontend: ${HOST.LOCAL.FRONTEND_HOST}
 
 # Logging config
 logging:
   level:
-    org:
-      hibernate:
-        SQL: DEBUG
+    root: INFO
+    org.hibernate.SQL: INFO
