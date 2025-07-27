@@ -7,8 +7,7 @@ CREATE TABLE admin_action_log
     admin_id    BIGINT NOT NULL,
     created_at  TIMESTAMP(6),
     updated_at  TIMESTAMP(6),
-    action_type VARCHAR(255) CHECK (action_type IN
-                                    ('BLOCK_REVIEW', 'CREATE_PERFORMANCE', 'UPDATE_PERFORMANCE')),
+    action_type VARCHAR(255) CHECK (action_type IN ('BLOCK_REVIEW', 'CREATE_PERFORMANCE', 'UPDATE_PERFORMANCE')),
     description VARCHAR(255),
     target_type VARCHAR(255) CHECK (target_type IN ('REVIEW', 'PERFORMANCE', 'USER'))
 );
@@ -37,8 +36,7 @@ CREATE TABLE booking
     booking_number          VARCHAR(255) NOT NULL UNIQUE,
     payment_key             VARCHAR(255),
     payment_method          VARCHAR(255) CHECK (payment_method IN ('TOSS')),
-    status                  VARCHAR(255) CHECK (status IN
-                                                ('PENDING', 'CONFIRMED', 'CANCELLED', 'TRANSFERRED'))
+    status                  VARCHAR(255) CHECK (status IN ('PENDING', 'CONFIRMED', 'CANCELLED', 'TRANSFERRED'))
 );
 
 CREATE TABLE booking_seat
@@ -154,7 +152,7 @@ CREATE TABLE refund
 CREATE TABLE review
 (
     id             BIGSERIAL PRIMARY KEY,
-    rating         INTEGER,
+    rating         DOUBLE PRECISION,
     booking_id     BIGINT NOT NULL,
     created_at     TIMESTAMP(6),
     performance_id BIGINT NOT NULL,
@@ -171,7 +169,14 @@ CREATE TABLE review_report
     review_id      BIGINT NOT NULL,
     updated_at     TIMESTAMP(6),
     report_content VARCHAR(255),
-    report_reason  VARCHAR(255) CHECK (report_reason IN ('FAKE_REVIEW', 'ABUSIVE_LANGUAGE', 'SPAM')),
+    report_reason  VARCHAR(255) CHECK (report_reason IN ('OFF_TOPIC',
+                                                         'ILLEGAL_CONTENT',
+                                                         'FALSE_INFORMATION',
+                                                         'SPAM_OR_ADVERTISEMENT',
+                                                         'INAPPROPRIATE_LANGUAGE',
+                                                         'HARASSMENT_OR_DEFAMATION',
+                                                         'PERSONAL_INFORMATION_EXPOSURE',
+                                                         'OTHER')),
     status         VARCHAR(255) CHECK (status IN ('PENDING', 'PROCESSED', 'REJECTED'))
 );
 
