@@ -3,16 +3,15 @@ package ssafy.batt.api.controller.review;
 import static org.springframework.http.HttpStatus.OK;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.controller.review.response.MemberReviewPageResponse;
+import ssafy.batt.api.controller.review.response.PerformanceReviewPageResponse;
 import ssafy.batt.api.service.review.ReviewService;
 
-@Slf4j
 @RestController
 @RequiredArgsConstructor
 public class ReviewController {
@@ -26,5 +25,15 @@ public class ReviewController {
   ) {
     MemberReviewPageResponse memberReviewPageResponse = reviewService.getMyPageReviewsBy(memberId, pageable);
     return ResponseEntity.status(OK).body(memberReviewPageResponse);
+  }
+
+  @GetMapping(value = "api/v1/reviews", params = "performanceId")
+  public ResponseEntity<PerformanceReviewPageResponse> getPerformanceReviewsBy(
+      @RequestParam("performanceId") Long performanceId,
+      Pageable pageable
+  ) {
+    PerformanceReviewPageResponse performanceReviewPageResponse = reviewService
+        .getPerformanceReviewsBy(performanceId, pageable);
+    return ResponseEntity.status(OK).body(performanceReviewPageResponse);
   }
 }

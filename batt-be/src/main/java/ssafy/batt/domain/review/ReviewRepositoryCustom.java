@@ -8,4 +8,5 @@ public interface ReviewRepositoryCustom {
 
   Page<ReviewResponse> getMyPageReviewsBy(Long memberId, Pageable pageable);
 
+  Page<ReviewResponse> getPerformanceReviewsBy(Long performanceId, Pageable pageable);
 }

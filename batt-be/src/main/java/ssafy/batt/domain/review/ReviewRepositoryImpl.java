@@ -54,4 +54,41 @@ public class ReviewRepositoryImpl implements ReviewRepositoryCustom {
 
     return new PageImpl<>(content, pageable, total);
   }
+
+  @Override
+  public Page<ReviewResponse> getPerformanceReviewsBy(Long performanceId, Pageable pageable) {
+
+    List<ReviewResponse> content = queryFactory
+        .select(Projections.constructor(ReviewResponse.class,
+            review.id,
+            review.member.id,
+            review.booking.id,
+            review.performance.id,
+            review.performance.title,
+            review.member.email,
+            review.rating,
+            review.content,
+            review.createdAt
+        ))
+        .from(review)
+        .innerJoin(review.member, member)
+        .innerJoin(review.booking, booking)
+        .innerJoin(review.performance, performance)
+        .where(review.performance.id.eq(performanceId))
+        .orderBy(review.createdAt.desc())
+        .offset(pageable.getOffset())
+        .limit(pageable.getPageSize())
+        .fetch();
+
+    Long countResult = queryFactory
+        .select(review.count())
+        .from(review)
+        .innerJoin(review.performance, performance)
+        .where(review.performance.id.eq(performanceId))
+        .fetchOne();
+
+    long total = countResult != null ? countResult : 0L;
+
+    return new PageImpl<>(content, pageable, total);
+  }
 }
