@@ -29,13 +29,17 @@ export default function BookingInfoForm() {
   return (
     <div
       style={{
+        padding: "20px 10px",
+        borderBottom: "solid 1px #ccc"
       }}
     >
+      <h3>예매자 정보</h3>
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           gap: "10px",
+          
         }}
       >
         <FormControl>
@@ -70,8 +74,8 @@ export default function BookingInfoForm() {
             value={"ssafy@ssafy.com"}
           />
         </FormControl>
-        <FormHelperText>본인 인을 위해 정확한 정보를 입력해주세요.</FormHelperText>
-
+        <FormHelperText>본인 확인을 위해 정확한 정보를 입력해주세요.</FormHelperText>
+        
       </div>
     </div>
   )

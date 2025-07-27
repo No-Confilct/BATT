@@ -1,4 +1,5 @@
 import BookingInfoForm from "../molecules/BookingInfoForm";
+import TsAndCs from "../molecules/TsAndCs";
 
 export default function CheckInfo() {
   return (
@@ -9,8 +10,8 @@ export default function CheckInfo() {
         overflowY: "auto",
       }}
     >
-      <h2>예매자 정보</h2>
       <BookingInfoForm />
+      <TsAndCs />
     </div>
   )
 }
