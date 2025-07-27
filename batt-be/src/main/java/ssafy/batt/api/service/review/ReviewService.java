@@ -8,8 +8,12 @@ import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.review.response.MemberReviewPageResponse;
 import ssafy.batt.api.controller.review.response.PerformanceReviewPageResponse;
 import ssafy.batt.api.controller.review.response.ReviewResponse;
+import ssafy.batt.api.service.review.request.ReviewCreateServiceRequest;
+import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.booking.BookingRepository;
+import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.member.MemberRepository;
+import ssafy.batt.domain.review.Review;
 import ssafy.batt.domain.review.ReviewRepository;
 
 @Service
@@ -30,6 +34,24 @@ public class ReviewService {
     Page<ReviewResponse> reviewResponses = reviewRepository.getPerformanceReviewsBy(performanceId, pageable);
     double averageRating = calculateFormattedAverageRating(reviewResponses);
     return PerformanceReviewPageResponse.from(reviewResponses, averageRating);
+  }
+
+  @Transactional
+  public void createReview(ReviewCreateServiceRequest request, Long memberId, Long bookingId) {
+
+    Member member = memberRepository.findById(memberId)
+        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
+
+    Booking booking = bookingRepository.findById(bookingId)
+        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 예약입니다."));
+
+    reviewRepository.save(Review.builder()
+        .member(member)
+        .booking(booking)
+        .performance(booking.getPerformanceSchedule().getPerformance())
+        .rating(request.rating())
+        .content(request.content())
+        .build());
   }
 
   private double calculateFormattedAverageRating(Page<ReviewResponse> reviewResponses) {
