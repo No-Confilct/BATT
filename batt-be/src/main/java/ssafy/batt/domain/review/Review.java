@@ -64,4 +64,9 @@ public class Review extends BaseEntity {
     this.content = content;
     this.reports = reports;
   }
+
+  public void update(ReviewCreateServiceRequest request) {
+    this.rating = request.rating();
+    this.content = request.content();
+  }
 }

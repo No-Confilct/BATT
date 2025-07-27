@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -50,6 +51,15 @@ public class ReviewController {
       @RequestBody ReviewCreateRequest request
   ) {
     reviewService.createReview(ReviewCreateServiceRequest.from(request), memberId, bookingId);
+    return ResponseEntity.status(OK).build();
+  }
+
+  @PatchMapping("/api/v1/reviews/{reviewId}")
+  public ResponseEntity<HttpStatus> updateReview(
+      @PathVariable Long reviewId,
+      @RequestBody ReviewCreateRequest request
+  ) {
+    reviewService.updateReview(ReviewCreateServiceRequest.from(request), reviewId);
     return ResponseEntity.status(OK).build();
   }
 }

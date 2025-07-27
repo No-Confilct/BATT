@@ -38,7 +38,6 @@ public class ReviewService {
 
   @Transactional
   public void createReview(ReviewCreateServiceRequest request, Long memberId, Long bookingId) {
-
     Member member = memberRepository.findById(memberId)
         .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
 
@@ -52,6 +51,14 @@ public class ReviewService {
         .rating(request.rating())
         .content(request.content())
         .build());
+  }
+
+  @Transactional
+  public void updateReview(ReviewCreateServiceRequest request, Long reviewId) {
+    Review review = reviewRepository.findById(reviewId)
+        .orElseThrow(() -> new IllegalArgumentException("Review not found with id: " + reviewId));
+
+    review.update(request);
   }
 
   private double calculateFormattedAverageRating(Page<ReviewResponse> reviewResponses) {
