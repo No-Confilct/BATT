@@ -14,8 +14,15 @@ spring:
       hibernate:
         format_sql: true
 
+log:
+  config:
+    path: ${LOG.PATH}
+    filename:
+      default: ${LOG.FILENAME.DEFAULT}
+      error: ${LOG.FILENAME.ERROR}
+
 # Logging config
 logging:
   level:
     root: INFO
-
+  config: classpath:logback-spring.xml
