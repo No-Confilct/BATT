@@ -12,3 +12,12 @@ export type Performance = {
 export type TransferPerformance = Performance & {
   transferTicketCount: number;
 };
+
+
+// 미정.
+export type CarouselImage = {
+  id: number;
+  title: string;
+  ulr: string;
+  alt: string;
+}

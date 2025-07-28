@@ -12,8 +12,11 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
   const performanceStartDate = new Date(performanceInfo.performanceStartDate);
   const performanceEndDate = new Date(performanceInfo.performanceEndDate);
   const pad = (n: number) => String(n).padStart(2, '0');
-  const formattedPerformanceStartDate = `${pad(performanceStartDate.getFullYear())}.${pad(performanceStartDate.getMonth() + 1)}.${pad(performanceStartDate.getDate())}`;
-  const formattedperformanceEndDate = `${pad(performanceEndDate.getFullYear())}.${pad(performanceEndDate.getMonth() + 1)}.${pad(performanceEndDate.getDate())}`;
+  const formattedStartDate = `${pad(performanceStartDate.getFullYear())}.${pad(performanceStartDate.getMonth() + 1)}.${pad(performanceStartDate.getDate())}`;
+  const formattedEndDate = `${pad(performanceEndDate.getFullYear())}.${pad(performanceEndDate.getMonth() + 1)}.${pad(performanceEndDate.getDate())}`;
+
+  const dateRange = formattedStartDate === formattedEndDate? formattedStartDate: `${formattedStartDate} - ${formattedEndDate}`;
+
 
   return (
     <Box
@@ -48,7 +51,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
               objectFit: "cover"
             }
           }}>
-          <img src={"/src/assets/dummyPoster.png"} alt={performanceInfo.title} />
+          <img src={performanceInfo.posterImageUrl} alt={performanceInfo.title} />
         </Box>
         <Box
           sx={{
@@ -67,12 +70,11 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
           </Typography>
           <Typography
             className={style.textEllipsis}
-            level="h4">
+            level="title-lg">
             {performanceInfo.venueName}
           </Typography>
-          <Typography level="title-lg">
-            {formattedPerformanceStartDate}
-            {formattedperformanceEndDate !== formattedPerformanceStartDate ? ` - ${formattedperformanceEndDate}` : null}
+          <Typography level="body-lg">
+            {dateRange}
           </Typography>
         </Box>
 
@@ -86,8 +88,8 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
         }}>
         <Button
           sx={{
-            width: "200px",
-            height: "60px",
+            width: "190px",
+            height: "55px",
             fontSize: "20px",
             bgcolor: "#4A4A8C"
           }}

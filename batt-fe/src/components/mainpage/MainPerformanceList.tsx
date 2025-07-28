@@ -1,7 +1,7 @@
 import { Box } from "@mui/joy";
 import React from "react";
 import MainPerformanceCard from "./MainPerformanceCard";
-import type { Performance } from "../types/Performance";
+import type { Performance } from "../../types/Performance";
 
 interface OwnProp {
   performances: Performance[];

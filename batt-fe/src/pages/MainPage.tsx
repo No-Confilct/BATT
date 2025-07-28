@@ -3,11 +3,36 @@ import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
 import axios from "axios";
-import type { Performance } from "../types/Performance";
-import { AspectRatio } from "@mui/joy";
+import type { Performance, CarouselImage } from "../types/Performance";
 import PaginationComponent from "../components/PaginationComponent";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
-const pageLimit: number = 12;
+const settings = {
+	dots: true,
+	infinite: true,
+	speed: 500,
+	slidesToShow: 1,
+	slidesToScroll: 1
+}
+
+type imageInfo = {
+	id: number;
+	title: string;
+	src: string;
+	alt: string;
+}
+
+const images: imageInfo[] = [
+	{ id: 1, title: "disney", src: "/mainCarousel/disney.gif", alt: "메인 배너 디즈니" },
+	{ id: 2, title: "mammamia", src: "/mainCarousel/mammamia.gif", alt: "메인 배너 맘마미아" },
+	{ id: 3, title: "phantom", src: "/mainCarousel/phantom.gif", alt: "메인 배너 팬텀" },
+	{ id: 4, title: "summerswag", src: "/mainCarousel/summerswag.gif", alt: "메인 배너 흠뻑쇼" },
+	{ id: 5, title: "transferAdv", src: "/mainCarousel/advs.png", alt: "메인 배너 양도 홍보" },
+]
+
+const pageLimit = 12;
 
 const MainPage = () => {
 	const [totalPages, setTotalPages] = useState<number>(1);
@@ -15,9 +40,11 @@ const MainPage = () => {
 	const [performances, setPerformances] = useState<Performance[]>([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [selectedStandard, setSelectedStandard] = useState<string>("rating_desc")
+	// const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
 
 	useEffect(() => {
 		const fetchData = async () => {
+			setIsLoading(true);
 			try {
 				// const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);				
 				const response = await fetch(`/data/${selectedStandard}.json`);
@@ -36,27 +63,31 @@ const MainPage = () => {
 	return (
 		<Box
 			sx={{
+				m: 0,
 				display: "flex",
 				flexDirection: "column",
+				justifyContent: "center",
 				alignItems: "center",
 			}}
 		>
-			<Box>
-				<AspectRatio
-					sx={{
-						width: "1440px",
-						mb: "30px"
-					}}
-					maxHeight="468px"
-				>
-					<img
-						src="/src/assets/advs.png"
-						alt="default image"
-					/>
-				</AspectRatio>
-
+			<Box
+				className="slider-container"
+				sx={{
+					width: "100%",
+				}}
+			>
+				<Slider {...settings}>
+					{images.map(image => (
+						<Box key={image.id}>
+							<img
+								width="100%"
+								src={image.src}
+								alt={image.alt}
+							/>
+						</Box>
+					))}
+				</Slider>
 			</Box>
-
 			<SortSelector setSelectedStandard={setSelectedStandard} setPage={setPage} />
 			{isLoading ? <p>loading...</p> : <MainPerformanceList performances={performances} />}
 			<PaginationComponent totalPages={totalPages} setPage={setPage} currentPage={page} />

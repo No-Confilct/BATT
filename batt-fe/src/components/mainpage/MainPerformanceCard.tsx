@@ -16,9 +16,11 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 	const performanceEndDate = new Date(performanceInfo.performanceEndDate);
 	const bookingOpenDate = new Date(performanceInfo.bookingOpenDate);
 	const pad = (n: number) => String(n).padStart(2, '0');
-	const formattedPerformanceStartDate = `${pad(performanceStartDate.getFullYear())}.${pad(performanceStartDate.getMonth() + 1)}.${pad(performanceStartDate.getDate())}`;
-	const formattedperformanceEndDate = `${pad(performanceEndDate.getFullYear())}.${pad(performanceEndDate.getMonth() + 1)}.${pad(performanceEndDate.getDate())}`;
+	const formattedStartDate = `${pad(performanceStartDate.getFullYear())}.${pad(performanceStartDate.getMonth() + 1)}.${pad(performanceStartDate.getDate())}`;
+	const formattedEndDate = `${pad(performanceEndDate.getFullYear())}.${pad(performanceEndDate.getMonth() + 1)}.${pad(performanceEndDate.getDate())}`;
 	const formattedBookingOpenDate = `${pad(bookingOpenDate.getFullYear())}.${pad(bookingOpenDate.getMonth() + 1)}.${pad(bookingOpenDate.getDate())} ${pad(bookingOpenDate.getHours())}:${pad(bookingOpenDate.getMinutes())}`;
+	const dateRange = formattedStartDate === formattedEndDate ? formattedStartDate : `${formattedStartDate} - ${formattedEndDate}`;
+
 
 	return (
 		<Card
@@ -31,7 +33,8 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 				background: "transparent"
 			}}
 			variant="plain">
-			<AspectRatio ratio="3/4">
+			<AspectRatio ratio="3/4">	
+			{/* <img src={performanceInfo.posterImageUrl} alt={performanceInfo.title} /> */}
 				<img src={"/src/assets/dummyPoster.png"} alt={performanceInfo.title} />
 				{performanceInfo.status === "SCHEDULE" && (
 					<Box
@@ -48,13 +51,15 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 							justifyContent: "center",
 						}}
 					>
-						<Typography
+						<Typography 
 							sx={{
 								color: "white",
 								position: "absolute",
 								fontSize: "1.5rem",
 								fontWeight: "bold",
-							}}>
+								textAlign: "center"
+							}}
+							>
 							{formattedBookingOpenDate}
 							<br />
 							오픈예정
@@ -67,34 +72,21 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 			<CardContent
 				sx={{
 					width: "260px",
-					// padding: "10px",
-					// display: "flex",
 					gap: "10px"
-					// height: "100%",
-					// display: "flex",
-					// flexDirection: "column",
-					// // justifyContent: "center",
-					// gap: "10px",
-
 				}}
 			>
-				<div>
-					<Typography
-						className={style.textEllipsis}
-						level="title-lg">
-						{performanceInfo.title}
-					</Typography>
-				</div>
-				<div>
-					<Typography
-						className={style.textEllipsis}
-						level="body-md">
-						{performanceInfo.venueName}
-					</Typography>
-				</div>
+				<Typography
+					className={style.textEllipsis}
+					level="title-lg">
+					{performanceInfo.title}
+				</Typography>
+				<Typography
+					className={style.textEllipsis}
+					level="body-md">
+					{performanceInfo.venueName}
+				</Typography>
 				<Typography level="body-md">
-					{formattedPerformanceStartDate}
-					{formattedperformanceEndDate !== formattedPerformanceStartDate ? ` - ${formattedperformanceEndDate}` : null}
+					{dateRange}
 				</Typography>
 			</CardContent>
 		</Card>

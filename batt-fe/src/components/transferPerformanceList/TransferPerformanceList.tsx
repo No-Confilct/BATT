@@ -9,7 +9,7 @@ interface Props {
   performances: TransferPerformance[];
 }
 
-const TransferPerformanceList: React.FC<Props> = ({performances}) => {
+const TransferPerformanceList = ({performances}: Props) => {
   return (
     <Box
     sx={{

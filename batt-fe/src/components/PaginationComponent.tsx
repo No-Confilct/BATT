@@ -9,14 +9,22 @@ interface Props {
 
 const PaginationComponent: React.FC<Props> = ({ totalPages, setPage, currentPage }) => {
 
-  const handleChange = (event: React.ChangeEvent<unknown>, value: number) => {
+  const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
     setPage(value)
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
-    <>
-      <Pagination count={totalPages} size="large" page={currentPage} onChange={handleChange} />
-    </>
+      <Pagination
+        count={totalPages}
+        size="large"
+        page={currentPage}
+        onChange={handleChange}
+        sx={{
+          display: "flex",
+          my: 3
+        }}
+      />
   );
 };
 

@@ -8,7 +8,7 @@
     "performances": [
         {
             "id": 1,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿햄릿",
             "venueName": "세종문화회관세종문화회관세종문화회관세종문화회관세종문화회관세종문화회관세종문화회관세종문화회관세종문화회관",
             "performanceStartDate": "2025-09-21",
@@ -17,7 +17,7 @@
         },
         {
             "id": 2,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-09-21",
@@ -26,7 +26,7 @@
         },
         {
             "id": 3,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-09-21",
@@ -35,7 +35,7 @@
         },
         {
             "id": 4,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
@@ -44,7 +44,7 @@
         },
         {
             "id": 5,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
@@ -53,7 +53,7 @@
         },
         {
             "id": 6,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
@@ -62,7 +62,7 @@
         },
         {
             "id": 7,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
@@ -71,7 +71,7 @@
         },
         {
             "id": 8,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
@@ -80,7 +80,7 @@
         },
         {
             "id": 9,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
@@ -89,7 +89,7 @@
         },
         {
             "id": 10,
-            "posterImageUrl": "data:image~",
+            "posterImageUrl": "/src/assets/dummyPoster.png",
             "title": "햄릿",
             "venueName": "세종문화회관",
             "performanceStartDate": "2025-07-22",
