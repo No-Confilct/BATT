@@ -34,8 +34,7 @@ services:
   # Spring Boot 백엔드
   backend:
     build: 
-      context: ./batt-be
-      dockerfile: Dockerfile
+    image: batt-backend:latest  # ← Jenkins가 빌드한 이미지 사용
     container_name: spring_backend
     ports:
       - "8080:8080"
@@ -60,9 +59,7 @@ services:
 
   # React 프론트엔드
   frontend:
-    build:
-      context: ./batt-fe
-      dockerfile: Dockerfile
+    image: batt-frontend:latest  # ← Jenkins가 빌드한 이미지 사용
     container_name: react_frontend
     ports:
       - "80:80"
