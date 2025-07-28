@@ -1,55 +1,38 @@
-import { Grid } from "@mui/material";
 import Header from "../components/booking/Header.tsx";
-import SeatMap from "../components/booking/ChoosingSeats/organism/SeatMap.tsx";
 import { useState } from "react";
-import SelectedSeatsList from "../components/booking/ChoosingSeats/organism/SelectedSeatsList.tsx";
 import type { Seat } from "../types/Seat.ts";
 import seatData from "@/assets/seats.json"; // Assuming you have a JSON file with seat data
-import CheckInfo from "../components/booking/CheckingInfo/organims/CheckInfo.tsx";
+import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
+import type { BookingInfo } from "../types/BookingInfo.ts";
+import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
 const seats: Seat[] = (seatData as any[]).map(seat => ({
   ...seat,
-  seatClass: seat.seatClass as Seat['seatClass'],
+  seatGrade: seat.seatGrade as Seat['seatGrade'],
 }))
 
 export default function BookingPage() {
   const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
   // const sampeleSeats: Seat[] = seats
-
+  const bookingInfo: BookingInfo = {
+    seats: selectedSeats,
+    date: "2023-10-01",
+    time: "19:00",
+    price: 50000,
+    performance: "뮤지컬 멤피스",
+    theater: "예술의 전당",
+  }
   return (
-    <Grid
-      container
-      spacing={2}
-    // sx={{
-    //   position: "relative",
-    //   boxSizing: "border-box",
-    // }}
-    >
-      <Grid size={12}>
-        <Header />
-      </Grid>
-      <Grid
-        size={8}
-      >
-        <CheckInfo />
-        {/* <SeatMap
-          seats={seats}
-          selectedSeats={selectedSeats}
-          setSelectedSeats={setSelectedSeats}
-        /> */}
-      </Grid>
-      <Grid
-        size={4}
-        sx={{
-          borderLeft: "1px solid #ccc",
-          padding: "20px",
-        }}>
-        <SelectedSeatsList
-          selectedSeats={selectedSeats}
-          onRemoveSeat={(id) => {
-            setSelectedSeats((prev) => prev.filter((seat) => seat.id !== id))
-          }}
-        />
-      </Grid>
-    </Grid>
+    <div>
+      <Header />
+      <ChoosingSeats
+        seats={seats}
+        selectedSeats={selectedSeats}
+        setSelectedSeats={setSelectedSeats}
+      />
+      <Confirmation
+        bookingInfo={bookingInfo}
+      />
+    </div>
+
   )
 }

@@ -17,8 +17,8 @@ export default function Seat({
         <rect
             x={x}
             y={y}
-            width={15}
-            height={15}
+            width={10}
+            height={10}
             fill={fillColor}
             stroke={isSelected ? 'black' : 'none'}
             strokeWidth={2}

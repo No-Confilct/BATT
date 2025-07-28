@@ -1,13 +1,23 @@
 import { FormControl, FormHelperText, FormLabel, Input } from "@mui/joy";
-import InputField from "../atom/InputInfo";
 import React from "react";
 import { IMaskInput } from "react-imask";
+import type { User } from "../../../../types/User";
 
-interface Props {
-  onChange: (event: { target: { name: string; value: string } }) => void;
-  name: string;
+interface UserProps {
+  userInfo: User
+  setUserInfo: (field: keyof User, value: string) => void
+
 }
-const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, Props>(
+
+// interface Props {
+//   name: string
+//   onChange: (event: { target: { name: string; value: string } }) => void;
+// }
+
+const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, {
+  name: string
+  onChange: (event: { target: { name: string; value: string } }) => void
+}>(
   function PhoneMaskAdapter(props, ref) {
     const { onChange, ...other } = props;
     return (
@@ -24,8 +34,10 @@ const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, Props>(
     );
   },
 );
-export default function BookingInfoForm() {
-  const [phone, setPhone] = React.useState('010-1234-5678');
+export default function BookingInfoForm({
+  userInfo,
+  setUserInfo,
+} : UserProps) {
   return (
     <div
       style={{
@@ -39,14 +51,14 @@ export default function BookingInfoForm() {
           display: "flex",
           flexDirection: "column",
           gap: "10px",
-          
+
         }}
       >
         <FormControl>
           <FormLabel>이름</FormLabel>
           <Input
             name="name"
-            value={"김나영"}
+            value={userInfo.name}
             disabled
           />
         </FormControl>
@@ -54,7 +66,7 @@ export default function BookingInfoForm() {
           <FormLabel>생년월일</FormLabel>
           <Input
             name="birthday"
-            value={"1990-01-01"}
+            value={userInfo.birthday}
             disabled
           />
         </FormControl>
@@ -62,20 +74,25 @@ export default function BookingInfoForm() {
           <FormLabel>전화번호</FormLabel>
           <Input
             name="phone"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            slotProps={{ input: { component: PhoneMaskAdapter } }}
+            value={userInfo.phone}
+            onChange={(event) => setUserInfo("phone", event.target.value)}
+            slotProps={{
+              input: {
+                component: PhoneMaskAdapter,
+              }
+            }}
           />
         </FormControl>
         <FormControl>
           <FormLabel>이메일</FormLabel>
           <Input
             name="email"
-            value={"ssafy@ssafy.com"}
+            value={userInfo.email}
+            onChange={(event: any) => setUserInfo("email", event.target.value)}
           />
         </FormControl>
         <FormHelperText>본인 확인을 위해 정확한 정보를 입력해주세요.</FormHelperText>
-        
+
       </div>
     </div>
   )

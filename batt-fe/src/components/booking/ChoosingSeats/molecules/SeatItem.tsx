@@ -4,12 +4,12 @@ interface Props {
   id: String
   x: number
   y: number
-  seatClass: string
+  seatGrade: string
   isSelected: boolean
   onClick: () => void;
 }
-const getColor = (seatClass: string) => {
-  switch (seatClass) {
+const getColor = (seatGrade: string) => {
+  switch (seatGrade) {
     case 'VIP':
       return '#BA55D3'; // Purple
     case 'R':
@@ -27,11 +27,11 @@ const getColor = (seatClass: string) => {
 export default function SeatItem({
   x,
   y,
-  seatClass,
+  seatGrade,
   isSelected,
   onClick,
 }: Props) {
-  const fillColor = getColor(seatClass)
+  const fillColor = getColor(seatGrade)
   return <Seat
     x={x}
     y={y}

@@ -34,7 +34,7 @@ export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Prop
                 id={seat.id}
                 x={seat.x + 5}
                 y={seat.y + 5}
-                seatClass={seat.seatClass}
+                seatGrade={seat.seatGrade}
                 isSelected={selectedSeats.some(s => s.id === seat.id)}
                 onClick={() => {
                   toggle(seat)
