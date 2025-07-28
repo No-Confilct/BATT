@@ -8,8 +8,8 @@
   "data": [
     {
       "id": 1,
-      "title": "(인기순)뮤지컬 <레미제라블>",
-      "venueName": "예술의전당 오페라극장",
+      "title": "(인기순)뮤지컬 <레미제라블>제목도 ",
+      "venueName": "장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게장소도길게",
       "posterImageUrl": "https://cdn.example.com/poster/lesmis.jpg",
       "status": "OPEN",
       "bookingOpenDate": "2025-07-17T18:00:00",
@@ -18,7 +18,7 @@
     },
     {
       "id": 2,
-      "title": "연극 <오이디푸스>",
+      "title": "제목도길게제목도길게제목도길게제목도길게제목도길게제목도길게제목도길게제목도길게제목도길게제목도길게제목도길게",
       "venueName": "국립극장 해오름극장",
       "posterImageUrl": "https://cdn.example.com/poster/oedipus.jpg",
       "status": "OPEN",

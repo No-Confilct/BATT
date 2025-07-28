@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import TransferPerformanceList from "../components/transferPerformanceList/TransferPerformanceList";
-import type { Performance, TransferPerformance } from "../types/Performance";
+import type { TransferPerformance } from "../types/Performance";
 import { Box } from "@mui/joy";
 import PaginationComponent from "../components/PaginationComponent";
 

@@ -1,6 +1,7 @@
 import React from "react";
 import type { TransferPerformance } from "../../types/Performance";
 import { Box, Typography, Button } from "@mui/joy";
+import style from "../../styles/descriptionArea.module.css"
 
 
 interface Props {
@@ -42,9 +43,9 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
             height: "100%",
             m: 0,
             "& img": {
-              width: "100%",
-              height: "100%",
-              objectFit: "cover"          
+              width: "133px",
+              height: "180px",
+              objectFit: "cover"
             }
           }}>
           <img src={"/src/assets/dummyPoster.png"} alt={performanceInfo.title} />
@@ -52,16 +53,21 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
         <Box
           sx={{
             height: "100%",
+            width: "730px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
             gap: "10px",
           }}
         >
-          <Typography level="h3">
+          <Typography
+            className={style.textEllipsis}
+            level="h3">
             {performanceInfo.title}
           </Typography>
-          <Typography level="h4">
+          <Typography
+            className={style.textEllipsis}
+            level="h4">
             {performanceInfo.venueName}
           </Typography>
           <Typography level="title-lg">

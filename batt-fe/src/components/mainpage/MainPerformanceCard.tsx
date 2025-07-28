@@ -5,6 +5,7 @@ import Typography from '@mui/joy/Typography';
 import AspectRatio from '@mui/joy/AspectRatio';
 import type { Performance } from "../../types/Performance";
 import Box from "@mui/joy/Box";
+import style from "../../styles/descriptionArea.module.css"
 
 interface OwnProp {
 	performanceInfo: Performance;
@@ -13,7 +14,7 @@ interface OwnProp {
 const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 	const performanceStartDate = new Date(performanceInfo.performanceStartDate);
 	const performanceEndDate = new Date(performanceInfo.performanceEndDate);
-	const bookingOpenDate = new Date(performanceInfo.bookingOpenDate);	
+	const bookingOpenDate = new Date(performanceInfo.bookingOpenDate);
 	const pad = (n: number) => String(n).padStart(2, '0');
 	const formattedPerformanceStartDate = `${pad(performanceStartDate.getFullYear())}.${pad(performanceStartDate.getMonth() + 1)}.${pad(performanceStartDate.getDate())}`;
 	const formattedperformanceEndDate = `${pad(performanceEndDate.getFullYear())}.${pad(performanceEndDate.getMonth() + 1)}.${pad(performanceEndDate.getDate())}`;
@@ -54,7 +55,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 								fontSize: "1.5rem",
 								fontWeight: "bold",
 							}}>
-							{formattedBookingOpenDate} 
+							{formattedBookingOpenDate}
 							<br />
 							오픈예정
 						</Typography>
@@ -65,15 +66,29 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
 			</AspectRatio>
 			<CardContent
 				sx={{
-					padding: "10px",
-					display: "flex",
+					width: "260px",
+					// padding: "10px",
+					// display: "flex",
+					gap: "10px"
+					// height: "100%",
+					// display: "flex",
+					// flexDirection: "column",
+					// // justifyContent: "center",
+					// gap: "10px",
+
 				}}
 			>
 				<div>
-					<Typography level="title-lg">
+					<Typography
+						className={style.textEllipsis}
+						level="title-lg">
 						{performanceInfo.title}
 					</Typography>
-					<Typography level="body-md">
+				</div>
+				<div>
+					<Typography
+						className={style.textEllipsis}
+						level="body-md">
 						{performanceInfo.venueName}
 					</Typography>
 				</div>
