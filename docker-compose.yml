@@ -33,7 +33,6 @@ services:
 
   # Spring Boot 백엔드
   backend:
-    build: 
     image: batt-backend:latest  # ← Jenkins가 빌드한 이미지 사용
     container_name: spring_backend
     ports:
