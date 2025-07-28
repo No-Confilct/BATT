@@ -1,24 +1,7 @@
-import { CssBaseline } from "@mui/material";
-import BookingPage from "./pages/BookingPage.tsx";
+import "./app/globals.css";
 
 function App() {
-  return (
-    <>
-      <CssBaseline />
-      {/* <GlobalStyles
-    styles={{
-      '*': {
-        boxSizing: 'border-box',
-        html: { margin: 0, padding: 0 },
-        body: { margin: 0, padding: 0 },
-      },
-    }}
-    /> */}
-      <div>
-        <BookingPage />
-      </div>
-    </>
-  );
+  return <div className="App">Hello World!</div>;
 }
 
 export default App;
