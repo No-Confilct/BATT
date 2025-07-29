@@ -22,7 +22,7 @@ public class SeatController {
       @PathVariable Long performanceScheduleId) {
     
     List<SeatResponse> seats = seatService.getSeatsByPerformanceScheduleId(performanceScheduleId);
-    return ResponseEntity.ok(seats);
+    return ResponseEntity.ok().body(seats);
   }
 
 }
