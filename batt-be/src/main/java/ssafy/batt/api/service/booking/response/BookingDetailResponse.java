@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.booking.PaymentMethod;
 import ssafy.batt.domain.booking.Status;
@@ -52,7 +53,7 @@ public class BookingDetailResponse {
         booking.getPerformanceSchedule().getPerformance().getVenueName(),
         booking.getBookingNumber(),
         booking.getCreatedAt(),
-        booking.getPerformanceSchedule().getShowDate(),
+        booking.getPerformanceSchedule().getShowDateTime(),
         booking.getCancelledDate(),
         member.getName(),
         booking.getStatus(),
@@ -62,9 +63,18 @@ public class BookingDetailResponse {
         booking.getBookingSeats().stream()
             .map(seat -> new SeatDetail(
                 seat.getSeat().getGrade(),
-                seat.getSeat().getNumber(),
+                generateFormattingSeatNumber(seat),
                 seat.getPrice())
             ).toList()
+    );
+  }
+
+  private static String generateFormattingSeatNumber(BookingSeat bookingSeat) {
+    return String.format("%d층 %s구역 %d열 %d번",
+        bookingSeat.getSeat().getFloor(),
+        bookingSeat.getSeat().getZone(),
+        bookingSeat.getSeat().getRow(),
+        bookingSeat.getSeat().getNumber()
     );
   }
 }
