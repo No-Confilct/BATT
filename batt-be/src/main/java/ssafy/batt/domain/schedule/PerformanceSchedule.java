@@ -37,7 +37,7 @@ public class PerformanceSchedule extends BaseEntity {
 
   private LocalDateTime showDate;
 
-  private LocalDateTime showTime;
+  private Integer showTime;
 
   private Integer totalSeat;
 
