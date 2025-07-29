@@ -6,7 +6,7 @@ import MyInfoPage from "./MyInfoPage";
 import CoinPage from "./CoinPage";
 import MyReviewPage from "./MyReviewPage";
 import MyBookingPage from "../pages/MyBookingPage";
-import BookingDetailPage from './BookingDetailPage';
+import BookingDetailPage from "./BookingDetailPage";
 
 const Bookings = () => <MyBookingPage />;
 

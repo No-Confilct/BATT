@@ -80,7 +80,7 @@
     "quantity": 1,
     "status": "취소"
   },
-    {
+  {
     "id": 10,
     "bookingDate": "2025.07.13",
     "bookingNumber": "T2771094309",
@@ -98,4 +98,4 @@
     "quantity": 1,
     "status": "예매완료"
   }
-] 
+]

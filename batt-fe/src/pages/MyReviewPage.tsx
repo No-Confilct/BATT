@@ -1,5 +1,5 @@
-import MyReviewBox from '../components/MyReviewBox';
-import styles from '../styles/MyReviewPage.module.css';
+import MyReviewBox from "../components/MyReviewBox";
+import styles from "../styles/MyReviewPage.module.css";
 
 const MyReviewPage = () => {
   return (
@@ -10,4 +10,4 @@ const MyReviewPage = () => {
   );
 };
 
-export default MyReviewPage; 
+export default MyReviewPage;

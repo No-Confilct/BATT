@@ -1,6 +1,6 @@
-import { useParams } from 'react-router-dom';
-import BookingDetailBox from '../components/BookingDetailBox';
-import styles from '../styles/BookingDetailPage.module.css';
+import { useParams } from "react-router-dom";
+import BookingDetailBox from "../components/BookingDetailBox";
+import styles from "../styles/BookingDetailPage.module.css";
 
 const BookingDetailPage = () => {
   const { bookingId } = useParams<{ bookingId: string }>();
@@ -17,4 +17,4 @@ const BookingDetailPage = () => {
   );
 };
 
-export default BookingDetailPage; 
+export default BookingDetailPage;

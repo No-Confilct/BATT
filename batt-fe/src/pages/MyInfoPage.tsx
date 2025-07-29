@@ -1,5 +1,5 @@
-import MyInfoBox from '../components/MyInfoBox';
-import styles from '../styles/MyInfoPage.module.css';
+import MyInfoBox from "../components/MyInfoBox";
+import styles from "../styles/MyInfoPage.module.css";
 
 const MyInfoPage = () => {
   return (
@@ -10,4 +10,4 @@ const MyInfoPage = () => {
   );
 };
 
-export default MyInfoPage; 
+export default MyInfoPage;

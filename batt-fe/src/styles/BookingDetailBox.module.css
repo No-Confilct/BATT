@@ -1,12 +1,12 @@
 .box {
-    background-color: #ffffff;
-    border-radius: 24px;
-    padding: 2.5rem 3rem;
-    width: 100%;
-    max-width: 1000px;
-    display: flex;
-    flex-direction: column;
-  }
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 2.5rem 3rem;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+}
 
 .infoBox {
   display: flex;
@@ -71,7 +71,8 @@
   border-collapse: collapse;
 }
 
-.table th, .table td {
+.table th,
+.table td {
   padding: 12px 15px;
   border-bottom: 1px solid #e0e0e0;
   text-align: left;
@@ -90,7 +91,8 @@
   margin-top: 40px;
 }
 
-.primaryButton, .secondaryButton {
+.primaryButton,
+.secondaryButton {
   padding: 12px 25px;
   border-radius: 4px;
   font-size: 16px;
@@ -125,13 +127,14 @@
   font-size: 30px;
 }
 
-.star, .starEmpty {
+.star,
+.starEmpty {
   color: #ffc107;
   cursor: pointer;
 }
 
 .starEmpty {
-    color: #e0e0e0;
+  color: #e0e0e0;
 }
 
 .reviewTextarea {
@@ -142,4 +145,4 @@
   border-radius: 4px;
   resize: vertical;
   font-size: 16px;
-} 
+}

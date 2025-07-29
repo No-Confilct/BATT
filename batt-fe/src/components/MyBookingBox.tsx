@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import styles from '../styles/MyBookingBox.module.css';
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import styles from "../styles/MyBookingBox.module.css";
 
 interface Booking {
   id: number;
@@ -9,7 +9,7 @@ interface Booking {
   performanceTitle: string;
   viewingDate: string;
   quantity: number;
-  status: '예매완료' | '취소';
+  status: "예매완료" | "취소";
 }
 
 const ITEMS_PER_PAGE = 10;
@@ -22,11 +22,11 @@ const MyBookingBox: React.FC = () => {
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const response = await fetch('/data/myBookings.json');
+        const response = await fetch("/data/myBookings.json");
         const data = await response.json();
         setBookings(data);
       } catch (error) {
-        console.error('Failed to fetch bookings:', error);
+        console.error("Failed to fetch bookings:", error);
       }
     };
     fetchBookings();
@@ -39,7 +39,7 @@ const MyBookingBox: React.FC = () => {
   const totalPages = Math.ceil(bookings.length / ITEMS_PER_PAGE);
   const currentBookings = bookings.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+    currentPage * ITEMS_PER_PAGE,
   );
 
   const handlePageChange = (page: number) => {
@@ -55,15 +55,14 @@ const MyBookingBox: React.FC = () => {
         <span
           key={i}
           onClick={() => handlePageChange(i)}
-          className={currentPage === i ? styles.activePage : ''}
+          className={currentPage === i ? styles.activePage : ""}
         >
           {i}
-        </span>
+        </span>,
       );
     }
     return pageNumbers;
   };
-
 
   return (
     <div className={styles.box}>
@@ -81,7 +80,11 @@ const MyBookingBox: React.FC = () => {
         </thead>
         <tbody>
           {currentBookings.map((booking, index) => (
-            <tr key={booking.id} onClick={() => handleRowClick(booking.bookingNumber)} className={styles.clickableRow}>
+            <tr
+              key={booking.id}
+              onClick={() => handleRowClick(booking.bookingNumber)}
+              className={styles.clickableRow}
+            >
               <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
               <td>{booking.bookingDate}</td>
               <td>{booking.bookingNumber}</td>
@@ -89,7 +92,9 @@ const MyBookingBox: React.FC = () => {
               <td>{booking.viewingDate}</td>
               <td>{booking.quantity}매</td>
               <td>
-                <span className={booking.status === '취소' ? styles.cancelled : ''}>
+                <span
+                  className={booking.status === "취소" ? styles.cancelled : ""}
+                >
                   {booking.status}
                 </span>
               </td>

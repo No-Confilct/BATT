@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import styles from '../styles/BookingDetailBox.module.css';
+import React, { useState, useEffect } from "react";
+import styles from "../styles/BookingDetailBox.module.css";
 
 interface Seat {
   grade: string;
@@ -24,7 +24,7 @@ interface BookingDetail {
   viewingDate: string;
   cancellationDeadline: string;
   quantity: number;
-  status: '예매완료' | '취소' | '양도완료';
+  status: "예매완료" | "취소" | "양도완료";
   totalPrice: number;
   ticketPrice: number;
   bookingFee: number;
@@ -42,22 +42,42 @@ const StarRating: React.FC<StarRatingProps> = ({ rating, setRating }) => {
   const stars = [];
   for (let i = 1; i <= totalStars; i++) {
     const value = i * 2;
-    // Full star
     if (value <= rating) {
-      stars.push(<span key={`full-${i}`} className={styles.star} onClick={() => setRating(value)}>★</span>);
+      stars.push(
+        <span
+          key={`full-${i}`}
+          className={styles.star}
+          onClick={() => setRating(value)}
+        >
+          ★
+        </span>,
+      );
     }
-    // Half star (check for odd rating value)
     else if (value - 1 === rating) {
-      stars.push(<span key={`half-${i}`} className={styles.star} onClick={() => setRating(value - 1)}>★</span>);
+      stars.push(
+        <span
+          key={`half-${i}`}
+          className={styles.star}
+          onClick={() => setRating(value - 1)}
+        >
+          ★
+        </span>,
+      );
     }
-    // Empty star
     else {
-      stars.push(<span key={`empty-${i}`} className={styles.starEmpty} onClick={() => setRating(value)}>☆</span>);
+      stars.push(
+        <span
+          key={`empty-${i}`}
+          className={styles.starEmpty}
+          onClick={() => setRating(value)}
+        >
+          ☆
+        </span>,
+      );
     }
   }
   return <div className={styles.starRating}>{stars}</div>;
 };
-
 
 interface BookingDetailBoxProps {
   bookingId: string;
@@ -65,18 +85,18 @@ interface BookingDetailBoxProps {
 
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [booking, setBooking] = useState<BookingDetail | null>(null);
-  const [reviewContent, setReviewContent] = useState('');
+  const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
 
   useEffect(() => {
     const fetchBookingDetail = async () => {
       try {
-        const response = await fetch('/data/bookingDetails.json');
+        const response = await fetch("/data/bookingDetails.json");
         const data: BookingDetail[] = await response.json();
-        const bookingDetail = data.find(b => b.id === bookingId);
+        const bookingDetail = data.find((b) => b.id === bookingId);
         setBooking(bookingDetail || null);
       } catch (error) {
-        console.error('Failed to fetch booking details:', error);
+        console.error("Failed to fetch booking details:", error);
       }
     };
     fetchBookingDetail();
@@ -87,40 +107,57 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   }
 
   const isPastPerformance = new Date(booking.viewingDate) < new Date();
-  const isCancellable = booking.status === '예매완료';
+  const isCancellable = booking.status === "예매완료";
 
   const handleReviewSubmit = () => {
     console.log({
       bookingId: booking.id,
-      rating: rating / 2, // 10점 만점을 5점 만점으로 변환
+      rating: rating / 2,
       content: reviewContent,
     });
-    alert('리뷰가 작성되었습니다.');
+    alert("리뷰가 작성되었습니다.");
   };
 
   return (
     <div className={styles.box}>
       <div className={styles.infoBox}>
-        <img src={booking.posterUrl} alt={booking.performanceTitle} className={styles.poster} />
+        <img
+          src={booking.posterUrl}
+          alt={booking.performanceTitle}
+          className={styles.poster}
+        />
         <div className={styles.details}>
           <h2>{booking.performanceTitle}</h2>
           <div className={styles.grid}>
-            <span>예매 번호</span><strong>{booking.bookingNumber}</strong>
-            <span>공연장</span><span>{booking.venue}</span>
-            <span>예매 일시</span><span>{booking.bookingDate}</span>
-            <span>예매자</span><span>{booking.bookerName}</span>
-            <span>관람 일시</span><span>{booking.viewingDate}</span>
-            <span>취소 가능</span><span>{booking.cancellationDeadline}</span>
-            <span>매수</span><span>{booking.quantity}매</span>
-            <span>상태</span><span>{booking.status}</span>
+            <span>예매 번호</span>
+            <strong>{booking.bookingNumber}</strong>
+            <span>공연장</span>
+            <span>{booking.venue}</span>
+            <span>예매 일시</span>
+            <span>{booking.bookingDate}</span>
+            <span>예매자</span>
+            <span>{booking.bookerName}</span>
+            <span>관람 일시</span>
+            <span>{booking.viewingDate}</span>
+            <span>취소 가능</span>
+            <span>{booking.cancellationDeadline}</span>
+            <span>매수</span>
+            <span>{booking.quantity}매</span>
+            <span>상태</span>
+            <span>{booking.status}</span>
           </div>
         </div>
       </div>
 
       <h3 className={styles.sectionTitle}>구매 내역</h3>
       <div className={styles.priceBox}>
-        <span>총 구매금액 <strong>{booking.totalPrice.toLocaleString()}원</strong></span>
-        <span>티켓 가격 {booking.ticketPrice.toLocaleString()} + 예매 수수료 {booking.bookingFee.toLocaleString()}</span>
+        <span>
+          총 구매금액 <strong>{booking.totalPrice.toLocaleString()}원</strong>
+        </span>
+        <span>
+          티켓 가격 {booking.ticketPrice.toLocaleString()} + 예매 수수료{" "}
+          {booking.bookingFee.toLocaleString()}
+        </span>
       </div>
 
       <h3 className={styles.sectionTitle}>좌석 정보</h3>
@@ -177,7 +214,12 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
               onChange={(e) => setReviewContent(e.target.value)}
               placeholder="리뷰를 작성해주세요."
             />
-            <button onClick={handleReviewSubmit} className={styles.primaryButton}>리뷰 작성하기</button>
+            <button
+              onClick={handleReviewSubmit}
+              className={styles.primaryButton}
+            >
+              리뷰 작성하기
+            </button>
           </div>
         )}
       </div>
@@ -185,4 +227,4 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   );
 };
 
-export default BookingDetailBox; 
+export default BookingDetailBox;

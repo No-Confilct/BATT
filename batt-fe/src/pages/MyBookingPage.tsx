@@ -1,5 +1,5 @@
-import MyBookingBox from '../components/MyBookingBox';
-import styles from '../styles/MyBookingPage.module.css';
+import MyBookingBox from "../components/MyBookingBox";
+import styles from "../styles/MyBookingPage.module.css";
 
 const MyBookingPage = () => {
   return (
@@ -10,4 +10,4 @@ const MyBookingPage = () => {
   );
 };
 
-export default MyBookingPage; 
+export default MyBookingPage;

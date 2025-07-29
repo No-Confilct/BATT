@@ -39,9 +39,7 @@
     "totalPrice": 173000,
     "ticketPrice": 170000,
     "bookingFee": 3000,
-    "seats": [
-      { "grade": "R", "seatNumber": "1층 12열 4", "price": 170000 }
-    ],
+    "seats": [{ "grade": "R", "seatNumber": "1층 12열 4", "price": 170000 }],
     "payment": {
       "method": "카드",
       "cardName": "신한카드/123456**********",
@@ -73,4 +71,4 @@
       "installments": "일시불"
     }
   }
-] 
+]

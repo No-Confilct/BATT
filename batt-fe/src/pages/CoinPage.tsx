@@ -1,5 +1,5 @@
-import MyCoinBox from '../components/MyCoinBox';
-import styles from '../styles/CoinPage.module.css';
+import MyCoinBox from "../components/MyCoinBox";
+import styles from "../styles/CoinPage.module.css";
 
 const CoinPage = () => {
   return (
@@ -10,4 +10,4 @@ const CoinPage = () => {
   );
 };
 
-export default CoinPage; 
+export default CoinPage;
