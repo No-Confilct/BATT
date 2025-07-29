@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ssafy.batt.api.dto.SeatResponse;
-import ssafy.batt.api.service.SeatService;
+import ssafy.batt.api.controller.seat.response.SeatResponse;
+import ssafy.batt.api.service.seat.SeatService;
 
 @RestController
 @RequiredArgsConstructor

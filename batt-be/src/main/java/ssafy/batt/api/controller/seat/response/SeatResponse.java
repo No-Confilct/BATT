@@ -1,4 +1,4 @@
-package ssafy.batt.api.dto;
+package ssafy.batt.api.controller.seat.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

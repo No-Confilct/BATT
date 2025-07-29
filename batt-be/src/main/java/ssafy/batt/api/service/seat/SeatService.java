@@ -1,10 +1,10 @@
-package ssafy.batt.api.service;
+package ssafy.batt.api.service.seat;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ssafy.batt.api.dto.SeatResponse;
+import ssafy.batt.api.controller.seat.response.SeatResponse;
 import ssafy.batt.domain.seat.Seat;
 import ssafy.batt.domain.seat.SeatRepository;
 import ssafy.batt.domain.seat.Status;

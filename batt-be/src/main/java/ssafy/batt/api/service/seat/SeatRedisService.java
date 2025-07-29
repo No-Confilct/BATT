@@ -1,4 +1,4 @@
-package ssafy.batt.api.service;
+package ssafy.batt.api.service.seat;
 
 import java.time.Duration;
 import java.util.Set;
