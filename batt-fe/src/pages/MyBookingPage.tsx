@@ -1,4 +1,4 @@
-import MyBookingBox from "../components/MyBookingBox";
+import MyBookingBox from "../components/mypage/MyBookingBox";
 import styles from "../styles/MyBookingPage.module.css";
 
 const MyBookingPage = () => {

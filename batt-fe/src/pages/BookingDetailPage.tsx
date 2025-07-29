@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import BookingDetailBox from "../components/BookingDetailBox";
+import BookingDetailBox from "../components/mypage/BookingDetailBox";
 import styles from "../styles/BookingDetailPage.module.css";
 
 const BookingDetailPage = () => {

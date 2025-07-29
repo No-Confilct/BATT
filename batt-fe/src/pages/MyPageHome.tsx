@@ -1,4 +1,4 @@
-import MypageBox from "../components/MypageBox";
+import MypageBox from "../components/mypage/MypageBox";
 import styles from "../styles/MyPageHome.module.css";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";

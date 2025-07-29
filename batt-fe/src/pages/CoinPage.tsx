@@ -1,4 +1,4 @@
-import MyCoinBox from "../components/MyCoinBox";
+import MyCoinBox from "../components/mypage/MyCoinBox";
 import styles from "../styles/CoinPage.module.css";
 
 const CoinPage = () => {

@@ -1,4 +1,4 @@
-import MyInfoBox from "../components/MyInfoBox";
+import MyInfoBox from "../components/mypage/MyInfoBox";
 import styles from "../styles/MyInfoPage.module.css";
 
 const MyInfoPage = () => {

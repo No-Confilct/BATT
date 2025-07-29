@@ -1,5 +1,5 @@
 import { Routes, Route, Outlet } from "react-router-dom";
-import MypageSidebar from "../components/MypageSidebar";
+import MypageSidebar from "../components/mypage/MypageSidebar";
 import styles from "../styles/MypageLayout.module.css";
 import MyPageHome from "./MyPageHome";
 import MyInfoPage from "./MyInfoPage";

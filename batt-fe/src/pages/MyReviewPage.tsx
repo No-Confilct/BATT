@@ -1,4 +1,4 @@
-import MyReviewBox from "../components/MyReviewBox";
+import MyReviewBox from "../components/mypage/MyReviewBox";
 import styles from "../styles/MyReviewPage.module.css";
 
 const MyReviewPage = () => {

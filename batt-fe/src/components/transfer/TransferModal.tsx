@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "../styles/TransferModal.module.css";
-import type { Ticket } from "./TransferList";
+import type { Ticket } from "./TransferTicketList";
 
 interface TransferModalProps {
   isOpen: boolean;
