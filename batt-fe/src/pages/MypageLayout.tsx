@@ -5,8 +5,7 @@ import MyPageHome from "./MyPageHome";
 import MyInfoPage from "./MyInfoPage";
 import CoinPage from "./CoinPage";
 import MyReviewPage from "./MyReviewPage";
-
-const Bookings = () => <div>예매 내역</div>;
+import MyBookingPage from "../pages/MyBookingPage";
 
 const MypageLayout = () => {
   return (
@@ -16,7 +15,7 @@ const MypageLayout = () => {
         <Routes>
           <Route index element={<MyPageHome />} />
           <Route path="info" element={<MyInfoPage />} />
-          <Route path="bookings" element={<Bookings />} />
+          <Route path="bookings" element={<MyBookingPage />} />
           <Route path="reviews" element={<MyReviewPage />} />
           <Route path="coin" element={<CoinPage />} />
         </Routes>
