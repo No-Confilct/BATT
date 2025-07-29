@@ -30,10 +30,6 @@ public class Seat extends BaseEntity {
   @GeneratedValue(strategy = IDENTITY)
   private Long id;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "performance_schedule_id", nullable = false)
-  private PerformanceSchedule performanceSchedule;
-
   @Column(nullable = false)
   private String number;
 
@@ -44,6 +40,10 @@ public class Seat extends BaseEntity {
 
   @Enumerated(STRING)
   private Status status = AVAILABLE;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "performance_schedule_id", nullable = false)
+  private PerformanceSchedule performanceSchedule;
 
   @OneToMany(mappedBy = "seat")
   private final List<BookingSeat> bookingSeats = new ArrayList<>();

@@ -35,14 +35,6 @@ public class Booking extends BaseEntity {
   @GeneratedValue(strategy = IDENTITY)
   private Long id;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "member_id", nullable = false)
-  private Member member;
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "performance_schedule_id", nullable = false)
-  private PerformanceSchedule performanceSchedule;
-
   @Column(unique = true, nullable = false)
   private String bookingNumber;
 
@@ -61,6 +53,14 @@ public class Booking extends BaseEntity {
   private LocalDateTime cancelledDate;
 
   private Integer cancellationFee;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "member_id", nullable = false)
+  private Member member;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "performance_schedule_id", nullable = false)
+  private PerformanceSchedule performanceSchedule;
 
   @OneToMany(mappedBy = "booking")
   private final List<BookingSeat> bookingSeats = new ArrayList<>();

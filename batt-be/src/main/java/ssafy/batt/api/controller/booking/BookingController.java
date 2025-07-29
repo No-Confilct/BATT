@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.service.booking.BookingService;
+import ssafy.batt.api.service.booking.response.BookingDetailResponse;
 import ssafy.batt.api.service.booking.response.BookingPageResponse;
 
 @RestController
@@ -24,5 +25,14 @@ public class BookingController {
   ) {
     BookingPageResponse bookingPageResponse = bookingService.getMyPageBookingInfo(pageable, memberId);
     return ResponseEntity.ok().body(bookingPageResponse);
+  }
+
+  @GetMapping(params = {"memberId", "bookingId"})
+  public ResponseEntity<BookingDetailResponse> getBookingDetailInfo(
+      @RequestParam Long memberId,
+      @RequestParam Long bookingId
+  ) {
+    BookingDetailResponse bookingDetailResponse = bookingService.getBookingDetailInfo(memberId, bookingId);
+    return ResponseEntity.ok().body(bookingDetailResponse);
   }
 }
