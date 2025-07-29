@@ -10,7 +10,7 @@ import ssafy.batt.domain.seat.Status;
 public class SeatResponse {
 
   private Long seatId;
-  private String seatRow;
+  private Integer seatRow;
   private Integer seatNumber;
   private Grade seatGrade;
   private Integer floor;
