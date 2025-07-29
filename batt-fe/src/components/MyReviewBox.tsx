@@ -113,7 +113,7 @@ const MyReviewBox: React.FC = () => {
   };
 
   return (
-    <div className={styles.myReviewBoxContainer}>
+    <div className={styles.box}>
       <div className={styles.header}>
         <p>*수정 후 포인트 회수 될 수 있습니다.</p>
       </div>
