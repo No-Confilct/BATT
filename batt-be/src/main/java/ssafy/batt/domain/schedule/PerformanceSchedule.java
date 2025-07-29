@@ -35,9 +35,7 @@ public class PerformanceSchedule extends BaseEntity {
   @JoinColumn(name = "performance_id", nullable = false)
   private Performance performance;
 
-  private LocalDateTime showDate;
-
-  private Integer showTime;
+  private LocalDateTime showDateTime;
 
   private Integer totalSeat;
 
