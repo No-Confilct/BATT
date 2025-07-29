@@ -4,6 +4,7 @@ import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
 import static ssafy.batt.domain.schedule.Status.SCHEDULED;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
@@ -35,9 +36,8 @@ public class PerformanceSchedule extends BaseEntity {
   @JoinColumn(name = "performance_id", nullable = false)
   private Performance performance;
 
-  private LocalDateTime showDate;
-
-  private LocalDateTime showTime;
+  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+  private LocalDateTime showDateTime;
 
   private Integer totalSeat;
 
@@ -46,8 +46,10 @@ public class PerformanceSchedule extends BaseEntity {
   @Enumerated(STRING)
   private Status status = SCHEDULED;
 
+  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
   private LocalDateTime performanceStartDate;
 
+  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
   private LocalDateTime performanceEndDate;
 
   @OneToMany(mappedBy = "performanceSchedule")
