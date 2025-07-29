@@ -35,10 +35,24 @@ public class Seat extends BaseEntity {
   private PerformanceSchedule performanceSchedule;
 
   @Column(nullable = false)
-  private String number;
+  private String row;
+
+  @Column(nullable = false)
+  private Integer number;
 
   @Enumerated(STRING)
   private Grade grade;
+
+  @Column(nullable = false)
+  private Integer floor;
+
+  @Column(nullable = false)
+  private String zone;
+
+
+  private String x;
+
+  private String y;
 
   private Integer price;
 
