@@ -4,9 +4,9 @@ import styles from "../styles/MypageLayout.module.css";
 import MyPageHome from "./MyPageHome";
 import MyInfoPage from "./MyInfoPage";
 import CoinPage from "./CoinPage";
+import MyReviewPage from "./MyReviewPage";
 
 const Bookings = () => <div>예매 내역</div>;
-const Reviews = () => <div>리뷰 내역</div>;
 
 const MypageLayout = () => {
   return (
@@ -17,7 +17,7 @@ const MypageLayout = () => {
           <Route index element={<MyPageHome />} />
           <Route path="info" element={<MyInfoPage />} />
           <Route path="bookings" element={<Bookings />} />
-          <Route path="reviews" element={<Reviews />} />
+          <Route path="reviews" element={<MyReviewPage />} />
           <Route path="coin" element={<CoinPage />} />
         </Routes>
         <Outlet />
