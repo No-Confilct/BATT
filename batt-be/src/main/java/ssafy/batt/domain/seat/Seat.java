@@ -35,7 +35,7 @@ public class Seat extends BaseEntity {
   private PerformanceSchedule performanceSchedule;
 
   @Column(nullable = false)
-  private String row;
+  private Integer row;
 
   @Column(nullable = false)
   private Integer number;
