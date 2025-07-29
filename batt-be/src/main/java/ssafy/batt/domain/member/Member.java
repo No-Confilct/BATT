@@ -81,4 +81,8 @@ public class Member extends BaseEntity {
   @OneToMany(mappedBy = "member")
   private final List<Review> reviews = new ArrayList<>();
 
+  public void softDelete() {
+    this.isActive = false;
+    this.deletedAt = LocalDateTime.now();
+  }
 }
