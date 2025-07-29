@@ -29,8 +29,6 @@ export default function Confirmation({
     userInfo.user.phone !== "" &&
     userInfo.user.email !== "" &&
     userInfo.agreed
-
-  console.log(userInfo.agreed)
   return (
     <Grid
       container

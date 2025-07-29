@@ -5,6 +5,7 @@ import seatData from "@/assets/seats.json"; // Assuming you have a JSON file wit
 import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
+import { useSearchParams } from "react-router-dom";
 const seats: Seat[] = (seatData as any[]).map(seat => ({
   ...seat,
   seatGrade: seat.seatGrade as Seat['seatGrade'],
@@ -21,17 +22,25 @@ export default function BookingPage() {
     performance: "뮤지컬 멤피스",
     theater: "예술의 전당",
   }
+  const [searchParams] = useSearchParams()
+  const step = searchParams.get("step") || "seat"
   return (
     <div>
       <Header />
-      <ChoosingSeats
-        seats={seats}
-        selectedSeats={selectedSeats}
-        setSelectedSeats={setSelectedSeats}
-      />
-      <Confirmation
-        bookingInfo={bookingInfo}
-      />
+      <div>
+        {step === "seat" &&
+          <ChoosingSeats
+            seats={seats}
+            selectedSeats={selectedSeats}
+            setSelectedSeats={setSelectedSeats}
+          />}
+        {step === "confirm" &&
+          <Confirmation
+            bookingInfo={bookingInfo}
+          />
+        }
+      </div>
+
     </div>
 
   )

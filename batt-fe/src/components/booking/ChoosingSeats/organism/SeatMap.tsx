@@ -10,6 +10,9 @@ interface Props {
   selectedSeats: Seat[]
   setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
 }
+
+
+
 export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Props) {
   const [scale, setScale] = useState(1)
   const toggle = (seat: Seat) => {
@@ -21,12 +24,17 @@ export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Prop
       <div
         style={{
           width: "100%",
-          height: "500px",
+          height: "auto",
           overflow: "scroll",
-          scrollbarWidth: "none",
+          // scrollbarWidth: "none",
         }}>
         <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-          <svg width={800} height={500}>
+          <svg
+            viewBox="0 0 1000 600"
+            width={800} 
+            height={500}
+            preserveAspectRatio="xMidYMid meet"
+          >
 
             {seats.map(seat => (
               <SeatItem

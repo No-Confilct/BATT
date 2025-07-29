@@ -6,6 +6,7 @@ interface Props {
   onRemoveSeat: (id: string) => void
 }
 
+
 export default function SelectedSeatsList({
   selectedSeats,
   onRemoveSeat,
@@ -51,6 +52,7 @@ export default function SelectedSeatsList({
       >
         <NextButton
           isAble={selectedSeats.length > 0}
+          nextStep="confirm"
           text="다음" />
       </div>
     </div>

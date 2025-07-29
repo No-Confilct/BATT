@@ -1,6 +1,6 @@
 import { Box } from "@mui/joy";
 import { Checkbox, FormControlLabel } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 
 interface Props {
   setUserInfo: (field: 'agreed', value: boolean) => void;
@@ -9,8 +9,6 @@ export default function TsAndCs({setUserInfo}: Props) {
     const [checked, setChecked] = React.useState([false, false, false])
     const handleAllChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setChecked([event.target.checked, event.target.checked, event.target.checked])
-        console.log(checked[0], checked[1], checked[2])
-        setUserInfo('agreed', allChecked)
     }
     const handleSingleChange = (idx: number) => (event: React.ChangeEvent<HTMLInputElement>) => {
         const newChecked = [...checked]
@@ -18,6 +16,10 @@ export default function TsAndCs({setUserInfo}: Props) {
         setChecked(newChecked)
     }
     const allChecked = checked.every(value => value === true)
+    useEffect(() => {
+        setUserInfo('agreed', allChecked)
+    }, [checked])
+    
     const terms = (
         <Box
             sx={{
