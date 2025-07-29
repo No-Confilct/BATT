@@ -26,6 +26,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
         display: "flex",
         flexDirection: "row",
         justifyContent: "center",
+        alignItems: "center",
         p: "20px",
         gap: "50px",
         flexShrink: 0,
@@ -43,11 +44,13 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
       >
         <Box
           sx={{
-            height: "100%",
+            height: "180px",
             m: 0,
+            display: "flex",
+            alignItems: "center",
             "& img": {
-              width: "133px",
-              height: "180px",
+              // width: "133px",
+              height: "150px",
               objectFit: "cover"
             }
           }}>

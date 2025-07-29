@@ -63,7 +63,9 @@ const MainPage = () => {
 	return (
 		<Box
 			sx={{
+				width: "100%",
 				m: 0,
+				p: 0,
 				display: "flex",
 				flexDirection: "column",
 				justifyContent: "center",
@@ -74,6 +76,9 @@ const MainPage = () => {
 				className="slider-container"
 				sx={{
 					width: "100%",
+					m: 0,
+					p: 0,
+					mb: "20px"
 				}}
 			>
 				<Slider {...settings}>
