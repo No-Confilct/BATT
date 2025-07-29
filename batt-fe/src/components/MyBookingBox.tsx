@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from '../styles/MyBookingBox.module.css';
 
 interface Booking {
@@ -16,6 +17,7 @@ const ITEMS_PER_PAGE = 10;
 const MyBookingBox: React.FC = () => {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchBookings = async () => {
@@ -29,6 +31,10 @@ const MyBookingBox: React.FC = () => {
     };
     fetchBookings();
   }, []);
+
+  const handleRowClick = (bookingNumber: string) => {
+    navigate(`/mypage/bookings/${bookingNumber}`);
+  };
 
   const totalPages = Math.ceil(bookings.length / ITEMS_PER_PAGE);
   const currentBookings = bookings.slice(
@@ -75,7 +81,7 @@ const MyBookingBox: React.FC = () => {
         </thead>
         <tbody>
           {currentBookings.map((booking, index) => (
-            <tr key={booking.id}>
+            <tr key={booking.id} onClick={() => handleRowClick(booking.bookingNumber)} className={styles.clickableRow}>
               <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
               <td>{booking.bookingDate}</td>
               <td>{booking.bookingNumber}</td>

@@ -37,6 +37,10 @@
   background-color: #f1f3f5;
 }
 
+.clickableRow {
+  cursor: pointer;
+}
+
 .cancelled {
   color: #fa5252;
   font-weight: 500;
