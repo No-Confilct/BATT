@@ -19,7 +19,7 @@ public class BookingResponse {
   private String bookingNumber;
 
   @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime showDate;
+  private LocalDateTime showDateTime;
 
   private Integer seatCount;
 
