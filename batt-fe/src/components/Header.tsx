@@ -24,7 +24,7 @@ const Header = () => {
 
   // temp data
   // const [isLoggedin, setIsLoggedin] = useState<boolean>(true);
-  const [isLoggedin, setIsLoggedin] = useState<boolean>(false)
+  const [isLoggedin, setIsLoggedin] = useState<boolean>(false);
   const [battPoint, setBattPoint] = useState<number>(9999);
   // temp end
 

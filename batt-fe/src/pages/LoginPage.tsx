@@ -1,7 +1,6 @@
 import { AspectRatio, Box, Button, Typography } from "@mui/joy";
 import React from "react";
 
-
 const LoginPage = () => {
   return (
     <Box
@@ -53,12 +52,17 @@ const LoginPage = () => {
             p: "12px 16px",
           }}
         >
-          <Typography sx={{
-            position: "relative",
-            width: "100%",
-            fontSize: "16px"
-          }}>
-            <img src="/src/assets/images/logo_kakao_20.svg" style={{ position: "absolute", left: 0 }} />
+          <Typography
+            sx={{
+              position: "relative",
+              width: "100%",
+              fontSize: "16px",
+            }}
+          >
+            <img
+              src="/src/assets/images/logo_kakao_20.svg"
+              style={{ position: "absolute", left: 0 }}
+            />
             카카오로 시작하기
           </Typography>
         </Button>
@@ -70,12 +74,17 @@ const LoginPage = () => {
             p: "12px 16px",
           }}
         >
-          <Typography sx={{
-            position: "relative",
-            width: "100%",
-            fontSize: "16px"
-          }}>
-            <img src="/src/assets/images/logo_naver_20.svg" style={{ position: "absolute", left: 0 }} />
+          <Typography
+            sx={{
+              position: "relative",
+              width: "100%",
+              fontSize: "16px",
+            }}
+          >
+            <img
+              src="/src/assets/images/logo_naver_20.svg"
+              style={{ position: "absolute", left: 0 }}
+            />
             네이버로 시작하기
           </Typography>
         </Button>

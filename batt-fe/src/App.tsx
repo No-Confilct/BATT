@@ -7,10 +7,9 @@ import LoginPage from "./pages/LoginPage";
 
 function App() {
   const location = useLocation();
-  const hideHeaderPaths = ['/login']; // 이 경로에서는 Header를 숨김
+  const hideHeaderPaths = ["/login"]; // 이 경로에서는 Header를 숨김
 
   const isHeaderVisible = !hideHeaderPaths.includes(location.pathname);
-
 
   return (
     <>
