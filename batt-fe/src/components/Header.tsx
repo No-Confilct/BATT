@@ -14,8 +14,11 @@ const Header = () => {
 
   const [searchInput, setSearchInput] = useState<string>('')
 
+  // temp data 
   const [isLoggedin, setIsLoggedin] = useState<boolean>(true)
+  // const [isLoggedin, setIsLoggedin] = useState<boolean>(false)
   const [battPoint, setBattPoint] = useState<number>(9999)
+  // temp end
 
   return (
     <Box
@@ -27,7 +30,6 @@ const Header = () => {
         alignItems: "center",
         justifySelf: "center",
         m: 0,
-        // mx: "144px",
         mt: "20px",
         p: 0
       }}
@@ -50,7 +52,9 @@ const Header = () => {
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              // console.log(searchInput)
+              // temp
+              alert(`검색어 테스트: ${searchInput}`)
+              // temp end
             }}
           >
             <Input
