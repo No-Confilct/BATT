@@ -1,10 +1,14 @@
 package ssafy.batt.api.service.seat;
 
+import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ssafy.batt.api.controller.seat.response.SeatHoldResponse;
 import ssafy.batt.api.controller.seat.response.SeatResponse;
+import ssafy.batt.common.exception.SeatHoldException;
 import ssafy.batt.domain.seat.Seat;
 import ssafy.batt.domain.seat.SeatRepository;
 import ssafy.batt.domain.seat.Status;
@@ -25,19 +29,7 @@ public class SeatService {
           Long heldByUserId = seatRedisService.getHoldingUser(seat.getId());
           Status effectiveStatus = determineEffectiveStatus(seat.getStatus(), heldByUserId);
           
-          return new SeatResponse(
-              seat.getId(),
-              seat.getRow(),
-              seat.getNumber(),
-              seat.getGrade(),
-              seat.getFloor(),
-              seat.getZone(),
-              seat.getPrice(),
-              seat.getX(),
-              seat.getY(),
-              effectiveStatus,
-              heldByUserId
-          );
+          return SeatResponse.of(seat, effectiveStatus, heldByUserId);
         })
         .toList();
   }
@@ -72,6 +64,28 @@ public class SeatService {
   @Transactional
   public void extendSeatHold(Long seatId, Long userId) {
     seatRedisService.extendHold(seatId, userId);
+  }
+
+  @Transactional
+  public SeatHoldResponse holdSeats(List<Long> seatIds, Long userId) {
+    List<Long> heldSeatIds = new ArrayList<>();
+    List<Long> failedSeatIds = new ArrayList<>();
+    
+    for (Long seatId : seatIds) {
+      if (holdSeat(seatId, userId)) {
+        heldSeatIds.add(seatId);
+      } else {
+        failedSeatIds.add(seatId);
+      }
+    }
+    
+    if (!failedSeatIds.isEmpty()) {
+      throw new SeatHoldException("요청하신 좌석 중 일부가 이미 다른 사용자에게 점유되었습니다.");
+    }
+    
+    Instant holdExpiresAt = Instant.now().plus(seatRedisService.getHoldDuration());
+    
+    return new SeatHoldResponse(heldSeatIds, failedSeatIds, holdExpiresAt);
   }
 
 }
