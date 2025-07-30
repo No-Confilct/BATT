@@ -58,11 +58,11 @@ const Header = () => {
             }}
           >
             <Input
-              placeholder="공연 검색하기"
+              placeholder="공연명을 입력해 주세요"
               variant="soft"
               size="md"
               sx={{
-                width: "500px",
+                width: "400px",
                 "--Input-focusedThickness": 0,
               }}
               endDecorator={<IconButton type="submit" color="neutral"><Search /></IconButton>}
