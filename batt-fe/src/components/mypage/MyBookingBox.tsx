@@ -1,68 +1,51 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import styles from "../styles/MyBookingBox.module.css";
-
-interface Booking {
-  id: number;
-  bookingDate: string;
-  bookingNumber: string;
-  performanceTitle: string;
-  viewingDate: string;
-  quantity: number;
-  status: "예매완료" | "취소";
-}
-
-const ITEMS_PER_PAGE = 10;
+import { useQuery } from "@tanstack/react-query";
+import styles from "../../styles/MyBookingBox.module.css";
+import type { BookingListPage } from "../../types/BookingListPage";
+import { fetchBookings } from "../../lib/api/bookings";
 
 const MyBookingBox: React.FC = () => {
-  const [bookings, setBookings] = useState<Booking[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [page, setPage] = useState(0);
   const navigate = useNavigate();
+  const memberId = 1;
+  const pageSize = 10;
 
-  useEffect(() => {
-    const fetchBookings = async () => {
-      try {
-        const response = await fetch("/data/myBookings.json");
-        const data = await response.json();
-        setBookings(data);
-      } catch (error) {
-        console.error("Failed to fetch bookings:", error);
-      }
-    };
-    fetchBookings();
-  }, []);
+  const {
+    data: bookingData,
+    isLoading,
+    isError,
+    error,
+  } = useQuery<BookingListPage, Error>({
+    queryKey: ["bookings", memberId, page],
+    queryFn: () => fetchBookings({ memberId, page, size: pageSize }),
+    placeholderData: (previousData) => previousData,
+  });
 
-  const handleRowClick = (bookingNumber: string) => {
-    navigate(`/mypage/bookings/${bookingNumber}`);
-  };
-
-  const totalPages = Math.ceil(bookings.length / ITEMS_PER_PAGE);
-  const currentBookings = bookings.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE,
-  );
-
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
-    }
+  const handleRowClick = (bookingId: number) => {
+    navigate(`/mypage/bookings/${bookingId}`);
   };
 
   const renderPageNumbers = () => {
+    if (!bookingData) return null;
     const pageNumbers = [];
-    for (let i = 1; i <= totalPages; i++) {
+    for (let i = 0; i < bookingData.pageInfo.totalPages; i++) {
       pageNumbers.push(
         <span
           key={i}
-          onClick={() => handlePageChange(i)}
-          className={currentPage === i ? styles.activePage : ""}
+          onClick={() => setPage(i)}
+          className={page === i ? styles.activePage : ""}
         >
-          {i}
+          {i + 1}
         </span>,
       );
     }
     return pageNumbers;
   };
+
+  if (isLoading) return <div>로딩 중...</div>;
+  if (isError) return <div>에러: {error.message}</div>;
+  if (!bookingData) return <div>예매 내역을 불러올 수 없습니다.</div>;
 
   return (
     <div className={styles.box}>
@@ -79,23 +62,25 @@ const MyBookingBox: React.FC = () => {
           </tr>
         </thead>
         <tbody>
-          {currentBookings.map((booking, index) => (
+          {bookingData.bookings.map((booking, index) => (
             <tr
               key={booking.id}
-              onClick={() => handleRowClick(booking.bookingNumber)}
+              onClick={() => handleRowClick(booking.id)}
               className={styles.clickableRow}
             >
-              <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
-              <td>{booking.bookingDate}</td>
+              <td>
+                {(page * pageSize) + index + 1}
+              </td>
+              <td>{booking.bookingCreatedAt}</td>
               <td>{booking.bookingNumber}</td>
-              <td>{booking.performanceTitle}</td>
-              <td>{booking.viewingDate}</td>
-              <td>{booking.quantity}매</td>
+              <td>{booking.title}</td>
+              <td>{booking.showDate}</td>
+              <td>{booking.seatCount}매</td>
               <td>
                 <span
-                  className={booking.status === "취소" ? styles.cancelled : ""}
+                  className={booking.status === "CANCELLED" ? styles.cancelled : ""}
                 >
-                  {booking.status}
+                  {booking.status === "CONFIRMED" ? "예매완료" : "취소"}
                 </span>
               </td>
             </tr>
@@ -103,9 +88,9 @@ const MyBookingBox: React.FC = () => {
         </tbody>
       </table>
       <div className={styles.pagination}>
-        <span onClick={() => handlePageChange(currentPage - 1)}>&lt;</span>
+        <span onClick={() => setPage((prev) => Math.max(prev - 1, 0))}>&lt;</span>
         {renderPageNumbers()}
-        <span onClick={() => handlePageChange(currentPage + 1)}>&gt;</span>
+        <span onClick={() => setPage((prev) => Math.min(prev + 1, bookingData.pageInfo.totalPages - 1))}>&gt;</span>
       </div>
     </div>
   );

@@ -65,3 +65,13 @@
   font-weight: bold;
   color: #212529;
 }
+
+.pagination button:disabled {
+  cursor: not-allowed;
+  color: #dee2e6;
+}
+
+.pagination button.activePage {
+  color: #212529;
+  font-weight: 700;
+}
