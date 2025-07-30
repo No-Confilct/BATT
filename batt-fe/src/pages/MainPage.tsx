@@ -64,21 +64,25 @@ const MainPage = () => {
 		<Box
 			sx={{
 				width: "100%",
-				m: 0,
+				maxWidth: "1440px",
+				mx: "auto",
 				p: 0,
 				display: "flex",
 				flexDirection: "column",
 				justifyContent: "center",
 				alignItems: "center",
+					overflowX: "hidden",
 			}}
 		>
 			<Box
 				className="slider-container"
 				sx={{
 					width: "100%",
-					m: 0,
+					maxWidth: "1440px",
+					mx: "auto",
 					p: 0,
-					mb: "20px"
+					mb: "20px",
+					position: "relative",
 				}}
 			>
 				<Slider {...settings}>

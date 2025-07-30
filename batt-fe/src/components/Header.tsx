@@ -89,7 +89,7 @@ const Header = () => {
           height: "80px",
           m: 0,
           p: 0,
-          display: "felx",
+          display: "flex",
           justifyContent: "center",
         }}
       >
@@ -113,19 +113,20 @@ const Header = () => {
             <Tab
               variant="plain"
               sx={{
-                "&.Mui-selected": { bgcolor: "white", fontWeight: "bold" },
+                bgcolor: "transparent",
+                "&.Mui-selected": { bgcolor: "transparent", fontWeight: "bold" },
               }}
               indicatorPlacement="top"
-              color=""
             >
               홈
             </Tab>
             <Tab
+              variant="plain"
               sx={{
-                "&.Mui-selected": { fontWeight: "bold" }
+                bgcolor: "transparent",
+                "&.Mui-selected": { bgcolor: "transparent", fontWeight: "bold" },
               }}
               indicatorPlacement="top"
-              color=""
             >
               양도
             </Tab>

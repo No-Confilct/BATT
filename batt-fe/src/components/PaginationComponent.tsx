@@ -1,5 +1,6 @@
 import React from "react";
 import { Pagination } from "@mui/material";
+import { Box } from "@mui/joy";
 
 interface Props {
   totalPages: number;
@@ -15,16 +16,21 @@ const PaginationComponent: React.FC<Props> = ({ totalPages, setPage, currentPage
   }
 
   return (
+    <Box>
       <Pagination
         count={totalPages}
         size="large"
         page={currentPage}
         onChange={handleChange}
         sx={{
-          display: "flex",
+          width: "100%",
+          maxWidth: "1152px",
+          mx: "auto",
           my: 3
         }}
       />
+    </Box>
+
   );
 };
 

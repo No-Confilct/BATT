@@ -12,14 +12,15 @@ const MainPerformanceList:React.FC<OwnProp> = ({performances}) => {
   return (
     <Box
       sx={{
-        width: "1152px",
+        width: "100%",
+        maxWidth: "1152px",
         display: "flex",
         flexDirection: "row",
         justifyContent: "flex-start",
         flexWrap: 'wrap',
         gap: "37.3px",
         p: 0,
-        mx: 0,
+        mx: "auto",
         my: "20px",
       }}
     >

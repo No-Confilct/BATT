@@ -37,7 +37,9 @@ const SortSelector:React.FC<Props> = ({ setSelectedStandard, setPage }) => {
   return (
     <Box
       sx={{
-        width: "1152px",
+        width: "100%",
+        maxWidth: "1152px",
+        mx: "auto",
         display: "flex",
         justifyContent: 'flex-end'
       }}
