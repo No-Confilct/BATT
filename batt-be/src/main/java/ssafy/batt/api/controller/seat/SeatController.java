@@ -5,8 +5,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ssafy.batt.api.controller.seat.request.SeatHoldRequest;
+import ssafy.batt.api.controller.seat.response.SeatHoldResponse;
 import ssafy.batt.api.controller.seat.response.SeatResponse;
 import ssafy.batt.api.service.seat.SeatService;
 
@@ -23,6 +27,16 @@ public class SeatController {
     
     List<SeatResponse> seats = seatService.getSeatsByPerformanceScheduleId(performanceScheduleId);
     return ResponseEntity.ok().body(seats);
+  }
+
+  @PostMapping("/performance-schedules/{performanceScheduleId}/seats/hold/{memberId}")
+  public ResponseEntity<SeatHoldResponse> holdSeats(
+      @PathVariable Long performanceScheduleId,
+      @PathVariable Long memberId,
+      @RequestBody SeatHoldRequest request) {
+    
+    SeatHoldResponse response = seatService.holdSeats(request.getSeatIds(), memberId);
+    return ResponseEntity.ok().body(response);
   }
 
 }
