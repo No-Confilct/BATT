@@ -1,40 +1,29 @@
-import React, { useState, useEffect } from "react";
-import styles from "../styles/MyReviewBox.module.css";
-
-interface Review {
-  id: number;
-  performanceTitle: string;
-  author: string;
-  rating: number;
-  content: string;
-  createdAt: string;
-}
-
-const ITEMS_PER_PAGE = 5;
+import React, { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import styles from "../../styles/MyReviewBox.module.css";
+import type { Review } from "../../types/Review";
+import type { ReviewPage } from "../../types/ReviewPage";
+import { fetchReviews } from "../../lib/api/reviews";
 
 const MyReviewBox: React.FC = () => {
-  const [reviews, setReviews] = useState<Review[]>([]);
+  const [page, setPage] = useState(0);
+  const memberId = 1;
+  const pageSize = 5;
+
+  const {
+    data: reviewData,
+    isLoading,
+    isError,
+    error,
+  } = useQuery<ReviewPage, Error>({
+    queryKey: ["reviews", memberId, page],
+    queryFn: () => fetchReviews({ memberId, page, size: pageSize }),
+    placeholderData: (previousData) => previousData,
+  });
+
   const [editingReviewId, setEditingReviewId] = useState<number | null>(null);
   const [editedContent, setEditedContent] = useState("");
   const [editedRating, setEditedRating] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const response = await fetch("/data/myReviews.json");
-        if (!response.ok) {
-          throw new Error("리뷰 데이터를 불러오는데 실패했습니다.");
-        }
-        const data = await response.json();
-        setReviews(data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchReviews();
-  }, []);
 
   const handleEditClick = (review: Review) => {
     setEditingReviewId(review.id);
@@ -49,13 +38,6 @@ const MyReviewBox: React.FC = () => {
   const handleSaveEdit = (reviewId: number) => {
     console.log(
       `Saving review ${reviewId} with content: ${editedContent} and rating: ${editedRating}`,
-    );
-    setReviews(
-      reviews.map((review) =>
-        review.id === reviewId
-          ? { ...review, content: editedContent, rating: editedRating }
-          : review,
-      ),
     );
     setEditingReviewId(null);
   };
@@ -112,32 +94,26 @@ const MyReviewBox: React.FC = () => {
     return <div className={styles.starRating}>{stars}</div>;
   };
 
-  const totalPages = Math.ceil(reviews.length / ITEMS_PER_PAGE);
-  const currentReviews = reviews.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE,
-  );
-
-  const handlePageChange = (page: number) => {
-    if (page < 1 || page > totalPages) return;
-    setCurrentPage(page);
-  };
-
   const renderPageNumbers = () => {
+    if (!reviewData) return null;
     const pageNumbers = [];
-    for (let i = 1; i <= totalPages; i++) {
+    for (let i = 0; i < reviewData.pageInfo.totalPages; i++) {
       pageNumbers.push(
         <span
           key={i}
-          onClick={() => handlePageChange(i)}
-          className={currentPage === i ? styles.activePage : ""}
+          onClick={() => setPage(i)}
+          className={page === i ? styles.activePage : ""}
         >
-          {i}
+          {i + 1}
         </span>,
       );
     }
     return pageNumbers;
   };
+
+  if (isLoading) return <div>로딩 중...</div>;
+  if (isError) return <div>에러: {error.message}</div>;
+  if (!reviewData) return <div>리뷰 데이터를 불러올 수 없습니다.</div>; // 데이터가 없을 경우를 대비
 
   return (
     <div className={styles.box}>
@@ -145,7 +121,7 @@ const MyReviewBox: React.FC = () => {
         <p>*수정 후 포인트 회수 될 수 있습니다.</p>
       </div>
       <hr className={styles.divider} />
-      {currentReviews.map((review) => (
+      {reviewData?.reviews.map((review) => (
         <div key={review.id} className={styles.reviewItem}>
           <div className={styles.reviewHeader}>
             <span className={styles.performanceTitle}>
@@ -157,7 +133,7 @@ const MyReviewBox: React.FC = () => {
               ) : (
                 <StarRating rating={review.rating} />
               )}
-              <span className={styles.author}>{review.author}</span>
+              <span className={styles.author}>{review.email}</span>
               <span className={styles.createdAt}>{review.createdAt}</span>
               {editingReviewId === review.id ? (
                 <>
@@ -198,9 +174,9 @@ const MyReviewBox: React.FC = () => {
         </div>
       ))}
       <div className={styles.pagination}>
-        <span onClick={() => handlePageChange(currentPage - 1)}>&lt;</span>
+        <span onClick={() => setPage((prev) => Math.max(prev - 1, 0))}>&lt;</span>
         {renderPageNumbers()}
-        <span onClick={() => handlePageChange(currentPage + 1)}>&gt;</span>
+        <span onClick={() => setPage((prev) => Math.min(prev + 1, reviewData.pageInfo.totalPages - 1))}>&gt;</span>
       </div>
     </div>
   );
