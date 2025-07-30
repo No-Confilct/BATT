@@ -23,8 +23,8 @@ const Header = () => {
   const [searchInput, setSearchInput] = useState<string>("");
 
   // temp data
-  const [isLoggedin, setIsLoggedin] = useState<boolean>(true);
-  // const [isLoggedin, setIsLoggedin] = useState<boolean>(false)
+  // const [isLoggedin, setIsLoggedin] = useState<boolean>(true);
+  const [isLoggedin, setIsLoggedin] = useState<boolean>(false)
   const [battPoint, setBattPoint] = useState<number>(9999);
   // temp end
 
@@ -106,7 +106,7 @@ const Header = () => {
             </Breadcrumbs>
           ) : (
             <Breadcrumbs>
-              <Link color="neutral" level="title-sm">
+              <Link color="neutral" level="title-sm" href="/login">
                 로그인
               </Link>
             </Breadcrumbs>
