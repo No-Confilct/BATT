@@ -8,12 +8,15 @@ interface Props {
   currentPage: number;
 }
 
-const PaginationComponent: React.FC<Props> = ({ totalPages, setPage, currentPage }) => {
-
+const PaginationComponent: React.FC<Props> = ({
+  totalPages,
+  setPage,
+  currentPage,
+}) => {
   const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
-    setPage(value)
+    setPage(value);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  };
 
   return (
     <Box>
@@ -26,11 +29,10 @@ const PaginationComponent: React.FC<Props> = ({ totalPages, setPage, currentPage
           width: "100%",
           maxWidth: "1152px",
           mx: "auto",
-          my: 3
+          my: 3,
         }}
       />
     </Box>
-
   );
 };
 

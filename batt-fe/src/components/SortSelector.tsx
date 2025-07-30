@@ -1,7 +1,7 @@
 import { Box } from "@mui/joy";
 import React from "react";
-import Select from '@mui/joy/Select';
-import Option from '@mui/joy/Option';
+import Select from "@mui/joy/Select";
+import Option from "@mui/joy/Option";
 
 type standard = {
   name: string;
@@ -15,24 +15,21 @@ const sortStandards: standard[] = [
   { name: "최신순", value: "latest" },
 ];
 
-
 interface Props {
   setSelectedStandard: React.Dispatch<React.SetStateAction<string>>;
   setPage: React.Dispatch<React.SetStateAction<number>>;
-};
+}
 
-
-const SortSelector:React.FC<Props> = ({ setSelectedStandard, setPage }) => {
-
+const SortSelector: React.FC<Props> = ({ setSelectedStandard, setPage }) => {
   const handleChange = (
     _: React.SyntheticEvent | null,
     newValue: string | null,
   ) => {
     if (newValue !== null) {
-      setSelectedStandard(newValue)
-      setPage(1)
+      setSelectedStandard(newValue);
+      setPage(1);
     }
-  }
+  };
 
   return (
     <Box
@@ -41,23 +38,24 @@ const SortSelector:React.FC<Props> = ({ setSelectedStandard, setPage }) => {
         maxWidth: "1152px",
         mx: "auto",
         display: "flex",
-        justifyContent: 'flex-end'
+        justifyContent: "flex-end",
       }}
     >
       <Select
         defaultValue={sortStandards[0].value}
         onChange={handleChange}
         sx={{
-          width: "130px"
+          width: "130px",
         }}
       >
         {sortStandards.map((standard) => (
-          <Option key={standard.name} value={standard.value}>{standard.name}</Option>
+          <Option key={standard.name} value={standard.value}>
+            {standard.name}
+          </Option>
         ))}
       </Select>
-    </Box >
+    </Box>
   );
-
 };
 
 export default SortSelector;

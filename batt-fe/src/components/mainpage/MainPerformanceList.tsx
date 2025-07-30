@@ -7,8 +7,7 @@ interface OwnProp {
   performances: Performance[];
 }
 
-const MainPerformanceList:React.FC<OwnProp> = ({performances}) => {
-
+const MainPerformanceList: React.FC<OwnProp> = ({ performances }) => {
   return (
     <Box
       sx={{
@@ -17,7 +16,7 @@ const MainPerformanceList:React.FC<OwnProp> = ({performances}) => {
         display: "flex",
         flexDirection: "row",
         justifyContent: "flex-start",
-        flexWrap: 'wrap',
+        flexWrap: "wrap",
         gap: "37.3px",
         p: 0,
         mx: "auto",
@@ -25,7 +24,10 @@ const MainPerformanceList:React.FC<OwnProp> = ({performances}) => {
       }}
     >
       {performances.map((performance) => (
-        <MainPerformanceCard key={performance.id} performanceInfo={performance} />
+        <MainPerformanceCard
+          key={performance.id}
+          performanceInfo={performance}
+        />
       ))}
     </Box>
   );

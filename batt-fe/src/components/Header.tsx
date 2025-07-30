@@ -1,8 +1,16 @@
-import { Box, Input, Tab, TabList, Tabs, IconButton, Breadcrumbs, Link } from "@mui/joy";
+import {
+  Box,
+  Input,
+  Tab,
+  TabList,
+  Tabs,
+  IconButton,
+  Breadcrumbs,
+  Link,
+} from "@mui/joy";
 import { useNavigate, useLocation } from "react-router-dom";
 import React, { useState } from "react";
 import { Search } from "@mui/icons-material";
-
 
 const Header = () => {
   const navigate = useNavigate();
@@ -12,48 +20,57 @@ const Header = () => {
   const tabMap = ["/", "/transfer"];
   const currentTab = tabMap.indexOf(currentPath);
 
-  const [searchInput, setSearchInput] = useState<string>('')
+  const [searchInput, setSearchInput] = useState<string>("");
 
-  // temp data 
-  const [isLoggedin, setIsLoggedin] = useState<boolean>(true)
+  // temp data
+  const [isLoggedin, setIsLoggedin] = useState<boolean>(true);
   // const [isLoggedin, setIsLoggedin] = useState<boolean>(false)
-  const [battPoint, setBattPoint] = useState<number>(9999)
+  const [battPoint, setBattPoint] = useState<number>(9999);
   // temp end
 
   return (
     <Box
       sx={{
-        boxSizing: "border-box",
         width: "100%",
+        maxWidth: "1440px",
+        mx: "auto",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifySelf: "center",
-        m: 0,
-        mt: "20px",
-        p: 0
+        p: 0,
       }}
     >
       <Box
         sx={{
-          width: "1152px",
-          height: "80px",
-          p: 0,
+          width: "90%",
+          height: "60px",
           m: 0,
+          p: 0,
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
         }}
       >
-        <Box onClick={() => navigate("/")} >
-          <img src="logo imgae path" alt="BATT logo image" />
+        <Box onClick={() => navigate("/")}>
+          <img src="/images/Logo.png" alt="BATT 캐릭터" height="40px" />
+          <img src="/images/Logo(BATT).png" alt="BATT 로고 " height="40px" />
         </Box>
-        <Box>
+        <Box
+          sx={{
+            width: "30%",
+            minWidth: "100px",
+            maxWidth: "432px",
+            position: "absolute",
+            left: "50%",
+            transform: "translateX(-50%)",
+          }}
+        >
           <form
             onSubmit={(event) => {
               event.preventDefault();
               // temp
-              alert(`검색어 테스트: ${searchInput}`)
+              console.log(`검색어 테스트: ${searchInput}`);
               // temp end
             }}
           >
@@ -62,31 +79,44 @@ const Header = () => {
               variant="soft"
               size="md"
               sx={{
-                width: "400px",
+                width: "100%",
                 "--Input-focusedThickness": 0,
               }}
-              endDecorator={<IconButton type="submit" color="neutral"><Search /></IconButton>}
+              endDecorator={
+                <IconButton type="submit" color="neutral">
+                  <Search />
+                </IconButton>
+              }
               onChange={(e) => setSearchInput(e.target.value)}
             />
           </form>
         </Box>
         <Box>
-          {isLoggedin ?
+          {isLoggedin ? (
             <Breadcrumbs separator="" sx={{ "--Breadcrumbs-gap": "10px" }}>
-              <Link sx={{ color: "#755345" }} >{battPoint.toLocaleString('ko-KR')} BATT</Link>
-              <Link color="neutral">마이 페이지</Link>
-              <Link color="neutral">로그아웃</Link>
-            </Breadcrumbs> :
-            <Breadcrumbs>
-              <Link color="neutral">로그인</Link>
+              <Link sx={{ color: "#755345" }} level="title-sm">
+                {battPoint.toLocaleString("ko-KR")} BATT
+              </Link>
+              <Link color="neutral" level="title-sm">
+                마이 페이지
+              </Link>
+              <Link color="neutral" level="title-sm">
+                로그아웃
+              </Link>
             </Breadcrumbs>
-          }
+          ) : (
+            <Breadcrumbs>
+              <Link color="neutral" level="title-sm">
+                로그인
+              </Link>
+            </Breadcrumbs>
+          )}
         </Box>
       </Box>
       <Box
         sx={{
           width: "100%",
-          height: "80px",
+          height: "60px",
           m: 0,
           p: 0,
           display: "flex",
@@ -105,7 +135,7 @@ const Header = () => {
         >
           <TabList
             sx={{
-              height: "80px",
+              height: "60px",
               justifyContent: "center",
             }}
             underlinePlacement="top"
@@ -114,7 +144,10 @@ const Header = () => {
               variant="plain"
               sx={{
                 bgcolor: "transparent",
-                "&.Mui-selected": { bgcolor: "transparent", fontWeight: "bold" },
+                "&.Mui-selected": {
+                  bgcolor: "transparent",
+                  fontWeight: "bold",
+                },
               }}
               indicatorPlacement="top"
             >
@@ -124,7 +157,10 @@ const Header = () => {
               variant="plain"
               sx={{
                 bgcolor: "transparent",
-                "&.Mui-selected": { bgcolor: "transparent", fontWeight: "bold" },
+                "&.Mui-selected": {
+                  bgcolor: "transparent",
+                  fontWeight: "bold",
+                },
               }}
               indicatorPlacement="top"
             >
