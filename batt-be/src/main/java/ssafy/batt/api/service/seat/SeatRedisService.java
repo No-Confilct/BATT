@@ -52,4 +52,8 @@ public class SeatRedisService {
     return redisTemplate.keys(SEAT_HOLD_PREFIX + "*");
   }
 
+  public Duration getHoldDuration() {
+    return HOLD_DURATION;
+  }
+
 }
