@@ -31,26 +31,22 @@ public class Seat extends BaseEntity {
   private Long id;
 
   @Column(nullable = false)
-  private Integer row;
-
-  @Column(nullable = false)
   private Integer number;
+
+  private Integer floor;
+
+  private String zone;
+
+  private Integer row;
 
   @Enumerated(STRING)
   private Grade grade;
 
-  @Column(nullable = false)
-  private Integer floor;
-
-  @Column(nullable = false)
-  private String zone;
-
+  private Integer price;
 
   private String x;
 
   private String y;
-
-  private Integer price;
 
   @Enumerated(STRING)
   private Status status = AVAILABLE;
