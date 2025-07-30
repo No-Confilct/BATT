@@ -35,11 +35,11 @@ public class SeatService {
   }
 
   private Status determineEffectiveStatus(Status dbStatus, Long heldByUserId) {
-    if (dbStatus == Status.RESERVED) {
+    if (dbStatus == Status.RESERVED || heldByUserId != null) {
       return Status.RESERVED;
+    } else {
+      return Status.AVAILABLE;
     }
-    
-    return heldByUserId != null ? Status.RESERVED : Status.AVAILABLE;
   }
 
   @Transactional
