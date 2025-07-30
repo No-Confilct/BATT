@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import styles from "../styles/PerformanceInfo.module.css";
-import posterImage from "../assets/images/memphis_poster.gif";
+import styles from "@styles/PerformanceInfo.module.css";
+import posterImage from "../../assets/images/memphis_poster.gif";
 
 interface PerformanceData {
   title: string;

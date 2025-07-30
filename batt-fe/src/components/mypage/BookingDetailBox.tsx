@@ -1,36 +1,7 @@
 import React, { useState, useEffect } from "react";
-import styles from "../styles/BookingDetailBox.module.css";
-
-interface Seat {
-  grade: string;
-  seatNumber: string;
-  price: number;
-}
-
-interface Payment {
-  method: string;
-  cardName: string;
-  installments: string;
-}
-
-interface BookingDetail {
-  id: string;
-  posterUrl: string;
-  performanceTitle: string;
-  bookingNumber: string;
-  venue: string;
-  bookingDate: string;
-  bookerName: string;
-  viewingDate: string;
-  cancellationDeadline: string;
-  quantity: number;
-  status: "예매완료" | "취소" | "양도완료";
-  totalPrice: number;
-  ticketPrice: number;
-  bookingFee: number;
-  seats: Seat[];
-  payment: Payment;
-}
+import styles from "@styles/BookingDetailBox.module.css";
+import type { BookingDetail } from "../../types/BookingDetail";
+import type { Seat } from "../../types/Seat";
 
 interface StarRatingProps {
   rating: number;
@@ -52,8 +23,7 @@ const StarRating: React.FC<StarRatingProps> = ({ rating, setRating }) => {
           ★
         </span>,
       );
-    }
-    else if (value - 1 === rating) {
+    } else if (value - 1 === rating) {
       stars.push(
         <span
           key={`half-${i}`}
@@ -63,8 +33,7 @@ const StarRating: React.FC<StarRatingProps> = ({ rating, setRating }) => {
           ★
         </span>,
       );
-    }
-    else {
+    } else {
       stars.push(
         <span
           key={`empty-${i}`}
@@ -80,7 +49,7 @@ const StarRating: React.FC<StarRatingProps> = ({ rating, setRating }) => {
 };
 
 interface BookingDetailBoxProps {
-  bookingId: string;
+  bookingId: number;
 }
 
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
@@ -106,7 +75,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     return <div>로딩 중...</div>;
   }
 
-  const isPastPerformance = new Date(booking.viewingDate) < new Date();
+  const isPastPerformance = new Date(booking.showDate) < new Date();
   const isCancellable = booking.status === "예매완료";
 
   const handleReviewSubmit = () => {
@@ -118,31 +87,36 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     alert("리뷰가 작성되었습니다.");
   };
 
+  const totalTicketPrice = booking.seatDetails.reduce(
+    (sum: number, seat: Seat) => sum + seat.price,
+    0,
+  );
+
   return (
     <div className={styles.box}>
       <div className={styles.infoBox}>
         <img
-          src={booking.posterUrl}
-          alt={booking.performanceTitle}
+          src={booking.posterImageUrl}
+          alt={booking.title}
           className={styles.poster}
         />
         <div className={styles.details}>
-          <h2>{booking.performanceTitle}</h2>
+          <h2>{booking.title}</h2>
           <div className={styles.grid}>
             <span>예매 번호</span>
             <strong>{booking.bookingNumber}</strong>
             <span>공연장</span>
-            <span>{booking.venue}</span>
+            <span>{booking.venueName}</span>
             <span>예매 일시</span>
-            <span>{booking.bookingDate}</span>
+            <span>{booking.bookingCreatedAt}</span>
             <span>예매자</span>
-            <span>{booking.bookerName}</span>
+            <span>{booking.memberName}</span>
             <span>관람 일시</span>
-            <span>{booking.viewingDate}</span>
+            <span>{booking.showDate}</span>
             <span>취소 가능</span>
             <span>{booking.cancellationDeadline}</span>
             <span>매수</span>
-            <span>{booking.quantity}매</span>
+            <span>{booking.seatCount}매</span>
             <span>상태</span>
             <span>{booking.status}</span>
           </div>
@@ -152,12 +126,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       <h3 className={styles.sectionTitle}>구매 내역</h3>
       <div className={styles.priceBox}>
         <span>
-          총 구매금액 <strong>{booking.totalPrice.toLocaleString()}원</strong>
+          총 구매금액 <strong>{booking.totalAmount.toLocaleString()}원</strong>
         </span>
-        <span>
-          티켓 가격 {booking.ticketPrice.toLocaleString()} + 예매 수수료{" "}
-          {booking.bookingFee.toLocaleString()}
-        </span>
+        <span>티켓 가격 {totalTicketPrice.toLocaleString()}원</span>
       </div>
 
       <h3 className={styles.sectionTitle}>좌석 정보</h3>
@@ -170,7 +141,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           </tr>
         </thead>
         <tbody>
-          {booking.seats.map((seat, index) => (
+          {booking.seatDetails.map((seat: Seat, index: number) => (
             <tr key={index}>
               <td>{seat.grade}</td>
               <td>{seat.seatNumber}</td>
@@ -185,15 +156,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         <tbody>
           <tr>
             <th>결제 방식</th>
-            <td>{booking.payment.method}</td>
-          </tr>
-          <tr>
-            <th>카드명</th>
-            <td>{booking.payment.cardName}</td>
-          </tr>
-          <tr>
-            <th>할부</th>
-            <td>{booking.payment.installments}</td>
+            <td>{booking.paymentMethod}</td>
           </tr>
         </tbody>
       </table>

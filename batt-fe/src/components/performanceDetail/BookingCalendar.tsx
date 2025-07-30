@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import styles from "../styles/BookingCalendar.module.css";
+import styles from "@styles/BookingCalendar.module.css";
 
 interface PerformanceSchedule {
   [key: string]: string[];

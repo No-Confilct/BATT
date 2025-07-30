@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import styles from "../styles/PerformanceReview.module.css";
+import styles from "@styles/PerformanceReview.module.css";
 import ReviewModal from "./ReviewModal";
 import Star from "@mui/icons-material/Star";
 import StarBorder from "@mui/icons-material/StarBorder";
