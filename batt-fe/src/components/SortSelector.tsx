@@ -25,7 +25,7 @@ interface Props {
 const SortSelector:React.FC<Props> = ({ setSelectedStandard, setPage }) => {
 
   const handleChange = (
-    event: any,
+    _: React.SyntheticEvent | null,
     newValue: string | null,
   ) => {
     if (newValue !== null) {
