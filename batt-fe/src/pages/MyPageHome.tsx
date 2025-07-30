@@ -6,6 +6,9 @@ import ConfirmationNumberOutlinedIcon from "@mui/icons-material/ConfirmationNumb
 import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
 import kakao from "../assets/images/kakao.png";
 import naver from "../assets/images/naver.png";
+import { useQuery } from "@tanstack/react-query";
+import type { User } from "../types/User";
+import { fetchUserInfo } from "../lib/api/members";
 
 const SettingsIcon = () => (
   <span>
@@ -29,10 +32,19 @@ const CoinIcon = () => (
 );
 
 const MyPageHome = () => {
-  const user = {
-    name: "김주혜",
-    email: "epnjh0807@kakao.com",
-  };
+  const memberId = 1;
+  const { data: user, isLoading, isError } = useQuery<User, Error>({
+    queryKey: ["userInfo", memberId],
+    queryFn: () => fetchUserInfo(memberId),
+  });
+
+  if (isLoading) {
+    return <div className={styles.container}>로딩 중...</div>;
+  }
+
+  if (isError || !user) {
+    return <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>;
+  }
 
   const isKakao = user.email.includes("@kakao");
   const providerIcon = isKakao ? kakao : naver;

@@ -1,20 +1,16 @@
-import styles from "../styles/MyInfoBox.module.css";
-import naverIcon from "../assets/images/naver.png";
-import kakaoIcon from "../assets/images/kakao.png";
+import styles from "@styles/MyInfoBox.module.css";
+import naverIcon from "@/assets/images/naver.png";
+import kakaoIcon from "@/assets/images/kakao.png";
+import type { User } from "../../types/User";
 
-const userInfo = {
-  name: "김주혜",
-  email: "epnjh0807@kakao.com",
-  contact: "010-1234-5678",
-  birthday: "2000.01.01",
-  gender: "여성",
-  provider: "kakao",
-};
+interface MyInfoBoxProps {
+  userInfo: User;
+}
 
-const MyInfoBox = () => {
+const MyInfoBox: React.FC<MyInfoBoxProps> = ({ userInfo }) => {
   const providerDetails = {
-    naver: { icon: naverIcon, name: "Naver" },
-    kakao: { icon: kakaoIcon, name: "Kakao" },
+    naver: { icon: naverIcon, name: "NAVER" },
+    kakao: { icon: kakaoIcon, name: "KAKAO" },
   };
 
   const currentProvider =
@@ -39,13 +35,13 @@ const MyInfoBox = () => {
           </span>
 
           <span className={styles.label}>연락처</span>
-          <span className={styles.value}>{userInfo.contact}</span>
+          <span className={styles.value}>{userInfo.phoneNumber}</span>
 
           <span className={styles.label}>생일</span>
-          <span className={styles.value}>{userInfo.birthday}</span>
+          <span className={styles.value}>{userInfo.birth}</span>
 
           <span className={styles.label}>성별</span>
-          <span className={styles.value}>{userInfo.gender}</span>
+          <span className={styles.value}>{userInfo.sex}</span>
         </div>
         <div className={styles.actions}>
           <button className={styles.verifyButton}>본인인증 하기</button>
