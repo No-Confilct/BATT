@@ -44,6 +44,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_DATA_REDIS_HOST: redis     # ← SPRING_DATA_ 추가
       SPRING_DATA_REDIS_PORT: 6379      # ← SPRING_DATA_ 추가
+    env_file:  # ← 이 두 줄만 추가!
+    - .env
     depends_on:
       - postgres
       - redis
