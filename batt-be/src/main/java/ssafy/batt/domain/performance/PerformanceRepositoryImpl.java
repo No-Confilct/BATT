@@ -91,11 +91,12 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
 
     private OrderSpecifier<?> getPrimaryOrderSpecifier(String sort) {
         return switch (sort) {
-            case "latest" -> null; // createdAt.desc()가 이미 기본 정렬
+            case "latest" -> null;
             case "upcoming" -> performanceSchedule.performanceStartDate.min().asc().nullsLast();
             case "review_count" -> review.id.count().desc().nullsLast();
             case "rating_desc" -> review.rating.avg().desc().nullsLast();
-            default -> review.rating.avg().desc().nullsLast(); // 기본값: rating_desc
+            case "rating_asc" -> review.rating.avg().asc().nullsLast();
+            default -> review.rating.avg().desc().nullsLast();
         };
     }
 }
