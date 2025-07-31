@@ -6,6 +6,16 @@ import ChoosingSeats from "../components/booking/ChoosingSeats/organism/Choosing
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
 import { useSearchParams } from "react-router-dom";
+import { getSeats } from "../api/booking.ts";
+const getSeatData = async function (scheduleId:number) {
+  try {
+    const res = await getSeats(66)
+    console.log("좌석 받아오기")
+  } catch (err) {
+    console.log(`실패:${err}`)
+  }
+}
+
 const seats: Seat[] = (seatData as any[]).map(seat => ({
   ...seat,
   seatGrade: seat.seatGrade as Seat['seatGrade'],

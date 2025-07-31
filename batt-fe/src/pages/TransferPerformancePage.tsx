@@ -6,7 +6,6 @@ import PaginationComponent from "../components/PaginationComponent";
 
 const pageLimit = 10;
 
-
 const TransferPerformancePage = () => {
   const [totalPages, setTotalPages] = useState<number>(1);
   const [page, setPage] = useState<number>(1);
@@ -17,7 +16,7 @@ const TransferPerformancePage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-				// const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);				
+        // const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);
         const response = await fetch(`/data/transfer_performance.json`);
         const data = await response.json();
         setTotalPages(data.pageInfo.totalPages);
@@ -26,7 +25,7 @@ const TransferPerformancePage = () => {
         console.error("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
         setIsLoading(false);
-      };
+      }
     };
     fetchData();
   }, [page]);
@@ -40,9 +39,16 @@ const TransferPerformancePage = () => {
         alignItems: "center",
       }}
     >
-      {isLoading ? <p>loading...</p> : <TransferPerformanceList performances={performances} />}
-			<PaginationComponent totalPages={totalPages} setPage={setPage} currentPage={page} />
-
+      {isLoading ? (
+        <p>loading...</p>
+      ) : (
+        <TransferPerformanceList performances={performances} />
+      )}
+      <PaginationComponent
+        totalPages={totalPages}
+        setPage={setPage}
+        currentPage={page}
+      />
     </Box>
   );
 };
