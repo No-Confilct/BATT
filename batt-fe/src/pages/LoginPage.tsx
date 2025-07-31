@@ -1,7 +1,10 @@
-import { AspectRatio, Box, Button, Typography } from "@mui/joy";
+import { AspectRatio, Box, Button, Typography, Link } from "@mui/joy";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
+  const navigate = useNavigate();
+
   return (
     <Box
       sx={{
@@ -41,7 +44,7 @@ const LoginPage = () => {
           justifyContent: "center",
           alignItems: "center",
           gap: "10px",
-          mt: "50px",
+          mt: "80px",
         }}
       >
         <Button
@@ -89,6 +92,16 @@ const LoginPage = () => {
           </Typography>
         </Button>
       </Box>
+      <Link
+        color="neutral"
+        underline="hover"
+        href={document.referrer}
+        sx={{
+          mt: "20px",
+        }}
+      >
+        돌아가기
+      </Link>
     </Box>
   );
 };
