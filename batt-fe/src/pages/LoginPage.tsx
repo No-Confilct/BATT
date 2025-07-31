@@ -1,9 +1,8 @@
 import { AspectRatio, Box, Button, Typography, Link } from "@mui/joy";
+import axios from "axios";
 import React from "react";
-import { useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
-  const navigate = useNavigate();
 
   return (
     <Box
@@ -95,12 +94,12 @@ const LoginPage = () => {
       <Link
         color="neutral"
         underline="hover"
-        href={document.referrer}
+        href="/"
         sx={{
           mt: "20px",
         }}
       >
-        돌아가기
+        메인으로
       </Link>
     </Box>
   );
