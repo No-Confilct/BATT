@@ -10,7 +10,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 import ssafy.batt.api.service.performance.response.PerformanceServiceResponse;
+import ssafy.batt.api.controller.performance.response.PerformanceScheduleResponse;
+import ssafy.batt.domain.schedule.PerformanceSchedule;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.review.QReview.review;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
@@ -98,5 +102,41 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
             case "rating_asc" -> review.rating.avg().asc().nullsLast();
             default -> review.rating.avg().desc().nullsLast();
         };
+    }
+
+    @Override
+    public PerformanceScheduleResponse findPerformanceScheduleById(Long performanceId) {
+
+        List<PerformanceSchedule> schedules = queryFactory
+                .selectFrom(performanceSchedule)
+                .where(performanceSchedule.performance.id.eq(performanceId))
+                .orderBy(performanceSchedule.performanceDate.asc(), performanceSchedule.performanceTime.asc())
+                .fetch();
+
+
+        Map<java.time.LocalDate, List<PerformanceSchedule>> groupedByDate = schedules.stream()
+                .collect(Collectors.groupingBy(PerformanceSchedule::getPerformanceDate));
+
+
+        List<PerformanceScheduleResponse.PerformanceScheduleInfo> performanceScheduleInfos = 
+                groupedByDate.entrySet().stream()
+                        .map(entry -> {
+                            List<PerformanceScheduleResponse.PerformanceTimeInfo> timeInfos = 
+                                    entry.getValue().stream()
+                                            .map(schedule -> new PerformanceScheduleResponse.PerformanceTimeInfo(
+                                                    schedule.getId(),
+                                                    schedule.getPerformanceTime()
+                                            ))
+                                            .collect(Collectors.toList());
+                            
+                            return new PerformanceScheduleResponse.PerformanceScheduleInfo(
+                                    entry.getKey(),
+                                    timeInfos
+                            );
+                        })
+                        .sorted((a, b) -> a.getPerformanceDate().compareTo(b.getPerformanceDate()))
+                        .collect(Collectors.toList());
+
+        return new PerformanceScheduleResponse(performanceId, performanceScheduleInfos);
     }
 }
