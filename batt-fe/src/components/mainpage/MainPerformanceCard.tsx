@@ -5,7 +5,6 @@ import Typography from "@mui/joy/Typography";
 import AspectRatio from "@mui/joy/AspectRatio";
 import type { Performance } from "../../types/Performance";
 import Box from "@mui/joy/Box";
-import style from "../../styles/descriptionArea.module.css";
 
 interface OwnProp {
   performanceInfo: Performance;
@@ -37,8 +36,10 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
       variant="plain"
     >
       <AspectRatio ratio="3/4">
-        {/* <img src={performanceInfo.posterImageUrl} alt=`${performanceInfo.title} 포스터` /> */}
-        <img src={"/src/assets/dummyPoster.png"} alt={performanceInfo.title} />
+        <img
+          src={performanceInfo.posterImageUrl}
+          alt={`${performanceInfo.title} 포스터`}
+        />
         {performanceInfo.status === "SCHEDULE" && (
           <Box
             sx={{
@@ -75,10 +76,30 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
           gap: "10px",
         }}
       >
-        <Typography className={style.textEllipsis} level="title-lg">
+        <Typography
+          sx={{
+            overflow: "hidden",
+            lineHeight: "150%",
+            maxHeight: "50px",
+            whiteSpace: "normal",
+            textOverflow: "ellipsis",
+            display: "-webkit-box",
+            "-webkit-line-clamp": "2",
+            "-webkitBoxOrient": "vertical",
+            "wordBreak": "break-word",
+          }}
+          level="title-lg"
+        >
           {performanceInfo.title}
         </Typography>
-        <Typography className={style.textEllipsis} level="body-md">
+        <Typography
+          sx={{
+            overflow: "hidden",
+            whiteSpace: "nowrap",
+            textOverflow: "ellipsis",
+          }}
+          level="body-md"
+        >
           {performanceInfo.venueName}
         </Typography>
         <Typography level="body-md">{dateRange}</Typography>
