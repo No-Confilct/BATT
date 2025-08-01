@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import styles from "../styles/MypageSidebar.module.css";
+import styles from "@styles/MypageSidebar.module.css";
 
 const MypageSidebar = () => {
   const location = useLocation();

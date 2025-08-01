@@ -1,4 +1,4 @@
-import styles from "../styles/SalesInfo.module.css";
+import styles from "../../styles/SalesInfo.module.css";
 
 const SalesInfo = () => {
   const cast = [

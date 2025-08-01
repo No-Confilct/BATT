@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from "react";
-import styles from "../styles/TransferModal.module.css";
-import type { Ticket } from "./TransferList";
+import styles from "@styles/TransferModal.module.css";
+import type { Transfer } from "../../types/Transfer";
 
 interface TransferModalProps {
   isOpen: boolean;
   onClose: () => void;
-  ticket: Ticket;
+  transfer: Transfer;
   userCoins: number;
 }
 
 const TransferModal: React.FC<TransferModalProps> = ({
   isOpen,
   onClose,
-  ticket,
+  transfer,
   userCoins,
 }) => {
   const [step, setStep] = useState(1);
@@ -49,7 +49,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const handleNextStep = () => {
     const transferValue = parseInt(transferAmount, 10);
-    if (isNaN(transferValue) || transferValue <= ticket.participants) {
+    if (isNaN(transferValue) || transferValue <= transfer.currrentHighestBid) {
       alert("현재 최고 코인보다 높은 금액을 입력해야 합니다.");
       return;
     }
@@ -62,7 +62,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const handlePayment = () => {
     console.log(
-      `Payment confirmed for ticket ${ticket.id} with ${transferAmount} coins.`,
+      `Payment confirmed for ticket ${transfer.id} with ${transferAmount} coins.`,
     );
     onClose();
   };
@@ -79,18 +79,17 @@ const TransferModal: React.FC<TransferModalProps> = ({
             <div className={styles.infoGrid}>
               <div className={styles.infoLabel}>공연 일시</div>
               <div className={styles.infoValue}>
-                {formatDate(ticket.performanceDate)}
+                {formatDate(transfer.showDate)}- {transfer.showTime}
               </div>
 
               <div className={styles.infoLabel}>좌석 번호 - 가격</div>
               <div className={styles.infoValue}>
-                {ticket.performanceLevel}석 {ticket.performanceSeat} -{" "}
-                {ticket.price.toLocaleString()}원
+                {transfer.seatNumber} - {transfer.price.toLocaleString()}원
               </div>
 
               <div className={styles.infoLabel}>현재 최고 코인</div>
               <div className={styles.infoValueHighlight}>
-                {ticket.participants.toLocaleString()} coin
+                {transfer.currrentHighestBid.toLocaleString()} coin
               </div>
 
               <div className={styles.infoLabel}>사용 가능 코인</div>

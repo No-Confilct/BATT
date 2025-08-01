@@ -50,16 +50,12 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
             display: "flex",
             alignItems: "center",
             "& img": {
-              borderRadius: "4px",
-              height: "150px",
-              objectFit: "cover",
-            },
-          }}
-        >
-          <img
-            src={performanceInfo.posterImageUrl}
-            alt={performanceInfo.title}
-          />
+              width: "133px",
+              height: "180px",
+              objectFit: "cover"
+            }
+          }}>
+          <img src={performanceInfo.posterImageUrl} alt={performanceInfo.title} />
         </Box>
         <Box
           sx={{

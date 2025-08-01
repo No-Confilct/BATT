@@ -2,7 +2,7 @@ import * as React from "react";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Box from "@mui/material/Box";
-import performanceInfo from "../assets/images/memphis_info.jpg";
+import performanceInfo from "../../assets/images/memphis_info.jpg";
 import PerformanceReview from "./PerformanceReview";
 import SalesInfo from "./SalesInfo";
 
