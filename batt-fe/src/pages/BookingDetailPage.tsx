@@ -12,7 +12,7 @@ const BookingDetailPage = () => {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>예매 내역 상세</h1>
-      <BookingDetailBox bookingId={bookingId} />
+      <BookingDetailBox bookingId={Number(bookingId)} />
     </div>
   );
 };

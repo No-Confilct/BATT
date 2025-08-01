@@ -1,15 +1,13 @@
 import type { Seat } from "./Seat";
-import type { Payment } from "./Payment";
 
 export interface BookingDetail {
-  id: number;
   posterImageUrl: string;
   title: string;
   venueName: string;
   bookingNumber: string;
   bookingCreatedAt: string;
   showDate: string;
-  cancellationDeadline: string;
+  cancellationDeadline: string | null;
   memberName: string;
   status: string;
   paymentMethod: string;

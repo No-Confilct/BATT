@@ -1,10 +1,20 @@
 import apiClient from "../axios";
 import type { ReviewPage } from "../../types/ReviewPage";
 
-interface FetchReviewsParams {
+export interface FetchReviewsParams {
   memberId: number;
   page: number;
   size: number;
+}
+
+export interface CreateReviewRequest {
+  rating: number;
+  content: string;
+}
+
+export interface UpdateReviewRequest {
+  rating: number;
+  content: string;
 }
 
 export const fetchReviews = async ({
@@ -13,7 +23,25 @@ export const fetchReviews = async ({
   size,
 }: FetchReviewsParams): Promise<ReviewPage> => {
   const { data } = await apiClient.get(
-    `/api/v1/reviews?memberId=${memberId}&page=${page}&size=${size}`
+    `/api/v1/reviews?memberId=${memberId}&page=${page}&size=${size}`,
   );
   return data;
-}; 
+};
+
+export const createReview = async (
+  memberId: number,
+  bookingId: number,
+  reviewData: CreateReviewRequest,
+): Promise<void> => {
+  await apiClient.post(
+    `/api/v1/members/${memberId}/bookings/${bookingId}/reviews`,
+    reviewData,
+  );
+};
+
+export const updateReview = async (
+  reviewId: number,
+  reviewData: UpdateReviewRequest,
+): Promise<void> => {
+  await apiClient.put(`/api/v1/reviews/${reviewId}`, reviewData);
+};

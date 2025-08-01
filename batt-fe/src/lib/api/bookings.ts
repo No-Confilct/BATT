@@ -1,5 +1,6 @@
 import apiClient from "../axios";
 import type { BookingListPage } from "../../types/BookingListPage";
+import type { BookingDetail } from "../../types/BookingDetail";
 
 interface FetchBookingsParams {
   memberId: number;
@@ -13,7 +14,22 @@ export const fetchBookings = async ({
   size,
 }: FetchBookingsParams): Promise<BookingListPage> => {
   const { data } = await apiClient.get(
-    `/api/v1/bookings?memberId=${memberId}&page=${page}&size=${size}`
+    `/api/v1/bookings?memberId=${memberId}&page=${page}&size=${size}`,
   );
   return data;
-}; 
+};
+
+interface FetchBookingDetailParams {
+  memberId: number;
+  bookingId: number;
+}
+
+export const fetchBookingDetail = async ({
+  memberId,
+  bookingId,
+}: FetchBookingDetailParams): Promise<BookingDetail> => {
+  const { data } = await apiClient.get(
+    `/api/v1/bookings?memberId=${memberId}&bookingId=${bookingId}`,
+  );
+  return data;
+};

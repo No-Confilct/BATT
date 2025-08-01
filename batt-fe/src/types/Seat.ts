@@ -4,6 +4,7 @@ export interface Seat {
   seatRow: string;
   seatNumber: number;
   grade: "VIP" | "R" | "S" | "A" | "B";
+  number: string; // 임시 나중에 삭제
   price: number;
   x: number;
   y: number;
