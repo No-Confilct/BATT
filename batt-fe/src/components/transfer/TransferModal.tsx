@@ -84,8 +84,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
               <div className={styles.infoLabel}>좌석 번호 - 가격</div>
               <div className={styles.infoValue}>
-                {transfer.seatNumber} -{" "}
-                {transfer.price.toLocaleString()}원
+                {transfer.seatNumber} - {transfer.price.toLocaleString()}원
               </div>
 
               <div className={styles.infoLabel}>현재 최고 코인</div>

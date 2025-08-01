@@ -100,12 +100,12 @@ const MyCoinBox = () => {
         <button
           onClick={() =>
             setPage((prev) =>
-              coinData ? Math.min(prev + 1, coinData.pageInfo.totalPages - 1) : prev
+              coinData
+                ? Math.min(prev + 1, coinData.pageInfo.totalPages - 1)
+                : prev,
             )
           }
-          disabled={
-            !coinData || page === coinData.pageInfo.totalPages - 1
-          }
+          disabled={!coinData || page === coinData.pageInfo.totalPages - 1}
         >
           &gt;
         </button>

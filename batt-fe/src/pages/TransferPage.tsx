@@ -1,17 +1,10 @@
-import React from "react";
-import PerformanceInfo from "../components/performanceDetail/PerformanceInfo";
-import TransferList from "../components/transfer/TransferTicketList";
+import TransferTicketList from "../components/transfer/TransferTicketList";
 import styles from "../styles/TransferPage.module.css";
 
-const TransferPage: React.FC = () => {
+const TransferPage = () => {
   return (
-    <div className={styles.pageContainer}>
-      <div>
-        <PerformanceInfo size="small" />
-      </div>
-      <div>
-        <TransferList />
-      </div>
+    <div className={styles.container}>
+      <TransferTicketList />
     </div>
   );
 };

@@ -68,9 +68,7 @@ const MyBookingBox: React.FC = () => {
               onClick={() => handleRowClick(booking.id)}
               className={styles.clickableRow}
             >
-              <td>
-                {(page * pageSize) + index + 1}
-              </td>
+              <td>{page * pageSize + index + 1}</td>
               <td>{booking.bookingCreatedAt}</td>
               <td>{booking.bookingNumber}</td>
               <td>{booking.title}</td>
@@ -78,7 +76,9 @@ const MyBookingBox: React.FC = () => {
               <td>{booking.seatCount}매</td>
               <td>
                 <span
-                  className={booking.status === "CANCELLED" ? styles.cancelled : ""}
+                  className={
+                    booking.status === "CANCELLED" ? styles.cancelled : ""
+                  }
                 >
                   {booking.status === "CONFIRMED" ? "예매완료" : "취소"}
                 </span>
@@ -88,9 +88,19 @@ const MyBookingBox: React.FC = () => {
         </tbody>
       </table>
       <div className={styles.pagination}>
-        <span onClick={() => setPage((prev) => Math.max(prev - 1, 0))}>&lt;</span>
+        <span onClick={() => setPage((prev) => Math.max(prev - 1, 0))}>
+          &lt;
+        </span>
         {renderPageNumbers()}
-        <span onClick={() => setPage((prev) => Math.min(prev + 1, bookingData.pageInfo.totalPages - 1))}>&gt;</span>
+        <span
+          onClick={() =>
+            setPage((prev) =>
+              Math.min(prev + 1, bookingData.pageInfo.totalPages - 1),
+            )
+          }
+        >
+          &gt;
+        </span>
       </div>
     </div>
   );

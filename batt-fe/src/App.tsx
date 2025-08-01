@@ -13,10 +13,7 @@ function App() {
     <Routes>
       <Route path="/" element={<MainPage />} />
       <Route path="/transfer" element={<TransferPerformancePage />} />
-      <Route
-        path="/transfer-performance"
-        element={<TransferPage />}
-      />
+      <Route path="/transfer-performance" element={<TransferPage />} />
       <Route
         path="/performance/:performanceId"
         element={<PerformanceInfoPage />}

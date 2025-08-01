@@ -1,8 +1,7 @@
 import React from "react";
 import type { TransferPerformance } from "../../types/Performance";
 import { Box, Typography, Button } from "@mui/joy";
-import style from "../../styles/descriptionArea.module.css"
-
+import style from "../../styles/descriptionArea.module.css";
 
 interface Props {
   performanceInfo: TransferPerformance;
@@ -11,12 +10,14 @@ interface Props {
 const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
   const performanceStartDate = new Date(performanceInfo.performanceStartDate);
   const performanceEndDate = new Date(performanceInfo.performanceEndDate);
-  const pad = (n: number) => String(n).padStart(2, '0');
+  const pad = (n: number) => String(n).padStart(2, "0");
   const formattedStartDate = `${pad(performanceStartDate.getFullYear())}.${pad(performanceStartDate.getMonth() + 1)}.${pad(performanceStartDate.getDate())}`;
   const formattedEndDate = `${pad(performanceEndDate.getFullYear())}.${pad(performanceEndDate.getMonth() + 1)}.${pad(performanceEndDate.getDate())}`;
 
-  const dateRange = formattedStartDate === formattedEndDate? formattedStartDate: `${formattedStartDate} - ${formattedEndDate}`;
-
+  const dateRange =
+    formattedStartDate === formattedEndDate
+      ? formattedStartDate
+      : `${formattedStartDate} - ${formattedEndDate}`;
 
   return (
     <Box
@@ -48,10 +49,14 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
             "& img": {
               width: "133px",
               height: "180px",
-              objectFit: "cover"
-            }
-          }}>
-          <img src={performanceInfo.posterImageUrl} alt={performanceInfo.title} />
+              objectFit: "cover",
+            },
+          }}
+        >
+          <img
+            src={performanceInfo.posterImageUrl}
+            alt={performanceInfo.title}
+          />
         </Box>
         <Box
           sx={{
@@ -63,38 +68,37 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
             gap: "10px",
           }}
         >
-          <Typography
-            className={style.textEllipsis}
-            level="h3">
+          <Typography className={style.textEllipsis} level="h3">
             {performanceInfo.title}
           </Typography>
-          <Typography
-            className={style.textEllipsis}
-            level="title-lg">
+          <Typography className={style.textEllipsis} level="title-lg">
             {performanceInfo.venueName}
           </Typography>
-          <Typography level="body-lg">
-            {dateRange}
-          </Typography>
+          <Typography level="body-lg">{dateRange}</Typography>
         </Box>
-
       </Box>
       <Box
         sx={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-
-        }}>
+        }}
+      >
         <Button
           sx={{
             width: "190px",
             height: "55px",
             fontSize: "20px",
-            bgcolor: "#4A4A8C"
+            bgcolor: "#4A4A8C",
           }}
-          variant="solid">
-          양도 티켓 <span style={{ color: "#FFC300", margin: "0 4px" }}> {performanceInfo.transferTicketCount} </span>매
+          variant="solid"
+        >
+          양도 티켓{" "}
+          <span style={{ color: "#FFC300", margin: "0 4px" }}>
+            {" "}
+            {performanceInfo.transferTicketCount}{" "}
+          </span>
+          매
         </Button>
       </Box>
     </Box>
