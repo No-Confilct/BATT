@@ -72,15 +72,9 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
         </Typography>
         <Typography
           sx={{
-            // height: "50px",
             overflow: "hidden",
             whiteSpace: "nowrap",
-            // whiteSpace: "normal",
             textOverflow: "ellipsis",
-            // display: "-webkit-box",
-            // "-webkit-line-clamp": "2",
-            // "-webkitBoxOrient": "vertical",
-            // "wordBreak": "break-word",
           }}
           level="title-md"
         >

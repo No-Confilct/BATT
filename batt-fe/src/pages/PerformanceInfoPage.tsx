@@ -1,7 +1,7 @@
 import styles from "../styles/PerformanceInfoPage.module.css";
-import PerformanceInfo from "../components/PerformanceInfo";
-import BookingCalendar from "../components/BookingCalendar";
-import PerformanceDetail from "../components/PerformanceDetail";
+import PerformanceInfo from "../components/performanceDetail/PerformanceInfo";
+import BookingCalendar from "../components/performanceDetail/BookingCalendar";
+import PerformanceDetail from "../components/performanceDetail/PerformanceDetail";
 
 const PerfomanceInfoPage = () => {
   return (
