@@ -6,9 +6,9 @@ services:
     image: postgres:17.5
     container_name: postgres_db
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-battdb}
-      POSTGRES_USER: ${POSTGRES_USER:-battuser}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-battpass}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
