@@ -64,7 +64,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
             display: "-webkit-box",
             "-webkit-line-clamp": "2",
             "-webkitBoxOrient": "vertical",
-            "wordBreak": "break-word",
+            wordBreak: "break-word",
           }}
           level="h4"
         >
@@ -86,11 +86,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
         >
           {performanceInfo.venueName}
         </Typography>
-        <Typography
-          level="body-md"
-        >
-          {dateRange}
-        </Typography>
+        <Typography level="body-md">{dateRange}</Typography>
       </Box>
 
       {/* 버튼 */}

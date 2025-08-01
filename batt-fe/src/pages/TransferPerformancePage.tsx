@@ -18,8 +18,8 @@ const TransferPerformancePage = () => {
       setIsLoading(true);
       try {
         // const response = await axios.get(`http://localhost:8080/api/v1/performances/transfers`);
-        const response = await fetch("/data/transfer_performance.json")
-        const data = await response.json()
+        const response = await fetch("/data/transfer_performance.json");
+        const data = await response.json();
         setTotalPages(data.pageInfo.totalPages);
         setPerformances(data.performances);
       } catch (error) {

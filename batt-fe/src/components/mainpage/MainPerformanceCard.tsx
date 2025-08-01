@@ -86,7 +86,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
             display: "-webkit-box",
             "-webkit-line-clamp": "2",
             "-webkitBoxOrient": "vertical",
-            "wordBreak": "break-word",
+            wordBreak: "break-word",
           }}
           level="title-lg"
         >
