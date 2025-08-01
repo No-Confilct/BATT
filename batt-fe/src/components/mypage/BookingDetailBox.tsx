@@ -1,90 +1,86 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import styles from "@styles/BookingDetailBox.module.css";
 import type { BookingDetail } from "../../types/BookingDetail";
 import type { Seat } from "../../types/Seat";
-
-interface StarRatingProps {
-  rating: number;
-  setRating: (rating: number) => void;
-}
-
-const StarRating: React.FC<StarRatingProps> = ({ rating, setRating }) => {
-  const totalStars = 5;
-  const stars = [];
-  for (let i = 1; i <= totalStars; i++) {
-    const value = i * 2;
-    if (value <= rating) {
-      stars.push(
-        <span
-          key={`full-${i}`}
-          className={styles.star}
-          onClick={() => setRating(value)}
-        >
-          ★
-        </span>,
-      );
-    } else if (value - 1 === rating) {
-      stars.push(
-        <span
-          key={`half-${i}`}
-          className={styles.star}
-          onClick={() => setRating(value - 1)}
-        >
-          ★
-        </span>,
-      );
-    } else {
-      stars.push(
-        <span
-          key={`empty-${i}`}
-          className={styles.starEmpty}
-          onClick={() => setRating(value)}
-        >
-          ☆
-        </span>,
-      );
-    }
-  }
-  return <div className={styles.starRating}>{stars}</div>;
-};
+import { fetchBookingDetail } from "../../lib/api/bookings";
+import { createReview } from "../../lib/api/reviews";
+import StarRating from "../common/StarRating";
 
 interface BookingDetailBoxProps {
   bookingId: number;
 }
 
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
-  const [booking, setBooking] = useState<BookingDetail | null>(null);
   const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
+  const memberId = 1;
 
-  useEffect(() => {
-    const fetchBookingDetail = async () => {
-      try {
-        const response = await fetch("/data/bookingDetails.json");
-        const data: BookingDetail[] = await response.json();
-        const bookingDetail = data.find((b) => b.id === bookingId);
-        setBooking(bookingDetail || null);
-      } catch (error) {
-        console.error("Failed to fetch booking details:", error);
-      }
-    };
-    fetchBookingDetail();
-  }, [bookingId]);
+  const {
+    data: booking,
+    isLoading,
+    isError,
+    error,
+  } = useQuery<BookingDetail, Error>({
+    queryKey: ["bookingDetail", memberId, bookingId],
+    queryFn: () => fetchBookingDetail({ memberId, bookingId }),
+  });
 
-  if (!booking) {
+  const createReviewMutation = useMutation({
+    mutationFn: () =>
+      createReview(memberId, bookingId, {
+        rating: rating,
+        content: reviewContent,
+      }),
+    onSuccess: () => {
+      alert("리뷰가 작성되었습니다.");
+      setReviewContent("");
+      setRating(0);
+    },
+    onError: (error) => {
+      console.error("리뷰 작성 실패:", error);
+      alert("리뷰 작성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
+  if (isLoading) {
     return <div>로딩 중...</div>;
   }
 
+  if (isError) {
+    return <div>에러: {error?.message}</div>;
+  }
+
+  if (!booking) {
+    return <div>예매 정보를 찾을 수 없습니다.</div>;
+  }
+
   const isPastPerformance = new Date(booking.showDate) < new Date();
-  const isCancellable = booking.status === "예매완료";
+  const isCancellable = booking.status === "CONFIRMED";
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case "CANCELLED":
+        return "취소";
+      case "CONFIRMED":
+        return "예매 완료";
+      case "TRANSFERED":
+        return "양도";
+      default:
+        return status;
+    }
+  };
 
   const handleReviewSubmit = () => {
-    console.log({
-      bookingId: booking.id,
-      rating: rating / 2,
-      content: reviewContent,
-    });
-    alert("리뷰가 작성되었습니다.");
+    if (!reviewContent.trim()) {
+      alert("리뷰 내용을 입력해주세요.");
+      return;
+    }
+    if (rating === 0) {
+      alert("별점을 선택해주세요.");
+      return;
+    }
+    createReviewMutation.mutate();
   };
 
   const totalTicketPrice = booking.seatDetails.reduce(
@@ -114,11 +110,11 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <span>관람 일시</span>
             <span>{booking.showDate}</span>
             <span>취소 가능</span>
-            <span>{booking.cancellationDeadline}</span>
+            <span>{booking.cancellationDeadline || "없음"}</span>
             <span>매수</span>
             <span>{booking.seatCount}매</span>
             <span>상태</span>
-            <span>{booking.status}</span>
+            <span>{getStatusText(booking.status)}</span>
           </div>
         </div>
       </div>
@@ -144,7 +140,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           {booking.seatDetails.map((seat: Seat, index: number) => (
             <tr key={index}>
               <td>{seat.grade}</td>
-              <td>{seat.seatNumber}</td>
+              <td>{seat.number}</td>
               <td>{seat.price.toLocaleString()}원</td>
             </tr>
           ))}
@@ -170,7 +166,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         )}
         {isCancellable && isPastPerformance && (
           <div className={styles.reviewSection}>
-            <StarRating rating={rating} setRating={setRating} />
+            <div className={styles.starRatingWrapper}>
+              <StarRating rating={rating} setRating={setRating} size="large" />
+            </div>
             <textarea
               className={styles.reviewTextarea}
               value={reviewContent}
@@ -180,6 +178,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <button
               onClick={handleReviewSubmit}
               className={styles.primaryButton}
+              disabled={createReviewMutation.isPending}
             >
               리뷰 작성하기
             </button>

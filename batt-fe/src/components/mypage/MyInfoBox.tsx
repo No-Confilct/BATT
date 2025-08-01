@@ -1,13 +1,61 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import styles from "@styles/MyInfoBox.module.css";
+import modalStyles from "../common/Modal.module.css";
 import naverIcon from "@/assets/images/naver.png";
 import kakaoIcon from "@/assets/images/kakao.png";
 import type { User } from "../../types/User";
+import { fetchUserInfo, withdrawMember } from "../../lib/api/members";
+import Modal from "../common/Modal";
 
-interface MyInfoBoxProps {
-  userInfo: User;
-}
+const MyInfoBox: React.FC = () => {
+  const memberId = 15;
 
-const MyInfoBox: React.FC<MyInfoBoxProps> = ({ userInfo }) => {
+  const {
+    data: userInfo,
+    isLoading,
+    isError,
+    error,
+  } = useQuery<User, Error>({
+    queryKey: ["userInfo", memberId],
+    queryFn: () => fetchUserInfo(memberId),
+  });
+
+  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [isCompleteModalOpen, setIsCompleteModalOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const withdrawMutation = useMutation({
+    mutationFn: () => {
+      if (!userInfo) throw new Error("사용자 정보가 없습니다.");
+      return withdrawMember(userInfo.id);
+    },
+    onSuccess: () => {
+      setIsConfirmModalOpen(false);
+      setIsCompleteModalOpen(true);
+      setTimeout(() => {
+        navigate("/");
+      }, 2000);
+    },
+    onError: (error) => {
+      console.error("회원 탈퇴 실패:", error);
+      alert("탈퇴 요청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
+  if (isLoading) {
+    return <div className={styles.box}>로딩 중...</div>;
+  }
+
+  if (isError) {
+    return <div className={styles.box}>에러: {error?.message}</div>;
+  }
+
+  if (!userInfo) {
+    return <div className={styles.box}>사용자 정보를 불러올 수 없습니다.</div>;
+  }
+
   const providerDetails = {
     naver: { icon: naverIcon, name: "NAVER" },
     kakao: { icon: kakaoIcon, name: "KAKAO" },
@@ -16,6 +64,18 @@ const MyInfoBox: React.FC<MyInfoBoxProps> = ({ userInfo }) => {
   const currentProvider =
     providerDetails[userInfo.provider as keyof typeof providerDetails] ||
     providerDetails.naver;
+
+  const handleWithdrawClick = () => {
+    setIsConfirmModalOpen(true);
+  };
+
+  const handleConfirmWithdraw = () => {
+    withdrawMutation.mutate();
+  };
+
+  const handleCancelWithdraw = () => {
+    setIsConfirmModalOpen(false);
+  };
 
   return (
     <div className={styles.box}>
@@ -45,11 +105,37 @@ const MyInfoBox: React.FC<MyInfoBoxProps> = ({ userInfo }) => {
         </div>
         <div className={styles.actions}>
           <button className={styles.verifyButton}>본인인증 하기</button>
-          <a href="/withdraw" className={styles.withdrawLink}>
+          <button onClick={handleWithdrawClick} className={styles.withdrawLink}>
             BATT 탈퇴
-          </a>
+          </button>
         </div>
       </div>
+
+      <Modal isOpen={isConfirmModalOpen} onClose={handleCancelWithdraw}>
+        <p className={modalStyles.modalText}>
+          정말 떠나시나요?😢
+          <br />
+          일주일 동안 재가입이 불가능해요.
+        </p>
+        <div className={modalStyles.modalActions}>
+          <button
+            onClick={handleCancelWithdraw}
+            className={modalStyles.cancelButton}
+          >
+            돌아가기
+          </button>
+          <button
+            onClick={handleConfirmWithdraw}
+            className={modalStyles.confirmButton}
+          >
+            정말 탈퇴하기
+          </button>
+        </div>
+      </Modal>
+
+      <Modal isOpen={isCompleteModalOpen}>
+        <p className={modalStyles.modalText}>지금까지 감사했습니다.</p>
+      </Modal>
     </div>
   );
 };
