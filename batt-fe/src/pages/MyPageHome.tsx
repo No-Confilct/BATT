@@ -33,7 +33,11 @@ const CoinIcon = () => (
 
 const MyPageHome = () => {
   const memberId = 1;
-  const { data: user, isLoading, isError } = useQuery<User, Error>({
+  const {
+    data: user,
+    isLoading,
+    isError,
+  } = useQuery<User, Error>({
     queryKey: ["userInfo", memberId],
     queryFn: () => fetchUserInfo(memberId),
   });
@@ -43,7 +47,9 @@ const MyPageHome = () => {
   }
 
   if (isError || !user) {
-    return <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>;
+    return (
+      <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>
+    );
   }
 
   const isKakao = user.email.includes("@kakao");

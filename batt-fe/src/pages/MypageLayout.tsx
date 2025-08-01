@@ -5,35 +5,37 @@ import { useQueryClient } from "@tanstack/react-query";
 import MypageSidebar from "../components/mypage/MypageSidebar";
 import styles from "../styles/MypageLayout.module.css";
 import MyPageHome from "./MyPageHome";
-import MyInfoPage from "./MyInfoPage";
 import BookingDetailPage from "./BookingDetailPage";
 
+import MyInfoBox from "../components/mypage/MyInfoBox";
 import MyBookingBox from "../components/mypage/MyBookingBox";
-import myBookingPageStyles from "../styles/MyBookingPage.module.css";
-
 import MyReviewBox from "../components/mypage/MyReviewBox";
-import myReviewPageStyles from "../styles/MyReviewPage.module.css";
-
 import MyCoinBox from "../components/mypage/MyCoinBox";
-import coinPageStyles from "../styles/CoinPage.module.css";
+
+const MyInfoPage = () => (
+  <div className={styles.container}>
+    <h1 className={styles.title}>개인정보 관리</h1>
+    <MyInfoBox />
+  </div>
+);
 
 const MyBookingPage = () => (
-  <div className={myBookingPageStyles.container}>
-    <h1 className={myBookingPageStyles.title}>예매 내역</h1>
+  <div className={styles.container}>
+    <h1 className={styles.title}>예매 내역</h1>
     <MyBookingBox />
   </div>
 );
 
 const MyReviewPage = () => (
-  <div className={myReviewPageStyles.container}>
-    <h1 className={myReviewPageStyles.title}>리뷰 관리</h1>
+  <div className={styles.container}>
+    <h1 className={styles.title}>리뷰 내역</h1>
     <MyReviewBox />
   </div>
 );
 
 const CoinPage = () => (
-  <div className={coinPageStyles.container}>
-    <h1 className={coinPageStyles.title}>코인 내역</h1>
+  <div className={styles.container}>
+    <h1 className={styles.title}>코인 내역</h1>
     <MyCoinBox />
   </div>
 );
