@@ -7,10 +7,15 @@ import PerformanceInfoPage from "./pages/PerformanceInfoPage";
 import BookingPage from "./pages/BookingPage";
 import MypageLayout from "./pages/MypageLayout";
 import "./app/globals.css";
+import Header from "./components/Header";
+import { CssBaseline } from "@mui/joy";
 
 function App() {
   return (
-    <Routes>
+    <>
+      <CssBaseline />
+      <Header />
+      <Routes>
       <Route path="/" element={<MainPage />} />
       <Route path="/transfer" element={<TransferPerformancePage />} />
       <Route path="/transfer-performance" element={<TransferPage />} />
@@ -21,6 +26,7 @@ function App() {
       <Route path="/booking" element={<BookingPage />} />
       <Route path="/mypage/*" element={<MypageLayout />} />
     </Routes>
+    </>
   );
 }
 

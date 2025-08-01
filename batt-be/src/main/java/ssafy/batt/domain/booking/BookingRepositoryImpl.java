@@ -26,7 +26,7 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
             booking.id,
             booking.performanceSchedule.performance.title,
             booking.bookingNumber,
-            booking.performanceSchedule.showDate,
+            booking.performanceSchedule.showDateTime,
             booking.seatCount,
             booking.performanceSchedule.performance.venueName,
             booking.status,
