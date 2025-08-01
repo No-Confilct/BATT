@@ -10,4 +10,4 @@ export interface PageInfo {
 export interface ReviewPage {
   pageInfo: PageInfo;
   reviews: Review[];
-} 
+}

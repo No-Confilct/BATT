@@ -16,4 +16,4 @@ export const fetchCoins = async ({
     `/api/v1/coins?memberId=${memberId}&page=${page}&size=${size}`,
   );
   return data;
-}; 
+};

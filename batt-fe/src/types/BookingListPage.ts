@@ -4,4 +4,4 @@ import type { PageInfo } from "./ReviewPage"; // 기존에 정의한 PageInfo �
 export interface BookingListPage {
   pageInfo: PageInfo;
   bookings: BookingList[];
-} 
+}

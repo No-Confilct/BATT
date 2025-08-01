@@ -4,4 +4,4 @@ import type { PageInfo } from "./ReviewPage";
 export interface CoinPage {
   pageInfo: PageInfo;
   coins: Coin[];
-} 
+}

@@ -16,16 +16,16 @@ function App() {
       <CssBaseline />
       <Header />
       <Routes>
-      <Route path="/" element={<MainPage />} />
-      <Route path="/transfer" element={<TransferPerformancePage />} />
-      <Route path="/transfer-performance" element={<TransferPage />} />
-      <Route
-        path="/performance/:performanceId"
-        element={<PerformanceInfoPage />}
-      />
-      <Route path="/booking" element={<BookingPage />} />
-      <Route path="/mypage/*" element={<MypageLayout />} />
-    </Routes>
+        <Route path="/" element={<MainPage />} />
+        <Route path="/transfer" element={<TransferPerformancePage />} />
+        <Route path="/transfer-performance" element={<TransferPage />} />
+        <Route
+          path="/performance/:performanceId"
+          element={<PerformanceInfoPage />}
+        />
+        <Route path="/booking" element={<BookingPage />} />
+        <Route path="/mypage/*" element={<MypageLayout />} />
+      </Routes>
     </>
   );
 }
