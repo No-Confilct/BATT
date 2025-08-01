@@ -40,3 +40,11 @@ logging:
   level:
     root: INFO
     org.hibernate.SQL: WARN
+
+# logback-spring.xml용 설정만 추가 (패턴 제외!)
+log:
+  config:
+    path: ./batt-be/logs
+    filename:
+      default: batt
+      error: batt-error
