@@ -19,7 +19,7 @@ public record KakaoUserInfo(
 
   @Override
   public String getName() {
-    return "김용범";
+    return name;
   }
 
   @Override
