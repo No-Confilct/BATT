@@ -19,7 +19,7 @@ public record KakaoUserInfo(
 
   @Override
   public String getName() {
-    return name;
+    return "김용범";
   }
 
   @Override
@@ -38,12 +38,12 @@ public record KakaoUserInfo(
   }
 
   @Override
-  public String getProvider() {
+  public String getProviderId() {
     return sub;
   }
 
   @Override
-  public ProviderType getProviderId() {
+  public ProviderType getProviderType() {
     return KAKAO;
   }
 

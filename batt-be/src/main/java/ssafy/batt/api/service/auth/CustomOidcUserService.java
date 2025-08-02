@@ -8,6 +8,7 @@ import static ssafy.batt.common.constant.ConstantUtil.TOKEN_HEADER;
 import jakarta.transaction.Transactional;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
@@ -16,7 +17,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import ssafy.batt.api.service.auth.info.KakaoUserInfo;
 import ssafy.batt.api.service.auth.request.KakaoUserCreateServiceRequest;
+import ssafy.batt.common.jwt.AccountContext;
 
+@Slf4j
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -27,9 +30,10 @@ public class CustomOidcUserService extends OidcUserService {
   @Override
   public OidcUser loadUser(OidcUserRequest userRequest) throws OAuth2AuthenticationException {
     OidcUser oidcUser = super.loadUser(userRequest);
-    KakaoUserInfo info = getKakaoUserInfo(userRequest);
+    KakaoUserInfo userInfo = getKakaoUserInfo(userRequest);
+    String registrationId = userRequest.getClientRegistration().getRegistrationId();
 
-    return CustomOidcUser.from(oidcUser, info);
+    return AccountContext.fromOidcUser(oidcUser, userInfo, registrationId);
   }
 
   private KakaoUserInfo getKakaoUserInfo(OidcUserRequest userRequest) {

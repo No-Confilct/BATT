@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 import ssafy.batt.api.service.auth.info.NaverUserInfo;
 import ssafy.batt.api.service.auth.request.NaverUserCreateServiceRequest;
+import ssafy.batt.common.jwt.AccountContext;
 
 @Slf4j
 @Service
@@ -28,9 +29,10 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
   @Override
   public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
     OAuth2User oAuth2User = super.loadUser(userRequest);
-    NaverUserInfo naverUserInfo = getNaverUserInfo(userRequest);
+    NaverUserInfo userInfo = getNaverUserInfo(userRequest);
+    String registrationId = userRequest.getClientRegistration().getRegistrationId();
 
-    return CustomOAuth2User.from(oAuth2User, naverUserInfo);
+    return AccountContext.fromOAuth2User(oAuth2User, userInfo, registrationId);
   }
 
   private NaverUserInfo getNaverUserInfo(OAuth2UserRequest userRequest) {

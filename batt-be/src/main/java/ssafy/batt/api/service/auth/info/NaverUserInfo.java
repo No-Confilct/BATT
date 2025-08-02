@@ -38,7 +38,7 @@ public record NaverUserInfo(
   }
 
   @Override
-  public String getProvider() {
+  public String getProviderId() {
     return id;
   }
 
@@ -48,7 +48,7 @@ public record NaverUserInfo(
   }
 
   @Override
-  public ProviderType getProviderId() {
+  public ProviderType getProviderType() {
     return NAVER;
   }
 }
