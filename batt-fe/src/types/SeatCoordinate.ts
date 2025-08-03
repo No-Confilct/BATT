@@ -1,6 +1,6 @@
-import type { Seat } from "./Seat"
+import type {Seat} from "./Seat"
 
-export interface SeatMap {
+export interface SeatCoordinate {
     id: string
     seat: Seat
     x: number

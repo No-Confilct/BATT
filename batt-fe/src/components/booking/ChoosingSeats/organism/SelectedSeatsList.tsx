@@ -27,7 +27,7 @@ export default function SelectedSeatsList({
         >
           {selectedSeats.map((seat) => (
             <SelectedSeatCard
-              key={seat.id}
+              key={seat.seatId}
               seat={seat}
               onRemove={onRemoveSeat}
             />

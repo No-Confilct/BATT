@@ -1,6 +1,6 @@
 export interface Seat {
-    id: string
-    seatNumber: string
-    seatGrade: 'VIP' | 'R' | 'S' | 'A' | 'B'
+    seatId: string
+    number: string
+    grade: 'VIP' | 'R' | 'S' | 'A' | 'B'
     price: number
 }

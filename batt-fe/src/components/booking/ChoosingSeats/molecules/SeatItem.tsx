@@ -5,6 +5,7 @@ interface Props {
   x: number
   y: number
   seatGrade: string
+  isAvailable: boolean,
   isSelected: boolean
   onClick: () => void;
 }
@@ -29,9 +30,10 @@ export default function SeatItem({
   y,
   seatGrade,
   isSelected,
+  isAvailable,
   onClick,
 }: Props) {
-  const fillColor = getColor(seatGrade)
+  const fillColor = (isAvailable ? getColor(seatGrade) : '#D3D3D3')
   return <Seat
     x={x}
     y={y}

@@ -1,12 +1,13 @@
 import { IconButton } from "@mui/joy";
-import type { Seat } from "../../../../types/Seat"
+import type {Seat}  from "../../../../types/Seat"
 import SeatItem from "../molecules/SeatItem"
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { useState } from "react";
+import type { SeatCoordinate } from "../../../../types/SeatCoordinate";
 
 interface Props {
-  seats: Seat[]
+  seats: SeatCoordinate[]
   selectedSeats: Seat[]
   setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
 }
@@ -17,7 +18,7 @@ export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Prop
   const [scale, setScale] = useState(1)
   const toggle = (seat: Seat) => {
     setSelectedSeats((prev) =>
-      prev.find(s => s.id === seat.id) ? prev.filter((s) => s.id !== seat.id) : [...prev, seat])
+      prev.find(s => s.seatId === seat.seatId) ? prev.filter((s) => s.seatId !== seat.seatId) : [...prev, seat])
   }
   return (
     <div>
@@ -40,12 +41,13 @@ export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Prop
               <SeatItem
                 key={seat.id}
                 id={seat.id}
+                isAvailable={seat.status==='AVAILABLE' ? true : false}
                 x={seat.x + 5}
                 y={seat.y + 5}
-                seatGrade={seat.seatGrade}
-                isSelected={selectedSeats.some(s => s.id === seat.id)}
+                seatGrade={seat.seat.grade}
+                isSelected={selectedSeats.some(s => s.seatId === seat.id)}
                 onClick={() => {
-                  toggle(seat)
+                  toggle(seat.seat)
                   console.log(`Seat ${seat.id} clicked`)
                 }}
               />

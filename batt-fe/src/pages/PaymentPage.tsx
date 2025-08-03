@@ -5,61 +5,93 @@ const clientKey = "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
 const customerKey = "K_ozFnAVJ0T65p9zudeA2";
 
 export default function PaymentPage() {
-    const [payment, setPayment] = useState<TossPaymentsPayment | null>(null)
-    const [amount] = useState({
-        currency: "KRW",
-        value: 50000,
-    })
-    // const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null)
+  const [payment, setPayment] = useState<TossPaymentsPayment | null>(null)
+  const [amount] = useState({
+    currency: "KRW",
+    value: 50000,
+  })
+  // const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null)
 
-    // function selectPaymentMethod(method: any) {
-    //     setSelectedPaymentMethod(method)
-    // }
-    useEffect(() => {
-        async function fetchPayment() {
-            try {
-                const tossPayments = await loadTossPayments(clientKey)
-                // 비회원 결제
-                const payment = tossPayments.payment({
-                    customerKey: customerKey
-                }) as TossPaymentsPayment
-                setPayment(payment)
-            } catch (error) {
-                console.error("Error fetching payment:", error);
-
-            }
-        }
-        fetchPayment()
-    }, [clientKey, customerKey])
-
-    async function requestPayment() {
-        if (!payment) return
+  // function selectPaymentMethod(method: any) {
+  //     setSelectedPaymentMethod(method)
+  // }
+  useEffect(() => {
+    async function runPayment() {
+      const tossPayments = await loadTossPayments(clientKey)
+      try {
+        console.log('결제창 불러오기')
+        const payment = tossPayments.payment({
+          customerKey: customerKey
+        }) as TossPaymentsPayment
+        // setPayment(payment)
         await payment.requestPayment({
-            method: "CARD",
-            amount: amount,
-            orderId: "musicalmempis468786543",
-            orderName: "뮤지컬<멤피스>",
-            successUrl: window.location.origin + "/success",
-            failUrl: window.location.origin + "/fail",
-            customerEmail: "customer1234@gmail.com",
-            customerName: "김토스",
-            customerMobilePhone: "01012345678",
-            card: {
-                useEscrow: false,
-                flowMode: "DEFAULT",
-                useCardPoint: false,
-                useAppCardOnly: false
-            }
+          method: "CARD",
+          amount: amount,
+          orderId: "musicalmempis468786543",
+          orderName: "뮤지컬<멤피스>",
+          successUrl: window.location.origin + "/success",
+          failUrl: window.location.origin + "/fail",
+          customerEmail: "customer1234@gmail.com",
+          customerName: "김토스",
+          customerMobilePhone: "01012345678",
+          card: {
+            useEscrow: false,
+            flowMode: "DEFAULT",
+            useCardPoint: false,
+            useAppCardOnly: false
+          }
         })
+      } catch (error) {
+        console.error(error);
+      }
     }
-    return (
-        <div>
-            <p>결제 진행 중</p>
-            <button className="button" onClick={() => requestPayment()}>
-                결제하기
-            </button>
-        </div>
-    )
+    runPayment()
+  }, [])
+  // useEffect(() => {
+  //     async function fetchPayment() {
+  //         try {
+  //             const tossPayments = await loadTossPayments(clientKey)
+  //             // 비회원 결제
+  //             const payment = tossPayments.payment({
+  //                 customerKey: customerKey
+  //             }) as TossPaymentsPayment
+  //             setPayment(payment)
+  //         } catch (error) {
+  //             console.error("Error fetching payment:", error);
+
+  //         }
+  //     }
+  //     fetchPayment()
+  // }, [clientKey, customerKey])
+
+  async function requestPayment() {
+    if (!payment) return
+    await payment.requestPayment({
+      method: "CARD",
+      amount: amount,
+      orderId: "musicalmempis468786543",
+      orderName: "뮤지컬<멤피스>",
+      successUrl: window.location.origin + "/success",
+      failUrl: window.location.origin + "/fail",
+      customerEmail: "customer1234@gmail.com",
+      customerName: "김토스",
+      customerMobilePhone: "01012345678",
+      card: {
+        useEscrow: false,
+        flowMode: "DEFAULT",
+        useCardPoint: false,
+        useAppCardOnly: false
+      }
+    })
+  }
+  return (
+    <div>
+      <p>결제 진행 중</p>
+      {/* <button className="button" onClick={() => requestPayment()}>
+        결제하기
+      </button> */}
+    </div>
+  )
 }
 
 //  // 위젯

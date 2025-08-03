@@ -2,9 +2,10 @@ import type { Seat } from "../../../../types/Seat"
 import { Grid } from "@mui/material"
 import SelectedSeatsList from "./SelectedSeatsList"
 import SeatMap from "./SeatMap"
+import type { SeatCoordinate } from "../../../../types/SeatCoordinate"
 
 interface Props {
-  seats: Seat[]
+  seats: SeatCoordinate[]
   selectedSeats: Seat[]
   setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
 }
@@ -40,7 +41,7 @@ export default function ChoosingSeats({
         <SelectedSeatsList
           selectedSeats={selectedSeats}
           onRemoveSeat={(id) => {
-            setSelectedSeats((prev) => prev.filter((seat) => seat.id !== id))
+            setSelectedSeats((prev) => prev.filter((seat) => seat.seatId !== id))
           }}
         />
       </Grid>

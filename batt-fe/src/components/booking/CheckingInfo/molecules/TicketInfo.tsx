@@ -20,7 +20,7 @@ export default function TicketInfo({
         <h4>총 {bookingInfo.seats.length}석 선택</h4>
 
         {bookingInfo.seats.map(seat => (
-          <p key={seat.id}>{seat.floor}층 {seat.seatRow}열 {seat.seatNumber}번</p>
+          <p key={seat.seatId}>{seat.number}</p>
         ))}
         <h4>결제 정보</h4>
         <h3>총 {bookingInfo.price}원</h3>
