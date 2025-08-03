@@ -2,10 +2,12 @@ package ssafy.batt.api.controller.performance;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.controller.performance.response.PerformanceListResponse;
+import ssafy.batt.api.controller.performance.response.PerformanceScheduleResponse;
 import ssafy.batt.api.service.performance.PerformanceService;
 import ssafy.batt.domain.performance.Status;
 
@@ -24,5 +26,10 @@ public class PerformanceController {
             @RequestParam(required = false) Status status
     ) {
         return performanceService.getPerformances(sort, limit, page, status);
+    }
+
+    @GetMapping("/{id}/schedule")
+    public PerformanceScheduleResponse getPerformanceSchedule(@PathVariable Long id) {
+        return performanceService.getPerformanceSchedule(id);
     }
 }

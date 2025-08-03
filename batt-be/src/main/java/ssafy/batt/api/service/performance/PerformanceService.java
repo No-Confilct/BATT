@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.performance.response.PerformanceListResponse;
+import ssafy.batt.api.controller.performance.response.PerformanceScheduleResponse;
 import ssafy.batt.api.service.performance.response.PerformanceServiceResponse;
 import ssafy.batt.domain.performance.PerformanceRepository;
 import ssafy.batt.domain.performance.Status;
@@ -64,5 +65,9 @@ public class PerformanceService {
                 page,
                 limit
         );
+    }
+
+    public PerformanceScheduleResponse getPerformanceSchedule(Long performanceId) {
+        return performanceRepository.findPerformanceScheduleById(performanceId);
     }
 }

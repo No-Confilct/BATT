@@ -3,7 +3,9 @@ package ssafy.batt.api.service.booking.response;
 import static lombok.AccessLevel.PRIVATE;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -26,8 +28,11 @@ public class BookingDetailResponse {
   @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
   private LocalDateTime bookingCreatedAt;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime showDate;
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate performanceDate;
+
+  @JsonFormat(pattern = "HH:mm")
+  private LocalTime performanceTime;
 
   private LocalDateTime cancellationDeadline;
   private String memberName;
@@ -53,7 +58,8 @@ public class BookingDetailResponse {
         booking.getPerformanceSchedule().getPerformance().getVenueName(),
         booking.getBookingNumber(),
         booking.getCreatedAt(),
-        booking.getPerformanceSchedule().getShowDateTime(),
+        booking.getPerformanceSchedule().getPerformanceDate(),
+        booking.getPerformanceSchedule().getPerformanceTime(),
         booking.getCancelledDate(),
         member.getName(),
         booking.getStatus(),
