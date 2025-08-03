@@ -4,12 +4,9 @@ import type { Performance } from "../types/Performance";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-
 const useQuery = () => new URLSearchParams(useLocation().search);
 
-
 const SearchResultPage = () => {
-
   const query = useQuery().get("query") || "";
 
   const [dummyData, setDummyData] = useState<Performance[]>([]);
@@ -26,9 +23,8 @@ const SearchResultPage = () => {
 
   useEffect(() => {
     const lower = query.toLowerCase();
-    const filteredResult = dummyData.filter(
-      (p) =>
-        p.title.toLowerCase().includes(lower)
+    const filteredResult = dummyData.filter((p) =>
+      p.title.toLowerCase().includes(lower),
     );
     setFilteredDta(filteredResult);
   }, [dummyData, query]);
@@ -47,12 +43,10 @@ const SearchResultPage = () => {
         alignItems: "center",
       }}
     >
-      <Typography level="h4">
-        "{query}" 검색결과
-      </Typography>
+      <Typography level="h4">"{query}" 검색결과</Typography>
       <ResultList performances={filteredData} />
     </Box>
   );
-}
+};
 
 export default SearchResultPage;

@@ -34,9 +34,8 @@ const Header = () => {
       const keyword = searchInput.trim();
       setSearchInput("");
       navigate(`/search?query=${encodeURIComponent(keyword)}`);
-    };
-  }
-
+    }
+  };
 
   return (
     <Box
@@ -76,9 +75,7 @@ const Header = () => {
             transform: "translateX(-50%)",
           }}
         >
-          <form
-            onSubmit={handleSearchSubmit}
-          >
+          <form onSubmit={handleSearchSubmit}>
             <Input
               placeholder="공연명을 입력해 주세요"
               value={searchInput}

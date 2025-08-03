@@ -9,7 +9,6 @@ interface OwnProp {
 }
 
 const searchResultList: React.FC<OwnProp> = ({ performances }) => {
-
   const navigate = useNavigate();
 
   return (
@@ -31,7 +30,6 @@ const searchResultList: React.FC<OwnProp> = ({ performances }) => {
             p: 0,
             mx: "auto",
             my: "20px",
-
           }}
         >
           {performances.map((performance) => (
@@ -50,31 +48,22 @@ const searchResultList: React.FC<OwnProp> = ({ performances }) => {
             flexDirection: "column",
             justifyContent: "center",
             alignItems: "center",
-            gap: "10px"
-          }}>
+            gap: "10px",
+          }}
+        >
           <SearchOff
             sx={{
-              fontSize: { xs: "80px", md: "150px" }
+              fontSize: { xs: "80px", md: "150px" },
             }}
           />
-          <Typography
-            level="body-lg"
-          >
-            검색 결과가 없습니다.
-          </Typography>
-          <Button
-            color="neutral"
-            onClick={() => navigate("/")}
-          >
+          <Typography level="body-lg">검색 결과가 없습니다.</Typography>
+          <Button color="neutral" onClick={() => navigate("/")}>
             메인으로
           </Button>
         </Box>
-
       )}
-
     </Box>
   );
 };
-
 
 export default searchResultList;
