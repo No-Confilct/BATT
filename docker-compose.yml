@@ -1,5 +1,4 @@
 services:
-  # Redis 캐시
   redis:
     image: redis:8.0.3-alpine
     container_name: redis_cache
@@ -12,7 +11,6 @@ services:
     restart: unless-stopped
     command: redis-server --appendonly yes
 
-  # Spring Boot 백엔드
   backend:
     image: batt-backend:latest  # ← Jenkins가 빌드한 이미지 사용
     container_name: spring_backend
@@ -23,8 +21,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://172.17.0.1:5433/${POSTGRES_DB}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
-      SPRING_DATA_REDIS_HOST: redis     # ← SPRING_DATA_ 추가
-      SPRING_DATA_REDIS_PORT: 6379      # ← SPRING_DATA_ 추가
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
     depends_on:
       - redis
     networks:
@@ -36,7 +34,6 @@ services:
       timeout: 10s
       retries: 3
 
-  # React 프론트엔드
   frontend:
     image: batt-frontend:latest  # ← Jenkins가 빌드한 이미지 사용
     container_name: react_frontend
@@ -48,11 +45,9 @@ services:
       - app-network
     restart: unless-stopped
 
-# 네트워크 설정
 networks:
   app-network:
     driver: bridge
 
-# 볼륨 설정
 volumes:
   redis_data:
