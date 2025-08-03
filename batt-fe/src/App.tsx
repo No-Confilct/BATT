@@ -1,8 +1,42 @@
+import { Routes, Route, Outlet } from "react-router-dom";
+
+import MainPage from "./pages/MainPage";
+import TransferPage from "./pages/TransferPage";
+import TransferPerformancePage from "./pages/TransferPerformancePage";
+import PerformanceInfoPage from "./pages/PerformanceInfoPage";
+import BookingPage from "./pages/BookingPage";
+import MypageLayout from "./pages/MypageLayout";
+import "./app/globals.css";
+import Header from "./components/Header";
+import { CssBaseline } from "@mui/joy";
+
+const LayoutWithHeader = () => {
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  );
+};
+
 function App() {
   return (
-    <div>
-      <h1>Hello World!</h1>
-    </div>
+    <>
+      <CssBaseline />
+      <Routes>
+        <Route element={<LayoutWithHeader />}>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/transfer" element={<TransferPerformancePage />} />
+          <Route path="/transfer-performance" element={<TransferPage />} />
+          <Route
+            path="/performance/:performanceId"
+            element={<PerformanceInfoPage />}
+          />
+        </Route>
+        <Route path="/booking" element={<BookingPage />} />
+        <Route path="/mypage/*" element={<MypageLayout />} />
+      </Routes>
+    </>
   );
 }
 
