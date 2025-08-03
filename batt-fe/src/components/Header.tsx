@@ -28,6 +28,16 @@ const Header = () => {
   const [battPoint, setBattPoint] = useState<number>(9999);
   // temp end
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchInput.trim()) {
+      const keyword = searchInput.trim();
+      setSearchInput("");
+      navigate(`/search?query=${encodeURIComponent(keyword)}`);
+    };
+  }
+
+
   return (
     <Box
       sx={{
@@ -67,15 +77,11 @@ const Header = () => {
           }}
         >
           <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              // temp
-              console.log(`검색어 테스트: ${searchInput}`);
-              // temp end
-            }}
+            onSubmit={handleSearchSubmit}
           >
             <Input
               placeholder="공연명을 입력해 주세요"
+              value={searchInput}
               variant="soft"
               size="md"
               sx={{
