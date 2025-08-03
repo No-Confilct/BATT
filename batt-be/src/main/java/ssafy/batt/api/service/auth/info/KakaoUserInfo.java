@@ -38,12 +38,12 @@ public record KakaoUserInfo(
   }
 
   @Override
-  public String getProvider() {
+  public String getProviderId() {
     return sub;
   }
 
   @Override
-  public ProviderType getProviderId() {
+  public ProviderType getProviderType() {
     return KAKAO;
   }
 

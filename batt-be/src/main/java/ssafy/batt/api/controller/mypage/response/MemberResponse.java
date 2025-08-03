@@ -1,12 +1,11 @@
-package ssafy.batt.api.service.mypage.response;
+package ssafy.batt.api.controller.mypage.response;
 
 import static lombok.AccessLevel.PRIVATE;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import ssafy.batt.domain.member.Member;
+import ssafy.batt.domain.member.ProviderType;
 import ssafy.batt.domain.member.Sex;
 
 @Getter
@@ -19,12 +18,13 @@ public class MemberResponse {
 
   private final Sex sex;
 
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private final LocalDate birth;
+  private String birth;
 
   private final String email;
 
   private final String phoneNumber;
+
+  private final ProviderType providerType;
 
   public static MemberResponse from(Member member) {
     return new MemberResponse(
@@ -33,7 +33,8 @@ public class MemberResponse {
         member.getSex(),
         member.getBirth(),
         member.getEmail(),
-        member.getPhoneNumber()
+        member.getPhoneNumber(),
+        member.getProviderType()
     );
   }
 }
