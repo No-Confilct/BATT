@@ -29,7 +29,7 @@ public class BookingPageResponse {
     PageInfo pageInfo = new PageInfo(
         bookingResponse.getTotalElements(),
         bookingResponse.getTotalPages(),
-        bookingResponse.getNumber(),
+        bookingResponse.getNumber() + 1,
         bookingResponse.getSize()
     );
 

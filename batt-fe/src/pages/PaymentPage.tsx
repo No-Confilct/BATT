@@ -1,19 +1,22 @@
-import { loadTossPayments, type TossPaymentsPayment } from "@tosspayments/tosspayments-sdk"
-import { useEffect, useState } from "react"
+import {
+  loadTossPayments,
+  type TossPaymentsPayment,
+} from "@tosspayments/tosspayments-sdk";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const clientKey = "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
 const customerKey = "K_ozFnAVJ0T65p9zudeA2";
 
 export default function PaymentPage() {
-  const location = useLocation()
-  const {bookingData, userInfo} = location.state
-  console.log(location.state)
+  const location = useLocation();
+  const { bookingData, userInfo } = location.state;
+  console.log(location.state);
   // const [payment, setPayment] = useState<TossPaymentsPayment | null>(null)
   const [amount] = useState({
     currency: "KRW",
     value: bookingData.price ?? 0,
-  })
+  });
   // const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null)
 
   // function selectPaymentMethod(method: any) {
@@ -21,12 +24,12 @@ export default function PaymentPage() {
   // }
   useEffect(() => {
     async function runPayment() {
-      const tossPayments = await loadTossPayments(clientKey)
+      const tossPayments = await loadTossPayments(clientKey);
       try {
-        console.log('결제창 불러오기')
+        console.log("결제창 불러오기");
         const payment = tossPayments.payment({
-          customerKey: customerKey
-        }) as TossPaymentsPayment
+          customerKey: customerKey,
+        }) as TossPaymentsPayment;
         // setPayment(payment)
         await payment.requestPayment({
           method: "CARD",
@@ -42,15 +45,15 @@ export default function PaymentPage() {
             useEscrow: false,
             flowMode: "DEFAULT",
             useCardPoint: false,
-            useAppCardOnly: false
-          }
-        })
+            useAppCardOnly: false,
+          },
+        });
       } catch (error) {
         console.error(error);
       }
     }
-    runPayment()
-  }, [])
+    runPayment();
+  }, []);
   // useEffect(() => {
   //     async function fetchPayment() {
   //         try {
@@ -68,34 +71,34 @@ export default function PaymentPage() {
   //     fetchPayment()
   // }, [clientKey, customerKey])
 
-//   async function requestPayment() {
-//     if (!payment) return
-//     await payment.requestPayment({
-//       method: "CARD",
-//       amount: amount,
-//       orderId: "musicalmempis468786543",
-//       orderName: "뮤지컬<멤피스>",
-//       successUrl: window.location.origin + "/success",
-//       failUrl: window.location.origin + "/fail",
-//       customerEmail: "customer1234@gmail.com",
-//       customerName: "김토스",
-//       customerMobilePhone: "01012345678",
-//       card: {
-//         useEscrow: false,
-//         flowMode: "DEFAULT",
-//         useCardPoint: false,
-//         useAppCardOnly: false
-//       }
-//     })
-//   }
-//   return (
-//     <div>
-//       <p>결제 진행 중</p>
-//       {/* <button className="button" onClick={() => requestPayment()}>
-//         결제하기
-//       </button> */}
-//     </div>
-//   )
+  //   async function requestPayment() {
+  //     if (!payment) return
+  //     await payment.requestPayment({
+  //       method: "CARD",
+  //       amount: amount,
+  //       orderId: "musicalmempis468786543",
+  //       orderName: "뮤지컬<멤피스>",
+  //       successUrl: window.location.origin + "/success",
+  //       failUrl: window.location.origin + "/fail",
+  //       customerEmail: "customer1234@gmail.com",
+  //       customerName: "김토스",
+  //       customerMobilePhone: "01012345678",
+  //       card: {
+  //         useEscrow: false,
+  //         flowMode: "DEFAULT",
+  //         useCardPoint: false,
+  //         useAppCardOnly: false
+  //       }
+  //     })
+  //   }
+  return (
+    <div>
+      <p>결제 진행 중</p>
+      {/* <button className="button" onClick={() => requestPayment()}>
+        결제하기
+      </button> */}
+    </div>
+  );
 }
 
 //  // 위젯

@@ -2,6 +2,7 @@ package ssafy.batt.domain.booking;
 
 import static ssafy.batt.domain.booking.QBooking.booking;
 import static ssafy.batt.domain.member.QMember.member;
+import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 
 import com.querydsl.core.types.Projections;
@@ -26,7 +27,8 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
             booking.id,
             booking.performanceSchedule.performance.title,
             booking.bookingNumber,
-            booking.performanceSchedule.showDateTime,
+            booking.performanceSchedule.performance.performanceStartDate,
+            booking.performanceSchedule.performance.performanceEndDate,
             booking.seatCount,
             booking.performanceSchedule.performance.venueName,
             booking.status,
@@ -47,6 +49,7 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
         .where(booking.member.id.eq(memberId))
         .fetchOne();
 
-    return new PageImpl<>(content, pageable, countResult != null ? countResult : 0L);
+    long total = countResult != null ? countResult : 0L;
+    return new PageImpl<>(content, pageable, total);
   }
 }

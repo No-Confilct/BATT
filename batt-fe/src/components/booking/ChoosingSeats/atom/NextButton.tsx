@@ -1,9 +1,9 @@
 import { Button } from "@mui/joy";
 
 interface Props {
-  isAble: boolean
-  text: string
-  onClick: () => void
+  isAble: boolean;
+  text: string;
+  onClick: () => void;
 }
 
 export default function NextButton({ isAble, text, onClick }: Props) {
@@ -20,5 +20,5 @@ export default function NextButton({ isAble, text, onClick }: Props) {
     >
       {text}
     </Button>
-  )
+  );
 }

@@ -11,24 +11,26 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  text-align: left;
-  font-size: 0.95rem;
+  text-align: center;
 }
 
 .table th,
 .table td {
-  padding: 1rem 0.5rem;
-  border-bottom: 1px solid #f1f3f5;
+  padding: 15px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
 }
 
 .table th {
-  color: #868e96;
+  background-color: #f8f9fa;
   font-weight: 500;
+  color: #495057;
+  border-top: 2px solid #333;
 }
 
 .table td {
-  color: #495057;
-  vertical-align: middle;
+  font-size: 14px;
+  color: #212529;
 }
 
 .tag {
@@ -57,11 +59,12 @@
 }
 
 .pagination {
-  margin-top: 2rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
+  margin-top: 30px;
+  gap: 15px;
+  font-size: 16px;
 }
 
 .pagination button {
@@ -81,6 +84,17 @@
 .pagination button.activePage {
   color: #212529;
   font-weight: 700;
+}
+
+.pagination span {
+  cursor: pointer;
+  padding: 5px 10px;
+  color: #868e96;
+}
+
+.pagination span.activePage {
+  font-weight: bold;
+  color: #212529;
 }
 
 .message {

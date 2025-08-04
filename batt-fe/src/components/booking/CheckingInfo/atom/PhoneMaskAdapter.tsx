@@ -1,12 +1,12 @@
-import * as React from 'react';
-import { IMaskInput } from 'react-imask';
+import * as React from "react";
+import { IMaskInput } from "react-imask";
 
 interface Props {
   onChange: (event: { target: { name: string; value: string } }) => void;
   name: string;
 }
 
-const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, Props>(
+export const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, Props>(
   function PhoneMaskAdapter(props, ref) {
     const { onChange, ...other } = props;
     return (
@@ -14,11 +14,11 @@ const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, Props>(
         {...other}
         mask="000-0000-0000"
         definitions={{
-          '0': /[0-9]/,
+          "0": /[0-9]/,
         }}
         inputRef={ref}
-         onAccept={(value: any) => {
-          const numericOnly = value.replace(/\D/g, ''); // 숫자만 남김
+        onAccept={(value) => {
+          const numericOnly = value.replace(/\D/g, ""); // 숫자만 남김
           onChange({ target: { name: props.name, value: numericOnly } });
         }}
         overwrite

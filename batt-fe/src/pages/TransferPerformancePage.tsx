@@ -4,10 +4,8 @@ import type { TransferPerformance } from "../types/Performance";
 import { Box } from "@mui/joy";
 import PaginationComponent from "../components/PaginationComponent";
 
-const pageLimit = 10;
-
 const TransferPerformancePage = () => {
-  const [totalPages, setTotalPages] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -16,8 +14,8 @@ const TransferPerformancePage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        // const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);
-        const response = await fetch(`/data/transfer_performance.json`);
+        // const response = await axios.get(`http://localhost:8080/api/v1/performances/transfers`);
+        const response = await fetch("/data/transfer_performance.json");
         const data = await response.json();
         setTotalPages(data.pageInfo.totalPages);
         setPerformances(data.performances);

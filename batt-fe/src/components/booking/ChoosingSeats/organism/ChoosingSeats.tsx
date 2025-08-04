@@ -1,15 +1,15 @@
-import type { Seat } from "../../../../types/Seat"
-import { Grid } from "@mui/material"
-import SelectedSeatsList from "./SelectedSeatsList"
-import SeatMap from "./SeatMap"
-import type { SeatCoordinate } from "../../../../types/SeatCoordinate"
-import type { BookingInfo } from "../../../../types/BookingInfo"
+import type { Seat } from "../../../../types/Seat";
+import { Grid } from "@mui/material";
+import SelectedSeatsList from "./SelectedSeatsList";
+import SeatMap from "./SeatMap";
+import type { SeatCoordinate } from "../../../../types/SeatCoordinate";
+import type { BookingInfo } from "../../../../types/BookingInfo";
 
 interface Props {
-  seats: SeatCoordinate[]
-  selectedSeats: Seat[]
-  setInfo: React.Dispatch<React.SetStateAction<BookingInfo>>
-  onClick: () => void
+  seats: SeatCoordinate[];
+  selectedSeats: Seat[];
+  setInfo: React.Dispatch<React.SetStateAction<BookingInfo>>;
+  onClick: () => void;
 }
 
 export default function ChoosingSeats({
@@ -19,10 +19,7 @@ export default function ChoosingSeats({
   onClick,
 }: Props) {
   return (
-    <Grid
-      container
-      spacing={1}
-    >
+    <Grid container spacing={1}>
       <Grid
         size={8}
         sx={{
@@ -40,23 +37,29 @@ export default function ChoosingSeats({
         sx={{
           borderLeft: "1px solid #ccc",
           padding: "20px",
-        }}>
+        }}
+      >
         <SelectedSeatsList
           selectedSeats={selectedSeats}
           onRemoveSeat={(id) => {
             setInfo((prev) => {
-              const updatedSeats = prev.selectedSeats.filter((seat) => seat.seatId !== id)
-              const updatedPrice = updatedSeats.reduce((sum, seat) => sum + seat.price, 0)
+              const updatedSeats = prev.selectedSeats.filter(
+                (seat) => seat.seatId !== id,
+              );
+              const updatedPrice = updatedSeats.reduce(
+                (sum, seat) => sum + seat.price,
+                0,
+              );
               return {
-                ...prev, 
+                ...prev,
                 selectedSeats: updatedSeats,
-                price: updatedPrice
-              }
-            })
+                price: updatedPrice,
+              };
+            });
           }}
           onClick={onClick}
         />
       </Grid>
     </Grid>
-  )
+  );
 }

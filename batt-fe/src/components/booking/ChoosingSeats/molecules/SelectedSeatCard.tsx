@@ -4,14 +4,11 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import type { Seat } from "../../../../types/Seat";
 
 interface Props {
-  seat: Seat
-  onRemove: (id: number) => void
+  seat: Seat;
+  onRemove: (id: number) => void;
 }
 
-export default function SelectedSeatCard({
-  seat,
-  onRemove,
-} : Props) {
+export default function SelectedSeatCard({ seat, onRemove }: Props) {
   return (
     <Card
       variant="plain"

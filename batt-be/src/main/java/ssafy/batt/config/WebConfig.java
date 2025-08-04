@@ -11,21 +11,21 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
 
   @Value("${host.backend}")
-  private String FRONTEND_SERVER;
+  private String BACKEND_SERVER;
 
   @Value("${host.frontend}")
-  private String BACKEND_SERVER;
+  private String FRONTEND_SERVER;
 
   @Override
   public void addCorsMappings(CorsRegistry registry) {
     registry.addMapping("/api/v1/**")
         .allowedOrigins(
-            FRONTEND_SERVER,
-            BACKEND_SERVER
+            BACKEND_SERVER,
+            FRONTEND_SERVER
         )
         .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
         .allowedHeaders("*")
-        .exposedHeaders("Authorization")
+        .exposedHeaders("Authorization", "Set-Cookie")
         .allowCredentials(true);
   }
 }

@@ -1,13 +1,12 @@
-import SelectedSeatCard from "../molecules/SelectedSeatCard"
-import NextButton from "../atom/NextButton"
-import type { Seat } from "../../../../types/Seat"
+import SelectedSeatCard from "../molecules/SelectedSeatCard";
+import NextButton from "../atom/NextButton";
+import type { Seat } from "../../../../types/Seat";
 
 interface Props {
-  selectedSeats: Seat[]
-  onRemoveSeat: (id: number) => void
-  onClick: () => void
+  selectedSeats: Seat[];
+  onRemoveSeat: (id: number) => void;
+  onClick: () => void;
 }
-
 
 export default function SelectedSeatsList({
   selectedSeats,
@@ -15,17 +14,18 @@ export default function SelectedSeatsList({
   onClick,
 }: Props) {
   return (
-    <div
-    >
+    <div>
       <div
         style={{
-          height: "500px"
+          height: "500px",
         }}
       >
-        <h3>선택한 좌석 <span>{selectedSeats.length}</span></h3>
+        <h3>
+          선택한 좌석 <span>{selectedSeats.length}</span>
+        </h3>
         <div
           style={{
-            overflowY: "auto"
+            overflowY: "auto",
           }}
         >
           {selectedSeats.map((seat) => (
@@ -56,8 +56,9 @@ export default function SelectedSeatsList({
         <NextButton
           isAble={selectedSeats.length > 0}
           onClick={onClick}
-          text="다음" />
+          text="다음"
+        />
       </div>
     </div>
-  )
+  );
 }

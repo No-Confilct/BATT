@@ -1,0 +1,50 @@
+# batt-be/src/main/resources/application-docker.yml
+spring:
+  application:
+    name: batt
+  
+  # Docker 환경용 설정
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST}
+      port: ${SPRING_DATA_REDIS_PORT}
+  
+  jpa:
+    hibernate:
+      ddl-auto: update  # Docker에서는 update 사용
+    show-sql: false
+    database: postgresql
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# 헬스체크용 actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+# 로깅 설정
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
+
+# logback-spring.xml용 설정만 추가 (패턴 제외!)
+log:
+  config:
+    path: ./batt-be/logs
+    filename:
+      default: batt
+      error: batt-error

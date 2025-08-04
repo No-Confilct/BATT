@@ -1,9 +1,9 @@
-import type {Seat} from "./Seat"
+import type { Seat } from "./Seat";
 
 export interface SeatCoordinate {
-    id: number
-    seat: Seat
-    x: number
-    y: number
-    status: 'AVAILABLE' | 'RESERVED'
+  id: number;
+  seat: Seat;
+  x: number;
+  y: number;
+  status: "AVAILABLE" | "RESERVED";
 }

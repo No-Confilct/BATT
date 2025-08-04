@@ -7,6 +7,7 @@ import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import axiosInstance from "../api/axiosInstance";
 
 const settings = {
   dots: true,
@@ -57,25 +58,30 @@ const images: imageInfo[] = [
 ];
 
 const MainPage = () => {
-  const [totalPages, setTotalPages] = useState<number>(1);
+  const axios = axiosInstance;
+  const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
   // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
-
+  const pageLimit = 12;
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        // const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);
-        const response = await fetch(`/data/${selectedStandard}.json`);
-        const data = await response.json();
-        setTotalPages(data.pageInfo.totalPages);
-        setPerformances(data.data);
+        const response = await axios.get(
+          `/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
+        );
+        // const response = await fetch("/data/rating_desc.json");
+        // const data = await response.json();
+        setTotalPages(response.data.pageInfo.totalPages);
+        setPerformances(response.data.performances);
+        // setTotalPages(data.pageInfo.totalPages);
+        // setPerformances(data.data);
       } catch (error) {
-        console.error("공연 정보를 불러오는 데 실패했습니다.", error);
+        console.log("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
         setIsLoading(false);
       }
