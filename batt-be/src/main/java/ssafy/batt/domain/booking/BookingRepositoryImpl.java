@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import ssafy.batt.api.controller.booking.response.BookingPageResponse;
+import ssafy.batt.api.service.booking.response.BookingResponse;
 
 @RequiredArgsConstructor
 public class BookingRepositoryImpl implements BookingRepositoryCustom {
@@ -19,15 +19,15 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
   private final JPAQueryFactory queryFactory;
 
   @Override
-  public Page<BookingPageResponse> getMyPageBookingsBy(Pageable pageable, Long memberId) {
+  public Page<BookingResponse> getMyPageBookingsBy(Pageable pageable, Long memberId) {
 
-    List<BookingPageResponse> content = queryFactory
-        .select(Projections.constructor(BookingPageResponse.class,
+    List<BookingResponse> content = queryFactory
+        .select(Projections.constructor(BookingResponse.class,
             booking.id,
             booking.performanceSchedule.performance.title,
             booking.bookingNumber,
-            booking.performanceSchedule.performanceDate,
-            booking.performanceSchedule.performanceTime,
+            booking.performanceSchedule.performanceStartDate,
+            booking.performanceSchedule.performanceEndDate,
             booking.seatCount,
             booking.performanceSchedule.performance.venueName,
             booking.status,
@@ -48,6 +48,7 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
         .where(booking.member.id.eq(memberId))
         .fetchOne();
 
-    return new PageImpl<>(content, pageable, countResult != null ? countResult : 0L);
+    long total = countResult != null ? countResult : 0L;
+    return new PageImpl<>(content, pageable, total);
   }
 }
