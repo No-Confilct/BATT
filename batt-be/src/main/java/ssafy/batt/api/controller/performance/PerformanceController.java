@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.controller.performance.response.PerformanceListResponse;
 import ssafy.batt.api.controller.performance.response.PerformanceScheduleResponse;
+import ssafy.batt.api.controller.performance.response.PerformanceDetailResponse;
 import ssafy.batt.api.service.performance.PerformanceService;
 import ssafy.batt.domain.performance.Status;
 
@@ -26,6 +27,11 @@ public class PerformanceController {
             @RequestParam(required = false) Status status
     ) {
         return performanceService.getPerformances(sort, limit, page, status);
+    }
+
+    @GetMapping("/{id}")
+    public PerformanceDetailResponse getPerformanceDetail(@PathVariable Long id) {
+        return performanceService.getPerformanceDetail(id);
     }
 
     @GetMapping("/{id}/schedule")
