@@ -72,13 +72,10 @@ const MainPage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await apiClent.get(`http://localhost:8080/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
-        // const response = await fetch("/data/rating_desc.json");
-        // const data = await response.json();
+        const response = await apiClent.get(`/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
+        console.log("정보 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
-        // setTotalPages(data.pageInfo.totalPages);
-        // setPerformances(data.data);
       } catch (error) {
         console.log("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {

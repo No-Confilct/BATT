@@ -20,9 +20,7 @@ const TransferPerformancePage = () => {
       setIsLoading(true);
       try {
         const response = await apiClent.get(`/api/v1/transfers?sortType=${selectedStandard}&page=${page}&size=${pageLimit}`);
-        // const response = await fetch("/data/transfer_performance.json");
-        // const data = await response.json();
-        console.log(response)
+        console.log("정보 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.transfers);
       } catch (error) {
