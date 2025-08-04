@@ -1,8 +1,5 @@
 import * as React from 'react';
 import { IMaskInput } from 'react-imask';
-import FormControl from '@mui/joy/FormControl';
-import FormLabel from '@mui/joy/FormLabel';
-import Input from '@mui/joy/Input';
 
 interface Props {
   onChange: (event: { target: { name: string; value: string } }) => void;
@@ -20,24 +17,12 @@ const PhoneMaskAdapter = React.forwardRef<HTMLInputElement, Props>(
           '0': /[0-9]/,
         }}
         inputRef={ref}
-        onAccept={(value: any) => onChange({ target: { name: props.name, value } })}
+         onAccept={(value: any) => {
+          const numericOnly = value.replace(/\D/g, ''); // 숫자만 남김
+          onChange({ target: { name: props.name, value: numericOnly } });
+        }}
         overwrite
       />
     );
   },
 );
-
-// export default function InputReactImask() {
-//   const [value, setValue] = React.useState('010-1234-5678');
-//   return (
-//     <FormControl>
-//       <FormLabel>Label</FormLabel>
-//       <Input
-//         value={value}
-//         onChange={(event) => setValue(event.target.value)}
-//         placeholder="Placeholder"
-//         slotProps={{ input: { component: PhoneMaskAdapter } }}
-//       />
-//     </FormControl>
-//   );
-// }

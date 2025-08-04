@@ -28,7 +28,7 @@ export default function SelectedSeatCard({
     >
       <div>
         <h4>{seat.grade}석</h4>
-        <p>{seat.number}</p>
+        <p>{seat.seatNumber}</p>
       </div>
       <h4>
         {seat.price}원

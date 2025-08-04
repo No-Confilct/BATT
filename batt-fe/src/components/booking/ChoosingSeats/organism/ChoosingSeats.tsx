@@ -3,18 +3,19 @@ import { Grid } from "@mui/material"
 import SelectedSeatsList from "./SelectedSeatsList"
 import SeatMap from "./SeatMap"
 import type { SeatCoordinate } from "../../../../types/SeatCoordinate"
+import type { BookingInfo } from "../../../../types/BookingInfo"
 
 interface Props {
   seats: SeatCoordinate[]
   selectedSeats: Seat[]
-  setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
+  setInfo: React.Dispatch<React.SetStateAction<BookingInfo>>
   onClick: () => void
 }
 
 export default function ChoosingSeats({
   seats,
   selectedSeats,
-  setSelectedSeats,
+  setInfo,
   onClick,
 }: Props) {
   return (
@@ -31,7 +32,7 @@ export default function ChoosingSeats({
         <SeatMap
           seats={seats}
           selectedSeats={selectedSeats}
-          setSelectedSeats={setSelectedSeats}
+          setInfo={setInfo}
         />
       </Grid>
       <Grid
@@ -43,7 +44,15 @@ export default function ChoosingSeats({
         <SelectedSeatsList
           selectedSeats={selectedSeats}
           onRemoveSeat={(id) => {
-            setSelectedSeats((prev) => prev.filter((seat) => seat.seatId !== id))
+            setInfo((prev) => {
+              const updatedSeats = prev.selectedSeats.filter((seat) => seat.seatId !== id)
+              const updatedPrice = updatedSeats.reduce((sum, seat) => sum + seat.price, 0)
+              return {
+                ...prev, 
+                selectedSeats: updatedSeats,
+                price: updatedPrice
+              }
+            })
           }}
           onClick={onClick}
         />

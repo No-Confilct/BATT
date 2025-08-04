@@ -1,14 +1,14 @@
 import Header from "../components/booking/Header.tsx";
 import { useEffect, useState } from "react";
-import type {Seat}  from "../types/Seat";
 // import seatData from "@/assets/seats.json"; // Assuming you have a JSON file with seat data
 import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { getSeats, holdSeats } from "../api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
 import { isAxiosError } from "axios";
+import type { User } from "../types/User.ts";
 
 
 // const seats: Seat[] = (seatData as any[]).map(seat => ({
@@ -19,18 +19,24 @@ const memberId = 1
 
 export default function BookingPage() {
   const navigate = useNavigate()
-  const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
+  // const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
   const bookingInfo: BookingInfo = {
-    seats: selectedSeats,
+    selectedSeats: [],
     date: "2023-10-01",
     time: "19:00",
-    price: 50000,
+    price: 0,
     performance: "뮤지컬 멤피스",
     theater: "예술의 전당",
   }
   const [info, setInfo] = useState<BookingInfo>(bookingInfo)
   const [seats, setSeats] = useState<SeatCoordinate[]>([])
-  const scheduleId = 1
+  const [userInfo, setUserInfo] = useState<User>({
+    name: "홍길동",
+    birthday: "1990-01-01",
+    phone: "01000000000",
+    email: "aa@naver.com",
+  })
+  const scheduleId = 4
   useEffect(() => {
     // const saved = sessionStorage.getItem("")
     // if (saved) {
@@ -41,7 +47,6 @@ export default function BookingPage() {
     const getSeatData = async function () {
       try {
         const seats = await getSeats(scheduleId)
-        console.log(seats)
         setSeats(seats)
 
       } catch (err) {
@@ -54,7 +59,7 @@ export default function BookingPage() {
   const step = searchParams.get("step") || "seat"
   const handleHoldSeats = async () => {
     try {
-      const result = await holdSeats(scheduleId, memberId, selectedSeats.map(s => s.seatId))
+      const result = await holdSeats(scheduleId, memberId, info.selectedSeats.map(s => s.seatId))
       if (result.failedSeatIds.length === 0) {
         navigate('/booking?step=confirm')
       } else {
@@ -72,7 +77,7 @@ export default function BookingPage() {
     }
   }
   const goToPayment = function () {
-    navigate('/payment', {state: bookingInfo})
+    navigate('/payment', {state: {bookingData: info, userInfo}})
   }
   return (
     <div>
@@ -81,14 +86,15 @@ export default function BookingPage() {
         {step === "seat" &&
           <ChoosingSeats
             seats={seats}
-            selectedSeats={selectedSeats}
-            setSelectedSeats={setSelectedSeats}
+            selectedSeats={info.selectedSeats}
+            setInfo={setInfo}
             onClick={handleHoldSeats}
           />}
         {step === "confirm" &&
           <Confirmation
-            bookingInfo={bookingInfo}
+            bookingInfo={info}
             handleNext={goToPayment}
+            user={userInfo}
           />
         }
       </div>

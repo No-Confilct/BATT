@@ -17,9 +17,9 @@ export default function TicketInfo({
         <p>{bookingInfo.date} {bookingInfo.time}</p>
         <p>{bookingInfo.theater}</p>
         <hr />
-        <h4>총 {bookingInfo.seats.length}석 선택</h4>
+        <h4>총 {bookingInfo.selectedSeats.length}석 선택</h4>
 
-        {bookingInfo.seats.map(seat => (
+        {bookingInfo.selectedSeats.map(seat => (
           <p key={seat.seatId}>{seat.seatNumber}</p>
         ))}
         <h4>결제 정보</h4>

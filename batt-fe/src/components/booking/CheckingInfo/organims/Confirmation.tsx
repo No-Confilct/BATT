@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { User } from "../../../../types/User";
 
 interface Props {
+  user: User
   bookingInfo: BookingInfo,
   handleNext: () => void,
 }
@@ -14,6 +15,7 @@ export default function Confirmation({
   bookingInfo,
   handleNext
 }: Props) {
+  console.log(bookingInfo)
   const sampleUser: User = {
     name: "홍길동",
     birthday: "1990-01-01",

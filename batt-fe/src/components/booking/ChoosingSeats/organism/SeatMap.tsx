@@ -5,20 +5,31 @@ import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { useState } from "react";
 import type { SeatCoordinate } from "../../../../types/SeatCoordinate";
+import type { BookingInfo } from "../../../../types/BookingInfo";
 
 interface Props {
   seats: SeatCoordinate[]
   selectedSeats: Seat[]
-  setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
+  setInfo: React.Dispatch<React.SetStateAction<BookingInfo>>
 }
 
 
 
-export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Props) {
+export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
   const [scale, setScale] = useState(1)
   const toggle = (seat: Seat) => {
-    setSelectedSeats((prev) =>
-      prev.find(s => s.seatId === seat.seatId) ? prev.filter((s) => s.seatId !== seat.seatId) : [...prev, seat])
+    console.log('토글 호출');
+    
+    setInfo((prev) =>{
+      const isSelected = prev.selectedSeats.find(s => s.seatId === seat.seatId)
+      const updatedSeats = isSelected ? prev.selectedSeats.filter((s) => s.seatId !== seat.seatId) : [...prev.selectedSeats, seat]
+      const updatedPrice = updatedSeats.reduce((sum, s) => sum + s.price, 0)
+      return {
+        ...prev,
+        selectedSeats: updatedSeats,
+        price: updatedPrice
+      }
+    })
   }
   return (
     <div>
@@ -45,7 +56,7 @@ export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Prop
                 x={seat.x + 5}
                 y={seat.y + 5}
                 seatGrade={seat.seat.grade}
-                isSelected={selectedSeats.some(s => s.seatId === seat.id)}
+                isSelected={selectedSeats.some(s => s.seatId === seat.seat.seatId)}
                 onClick={() => {
                   toggle(seat.seat)
                   console.log(`Seat ${seat.id} clicked`)
