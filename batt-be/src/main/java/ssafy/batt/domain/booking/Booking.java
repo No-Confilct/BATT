@@ -22,6 +22,7 @@ import ssafy.batt.domain.BaseEntity;
 import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.payment.Payment;
+import ssafy.batt.domain.performance.Performance;
 import ssafy.batt.domain.review.Review;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import ssafy.batt.domain.transfer.Transfer;
@@ -57,6 +58,10 @@ public class Booking extends BaseEntity {
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "member_id", nullable = false)
   private Member member;
+
+  @ManyToOne(fetch=FetchType.LAZY)
+  @JoinColumn(name = "performance_id", nullable = false)
+  private Performance performance;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "performance_schedule_id", nullable = false)
