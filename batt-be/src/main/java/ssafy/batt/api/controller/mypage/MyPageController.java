@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import ssafy.batt.api.controller.mypage.response.MemberResponse;
 import ssafy.batt.api.service.mypage.MyPageService;
-import ssafy.batt.api.service.mypage.response.MemberResponse;
 
 
 @RestController

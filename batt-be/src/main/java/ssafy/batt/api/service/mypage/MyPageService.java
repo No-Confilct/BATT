@@ -3,7 +3,7 @@ package ssafy.batt.api.service.mypage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ssafy.batt.api.service.mypage.response.MemberResponse;
+import ssafy.batt.api.controller.mypage.response.MemberResponse;
 import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.member.MemberRepository;
 
