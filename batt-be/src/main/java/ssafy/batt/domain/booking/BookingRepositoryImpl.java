@@ -25,18 +25,18 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
     List<BookingResponse> content = queryFactory
         .select(Projections.constructor(BookingResponse.class,
             booking.id,
-            booking.performance.title,
+            booking.performanceSchedule.performance.title,
             booking.bookingNumber,
-            booking.performance.performanceStartDate,
-            booking.performance.performanceEndDate,
+            booking.performanceSchedule.performance.performanceStartDate,
+            booking.performanceSchedule.performance.performanceEndDate,
             booking.seatCount,
-            booking.performance.venueName,
+            booking.performanceSchedule.performance.venueName,
             booking.status,
             booking.createdAt
         ))
         .from(booking)
         .innerJoin(booking.member, member)
-        .innerJoin(booking.performance, performance)
+        .innerJoin(booking.performanceSchedule, performanceSchedule)
         .where(booking.member.id.eq(memberId))
         .orderBy(booking.createdAt.desc())
         .offset(pageable.getOffset())
