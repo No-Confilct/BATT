@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
-import axios from "axios";
-import type { Performance, CarouselImage } from "../types/Performance";
+import type { Performance } from "../types/Performance";
 import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -56,8 +55,6 @@ const images: imageInfo[] = [
     alt: "메인 배너 양도 홍보",
   },
 ];
-
-const pageLimit = 12;
 
 const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(1);

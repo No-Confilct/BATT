@@ -1,6 +1,7 @@
-import type { Seat } from "@/types/Seat"
 import SelectedSeatCard from "../molecules/SelectedSeatCard"
 import NextButton from "../atom/NextButton"
+import type { Seat } from "../../../../types/Seat"
+
 interface Props {
   selectedSeats: Seat[]
   onRemoveSeat: (id: number) => void

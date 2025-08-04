@@ -1,7 +1,6 @@
 import { loadTossPayments, type TossPaymentsPayment } from "@tosspayments/tosspayments-sdk"
 import { useEffect, useState } from "react"
 import { useLocation } from "react-router-dom";
-import type { BookingInfo } from "../types/BookingInfo";
 
 const clientKey = "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
 const customerKey = "K_ozFnAVJ0T65p9zudeA2";
