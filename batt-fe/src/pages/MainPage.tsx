@@ -60,7 +60,7 @@ const images: imageInfo[] = [
 const pageLimit = 12;
 
 const MainPage = () => {
-  const [totalPages, setTotalPages] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -72,13 +72,15 @@ const MainPage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        // const response = await axios.get(`/api/performances/${selectedStandard}?page=1&limit=${pageLimit}`);
-        const response = await fetch(`/data/${selectedStandard}.json`);
-        const data = await response.json();
-        setTotalPages(data.pageInfo.totalPages);
-        setPerformances(data.data);
+        const response = await axios.get(`http://localhost:8080/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
+        // const response = await fetch("/data/rating_desc.json");
+        // const data = await response.json();
+        setTotalPages(response.data.pageInfo.totalPages);
+        setPerformances(response.data.performances);
+        // setTotalPages(data.pageInfo.totalPages);
+        // setPerformances(data.data);
       } catch (error) {
-        console.error("공연 정보를 불러오는 데 실패했습니다.", error);
+        console.log("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
         setIsLoading(false);
       }

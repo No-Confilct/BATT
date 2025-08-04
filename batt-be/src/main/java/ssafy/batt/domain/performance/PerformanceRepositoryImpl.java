@@ -1,0 +1,142 @@
+package ssafy.batt.domain.performance;
+
+import com.querydsl.core.types.Expression;
+import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.Projections;
+import com.querydsl.core.types.dsl.BooleanExpression;
+import com.querydsl.jpa.impl.JPAQueryFactory;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Repository;
+import ssafy.batt.api.service.performance.response.PerformanceServiceResponse;
+import ssafy.batt.api.controller.performance.response.PerformanceScheduleResponse;
+import ssafy.batt.domain.schedule.PerformanceSchedule;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import static ssafy.batt.domain.performance.QPerformance.performance;
+import static ssafy.batt.domain.review.QReview.review;
+import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
+
+@Repository
+@RequiredArgsConstructor
+public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
+
+    private final JPAQueryFactory queryFactory;
+
+    @Override
+    public PerformanceServiceResponse findPerformancesWithSort(String sort, Status status, Pageable pageable) {
+        List<PerformanceServiceResponse.PerformanceInfo> performances = fetchPerformances(sort, status, pageable);
+        long totalCount = countPerformances(status);
+        int totalPages = calculateTotalPages(totalCount, pageable.getPageSize());
+
+        return new PerformanceServiceResponse(performances, totalCount, totalPages);
+    }
+
+    private List<PerformanceServiceResponse.PerformanceInfo> fetchPerformances(String sort, Status status, Pageable pageable) {
+        return queryFactory
+                .select(Projections.constructor(
+                        PerformanceServiceResponse.PerformanceInfo.class,
+                        performance.id,
+                        performance.title,
+                        performance.venueName,
+                        performance.genre,
+                        performance.posterImageUrl,
+                        performance.status,
+                        performance.bookingOpenDate,
+                        performanceSchedule.performanceStartDate.min().stringValue(),
+                        performanceSchedule.performanceEndDate.max().stringValue()
+                ))
+                .from(performance)
+                .leftJoin(performanceSchedule).on(performance.id.eq(performanceSchedule.performance.id))
+                .leftJoin(review).on(performance.id.eq(review.performance.id))
+                .where(statusCondition(status))
+                .groupBy(getGroupByFields())
+                .orderBy(getOrderSpecifier(sort))
+                .offset(pageable.getOffset())
+                .limit(pageable.getPageSize())
+                .fetch();
+    }
+
+    private long countPerformances(Status status) {
+        return Optional.ofNullable(queryFactory
+                .select(performance.count())
+                .from(performance)
+                .where(statusCondition(status))
+                .fetchOne())
+                .orElse(0L);
+    }
+
+    private int calculateTotalPages(long totalCount, int pageSize) {
+        return (int) Math.ceil((double) totalCount / pageSize);
+    }
+
+    private Expression<?>[] getGroupByFields() {
+        return new Expression<?>[]{
+                performance.id, performance.title, performance.venueName,
+                performance.genre, performance.posterImageUrl, performance.status,
+                performance.bookingOpenDate, performance.createdAt
+        };
+    }
+
+    private BooleanExpression statusCondition(Status status) {
+        return status != null ? performance.status.eq(status) : null;
+    }
+
+    private OrderSpecifier<?>[] getOrderSpecifier(String sort) {
+        OrderSpecifier<?> primaryOrder = getPrimaryOrderSpecifier(sort);
+        OrderSpecifier<?> secondaryOrder = performance.createdAt.desc();
+        
+        return primaryOrder != null 
+            ? new OrderSpecifier[]{primaryOrder, secondaryOrder}
+            : new OrderSpecifier[]{secondaryOrder};
+    }
+
+    private OrderSpecifier<?> getPrimaryOrderSpecifier(String sort) {
+        return switch (sort) {
+            case "latest" -> null;
+            case "upcoming" -> performanceSchedule.performanceStartDate.min().asc().nullsLast();
+            case "review_count" -> review.id.count().desc().nullsLast();
+            case "rating_desc" -> review.rating.avg().desc().nullsLast();
+            case "rating_asc" -> review.rating.avg().asc().nullsLast();
+            default -> review.rating.avg().desc().nullsLast();
+        };
+    }
+
+    @Override
+    public PerformanceScheduleResponse findPerformanceScheduleById(Long performanceId) {
+
+        List<PerformanceSchedule> schedules = queryFactory
+                .selectFrom(performanceSchedule)
+                .where(performanceSchedule.performance.id.eq(performanceId))
+                .orderBy(performanceSchedule.performanceDate.asc(), performanceSchedule.performanceTime.asc())
+                .fetch();
+
+
+        Map<java.time.LocalDate, List<PerformanceSchedule>> groupedByDate = schedules.stream()
+                .collect(Collectors.groupingBy(PerformanceSchedule::getPerformanceDate));
+
+
+        List<PerformanceScheduleResponse.PerformanceScheduleInfo> performanceScheduleInfos = 
+                groupedByDate.entrySet().stream()
+                        .map(entry -> {
+                            List<PerformanceScheduleResponse.PerformanceTimeInfo> timeInfos = 
+                                    entry.getValue().stream()
+                                            .map(schedule -> new PerformanceScheduleResponse.PerformanceTimeInfo(
+                                                    schedule.getId(),
+                                                    schedule.getPerformanceTime()
+                                            ))
+                                            .collect(Collectors.toList());
+                            
+                            return new PerformanceScheduleResponse.PerformanceScheduleInfo(
+                                    entry.getKey(),
+                                    timeInfos
+                            );
+                        })
+                        .sorted((a, b) -> a.getPerformanceDate().compareTo(b.getPerformanceDate()))
+                        .collect(Collectors.toList());
+
+        return new PerformanceScheduleResponse(performanceId, performanceScheduleInfos);
+    }
+}

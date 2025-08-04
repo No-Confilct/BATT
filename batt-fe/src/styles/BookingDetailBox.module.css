@@ -121,6 +121,19 @@
   gap: 15px;
 }
 
+.starRatingWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ratingText {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  min-width: 40px;
+}
+
 .starRating {
   display: flex;
   gap: 2px;

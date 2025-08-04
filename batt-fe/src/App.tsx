@@ -1,24 +1,43 @@
+import { Routes, Route, Outlet } from "react-router-dom";
+
 import MainPage from "./pages/MainPage";
-import { Routes, Route, useLocation } from "react-router-dom";
+import TransferPage from "./pages/TransferPage";
 import TransferPerformancePage from "./pages/TransferPerformancePage";
+import PerformanceInfoPage from "./pages/PerformanceInfoPage";
+import BookingPage from "./pages/BookingPage";
+import LoginPage from "./pages/LoginPage";
+import MypageLayout from "./pages/MypageLayout";
+import "./app/globals.css";
 import Header from "./components/Header";
 import { CssBaseline } from "@mui/joy";
-import LoginPage from "./pages/LoginPage";
+
+const LayoutWithHeader = () => {
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  );
+};
 
 function App() {
-  const location = useLocation();
-  const hideHeaderPaths = ["/login"]; // 이 경로에서는 Header를 숨김
-
-  const isHeaderVisible = !hideHeaderPaths.includes(location.pathname);
 
   return (
     <>
       <CssBaseline />
-      {isHeaderVisible && <Header />}
       <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/transfer" element={<TransferPerformancePage />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route element={<LayoutWithHeader />}>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/transfer" element={<TransferPerformancePage />} />
+          <Route path="/transfer-performance" element={<TransferPage />} />
+          <Route
+            path="/performance/:performanceId"
+            element={<PerformanceInfoPage />}
+          />
+        </Route>
+        <Route path="/booking" element={<BookingPage />} />
+        <Route path="/mypage/*" element={<MypageLayout />} />
+        <Route path="login" element={<LoginPage />} />
       </Routes>
     </>
   );

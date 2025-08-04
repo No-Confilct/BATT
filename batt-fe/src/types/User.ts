@@ -1,6 +1,9 @@
 export interface User {
-    name: string
-    birthday: string
-    phone: string
-    email: string
+  id: number;
+  name: string;
+  sex: string;
+  birth: string;
+  phoneNumber: string;
+  email: string;
+  provider: string;
 }

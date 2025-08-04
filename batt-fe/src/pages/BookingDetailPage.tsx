@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import BookingDetailBox from "../components/BookingDetailBox";
+import BookingDetailBox from "../components/mypage/BookingDetailBox";
 import styles from "../styles/BookingDetailPage.module.css";
 
 const BookingDetailPage = () => {
@@ -12,7 +12,7 @@ const BookingDetailPage = () => {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>예매 내역 상세</h1>
-      <BookingDetailBox bookingId={bookingId} />
+      <BookingDetailBox bookingId={Number(bookingId)} />
     </div>
   );
 };
