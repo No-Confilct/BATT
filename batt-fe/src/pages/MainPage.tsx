@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
-import axios from "axios";
-import type { Performance, CarouselImage } from "../types/Performance";
+import type { Performance } from "../types/Performance";
 import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import axiosInstance from "../api/axiosInstance";
 
 const settings = {
   dots: true,
@@ -57,9 +57,8 @@ const images: imageInfo[] = [
   },
 ];
 
-const pageLimit = 12;
-
 const MainPage = () => {
+  const axios = axiosInstance;
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
@@ -67,12 +66,14 @@ const MainPage = () => {
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
   // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
-
+  const pageLimit = 12;
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get(`http://localhost:8080/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
+        const response = await axios.get(
+          `/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
+        );
         // const response = await fetch("/data/rating_desc.json");
         // const data = await response.json();
         setTotalPages(response.data.pageInfo.totalPages);

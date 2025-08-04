@@ -3,9 +3,6 @@ import TransferPerformanceList from "../components/transferPerformanceList/Trans
 import type { TransferPerformance } from "../types/Performance";
 import { Box } from "@mui/joy";
 import PaginationComponent from "../components/PaginationComponent";
-import axios from "axios";
-
-const pageLimit = 10;
 
 const TransferPerformancePage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);

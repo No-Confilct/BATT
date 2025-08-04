@@ -3,12 +3,16 @@ import { Routes, Route, Outlet } from "react-router-dom";
 import MainPage from "./pages/MainPage";
 import TransferPage from "./pages/TransferPage";
 import TransferPerformancePage from "./pages/TransferPerformancePage";
-import PerformanceInfoPage from "./pages/PerformanceInfoPage";
 import BookingPage from "./pages/BookingPage";
+import { CssBaseline } from "@mui/joy";
+import PaymentPage from "./pages/PaymentPage";
+import { PaymentSuccessPage } from "./pages/PaymentSuccessPage";
+import { FailPage } from "./pages/FailPage";
+
+import Header from "./components/Header";
+import PerformanceInfoPage from "./pages/PerformanceInfoPage";
 import MypageLayout from "./pages/MypageLayout";
 import "./app/globals.css";
-import Header from "./components/Header";
-import { CssBaseline } from "@mui/joy";
 import SearchResultPage from "./pages/SearchResultPage";
 
 const LayoutWithHeader = () => {
@@ -25,6 +29,9 @@ function App() {
     <>
       <CssBaseline />
       <Routes>
+        <Route path="/" element={<MainPage />} />
+        <Route path="/transfer" element={<TransferPerformancePage />} />
+
         <Route element={<LayoutWithHeader />}>
           <Route path="/" element={<MainPage />} />
           <Route path="/search" element={<SearchResultPage />} />
@@ -34,6 +41,10 @@ function App() {
             path="/performance/:performanceId"
             element={<PerformanceInfoPage />}
           />
+          <Route path="/booking" element={<BookingPage />} />
+          <Route path="/payment" element={<PaymentPage />} />
+          <Route path="/success" element={<PaymentSuccessPage />} />
+          <Route path="/fail" element={<FailPage />} />
         </Route>
         <Route path="/booking" element={<BookingPage />} />
         <Route path="/mypage/*" element={<MypageLayout />} />
