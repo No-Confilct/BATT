@@ -13,9 +13,9 @@ public interface SocialUserInfo {
 
   String getBirth();
 
-  String getProvider();
+  String getProviderId();
 
-  ProviderType getProviderId();
+  ProviderType getProviderType();
 
   String getPhoneNumber();
 

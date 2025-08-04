@@ -14,7 +14,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
@@ -36,8 +38,11 @@ public class PerformanceSchedule extends BaseEntity {
   @JoinColumn(name = "performance_id", nullable = false)
   private Performance performance;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime showDateTime;
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate performanceDate;
+
+  @JsonFormat(pattern = "HH:mm")
+  private LocalTime performanceTime;
 
   private Integer totalSeat;
 

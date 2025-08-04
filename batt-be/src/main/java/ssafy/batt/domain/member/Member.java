@@ -2,6 +2,7 @@ package ssafy.batt.domain.member;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static lombok.AccessLevel.PROTECTED;
 import static ssafy.batt.domain.member.Role.USER;
 
 import jakarta.persistence.Column;
@@ -11,11 +12,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import ssafy.batt.api.service.auth.info.SocialUserInfo;
 import ssafy.batt.domain.BaseEntity;
 import ssafy.batt.domain.bid.Bid;
 import ssafy.batt.domain.booking.Booking;
@@ -28,6 +31,7 @@ import ssafy.batt.domain.transfer.Transfer;
 @Entity
 @Getter
 @Table(name = "member")
+@NoArgsConstructor(access = PROTECTED)
 public class Member extends BaseEntity {
 
   @Id
@@ -43,7 +47,7 @@ public class Member extends BaseEntity {
   @Enumerated(STRING)
   private Sex sex;
 
-  private LocalDate birth;
+  private String birth;
 
   private String phoneNumber;
 
@@ -80,6 +84,30 @@ public class Member extends BaseEntity {
 
   @OneToMany(mappedBy = "member")
   private final List<Review> reviews = new ArrayList<>();
+
+  @Builder
+  private Member(String email, String name, Sex sex, String birth, String phoneNumber,
+      ProviderType providerType, String providerId) {
+    this.email = email;
+    this.name = name;
+    this.sex = sex;
+    this.birth = birth;
+    this.phoneNumber = phoneNumber;
+    this.providerType = providerType;
+    this.providerId = providerId;
+  }
+
+  public static Member from(SocialUserInfo userInfo) {
+    return Member.builder()
+        .email(userInfo.getEmail())
+        .name(userInfo.getName())
+        .sex(userInfo.getGender())
+        .birth(userInfo.getBirth())
+        .phoneNumber(userInfo.getPhoneNumber())
+        .providerType(userInfo.getProviderType())
+        .providerId(userInfo.getProviderId())
+        .build();
+  }
 
   public void softDelete() {
     this.isActive = false;

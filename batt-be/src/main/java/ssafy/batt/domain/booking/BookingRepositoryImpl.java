@@ -11,7 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import ssafy.batt.api.service.booking.response.BookingResponse;
+import ssafy.batt.api.controller.booking.response.BookingPageResponse;
 
 @RequiredArgsConstructor
 public class BookingRepositoryImpl implements BookingRepositoryCustom {
@@ -19,14 +19,15 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
   private final JPAQueryFactory queryFactory;
 
   @Override
-  public Page<BookingResponse> getMyPageBookingsBy(Pageable pageable, Long memberId) {
+  public Page<BookingPageResponse> getMyPageBookingsBy(Pageable pageable, Long memberId) {
 
-    List<BookingResponse> content = queryFactory
-        .select(Projections.constructor(BookingResponse.class,
+    List<BookingPageResponse> content = queryFactory
+        .select(Projections.constructor(BookingPageResponse.class,
             booking.id,
             booking.performanceSchedule.performance.title,
             booking.bookingNumber,
-            booking.performanceSchedule.showDateTime,
+            booking.performanceSchedule.performanceDate,
+            booking.performanceSchedule.performanceTime,
             booking.seatCount,
             booking.performanceSchedule.performance.venueName,
             booking.status,

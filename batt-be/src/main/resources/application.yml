@@ -3,7 +3,7 @@ spring:
     name: batt
   # Import application-secret
   config:
-    import: application-secret.yml
+    import: optional:application-secret.yml
   # JPA Config
   jpa:
     show-sql: false

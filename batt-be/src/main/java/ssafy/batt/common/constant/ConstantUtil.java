@@ -13,8 +13,12 @@ public class ConstantUtil {
   // Bearer Token Prefix
   public static final String BEARER_PREFIX = "Bearer ";
 
-  // Login Redirect URL
-  public static final String LOGIN_REDIRECT_URL = "/batt/login/callback";
+  // Cookie Name
+  public static final String COOKIE_NAME = "batt";
+
+  // Login Redirects -> Success & Failure
+  public static final String LOGIN_REDIRECT_URL = "/login/callback";
+  public static final String ERROR_REDIRECT_URL = "/login?error=";
 
   // User Info URL
   public static final String KAKAO_USER_INFO_URL = "https://kapi.kakao.com/v1/oidc/userinfo";

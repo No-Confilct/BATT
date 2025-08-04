@@ -3,6 +3,7 @@ package ssafy.batt.config;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
@@ -11,11 +12,20 @@ import org.springframework.security.config.annotation.web.configurers.HttpBasicC
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import ssafy.batt.api.service.auth.CustomOAuth2UserService;
+import ssafy.batt.api.service.auth.CustomOidcUserService;
+import ssafy.batt.common.handler.OAuth2AuthenticationFailureHandler;
+import ssafy.batt.common.handler.OAuth2AuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
+
+  private final CustomOidcUserService customOidcUserService;
+  private final CustomOAuth2UserService customOAuth2UserService;
+  private final OAuth2AuthenticationSuccessHandler oAuth2AuthenticationSuccessHandler;
+  private final OAuth2AuthenticationFailureHandler oAuth2AuthenticationFailureHandler;
 
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -27,6 +37,17 @@ public class SecurityConfig {
         .logout(LogoutConfigurer::disable)
         .authorizeHttpRequests(auth -> auth
             .anyRequest().permitAll()
+        );
+
+    http
+        .oauth2Client(Customizer.withDefaults())
+        .oauth2Login(oauth2 -> oauth2
+            .userInfoEndpoint(userInfo -> userInfo
+                .oidcUserService(customOidcUserService)
+                .userService(customOAuth2UserService)
+            )
+            .successHandler(oAuth2AuthenticationSuccessHandler)
+            .failureHandler(oAuth2AuthenticationFailureHandler)
         );
 
     http.sessionManagement(
