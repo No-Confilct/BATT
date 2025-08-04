@@ -45,8 +45,8 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
                         performance.posterImageUrl,
                         performance.status,
                         performance.bookingOpenDate,
-                        performanceSchedule.performanceStartDate.min().stringValue(),
-                        performanceSchedule.performanceEndDate.max().stringValue()
+                        performance.performanceStartDate.min().stringValue(),
+                        performance.performanceEndDate.max().stringValue()
                 ))
                 .from(performance)
                 .leftJoin(performanceSchedule).on(performance.id.eq(performanceSchedule.performance.id))
@@ -96,7 +96,7 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
     private OrderSpecifier<?> getPrimaryOrderSpecifier(String sort) {
         return switch (sort) {
             case "latest" -> null;
-            case "upcoming" -> performanceSchedule.performanceStartDate.min().asc().nullsLast();
+            case "upcoming" -> performance.performanceStartDate.min().asc().nullsLast();
             case "review_count" -> review.id.count().desc().nullsLast();
             case "rating_desc" -> review.rating.avg().desc().nullsLast();
             case "rating_asc" -> review.rating.avg().asc().nullsLast();
@@ -115,6 +115,7 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
 
 
         Map<java.time.LocalDate, List<PerformanceSchedule>> groupedByDate = schedules.stream()
+                .filter(schedule -> schedule.getPerformanceDate() != null)
                 .collect(Collectors.groupingBy(PerformanceSchedule::getPerformanceDate));
 
 
