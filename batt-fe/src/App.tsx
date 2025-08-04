@@ -9,6 +9,7 @@ import MypageLayout from "./pages/MypageLayout";
 import "./app/globals.css";
 import Header from "./components/Header";
 import { CssBaseline } from "@mui/joy";
+import SearchResultPage from "./pages/SearchResultPage";
 
 const LayoutWithHeader = () => {
   return (
@@ -26,6 +27,7 @@ function App() {
       <Routes>
         <Route element={<LayoutWithHeader />}>
           <Route path="/" element={<MainPage />} />
+          <Route path="/search" element={<SearchResultPage />} />
           <Route path="/transfer" element={<TransferPerformancePage />} />
           <Route path="/transfer-performance" element={<TransferPage />} />
           <Route
