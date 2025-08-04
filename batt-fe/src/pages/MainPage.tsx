@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
-import axios from "axios";
+import apiClent from "../lib/axios";
 import type { Performance, CarouselImage } from "../types/Performance";
 import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
@@ -72,7 +72,7 @@ const MainPage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get(`http://localhost:8080/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
+        const response = await apiClent.get(`http://localhost:8080/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
         // const response = await fetch("/data/rating_desc.json");
         // const data = await response.json();
         setTotalPages(response.data.pageInfo.totalPages);

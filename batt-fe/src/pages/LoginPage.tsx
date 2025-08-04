@@ -4,6 +4,14 @@ import React from "react";
 
 const LoginPage = () => {
 
+  function handleKakaoLogin() {
+    console.log("카카오로그인 요청")
+  };
+
+  function handleNaverLogin() {
+    console.log("네이버로그인 요청")
+  };
+
   return (
     <Box
       sx={{
@@ -53,6 +61,7 @@ const LoginPage = () => {
             width: "100%",
             p: "12px 16px",
           }}
+          onClick={handleKakaoLogin}
         >
           <Typography
             sx={{
@@ -75,6 +84,7 @@ const LoginPage = () => {
             width: "100%",
             p: "12px 16px",
           }}
+          onClick={handleNaverLogin}
         >
           <Typography
             sx={{

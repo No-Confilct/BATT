@@ -3,7 +3,8 @@ import TransferPerformanceList from "../components/transferPerformanceList/Trans
 import type { TransferPerformance } from "../types/Performance";
 import { Box } from "@mui/joy";
 import PaginationComponent from "../components/PaginationComponent";
-import axios from "axios";
+import SortSelector from "../components/SortSelector";
+import apiClent from "../lib/axios";
 
 const pageLimit = 10;
 
@@ -12,16 +13,18 @@ const TransferPerformancePage = () => {
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedStandard, setSelectedStandard] = useState<string>("rating_desc");
 
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        // const response = await axios.get(`http://localhost:8080/api/v1/performances/transfers`);
-        const response = await fetch("/data/transfer_performance.json");
-        const data = await response.json();
-        setTotalPages(data.pageInfo.totalPages);
-        setPerformances(data.performances);
+        const response = await apiClent.get(`/api/v1/transfers?sortType=${selectedStandard}&page=${page}&size=${pageLimit}`);
+        // const response = await fetch("/data/transfer_performance.json");
+        // const data = await response.json();
+        console.log(response)
+        setTotalPages(response.data.pageInfo.totalPages);
+        setPerformances(response.data.transfers);
       } catch (error) {
         console.error("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
@@ -29,7 +32,7 @@ const TransferPerformancePage = () => {
       }
     };
     fetchData();
-  }, [page]);
+  }, [selectedStandard, page]);
 
   return (
     <Box
@@ -40,6 +43,11 @@ const TransferPerformancePage = () => {
         alignItems: "center",
       }}
     >
+      <SortSelector
+        setSelectedStandard={setSelectedStandard}
+        setPage={setPage}
+      />
+
       {isLoading ? (
         <p>loading...</p>
       ) : (
