@@ -9,8 +9,11 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
+import ssafy.batt.api.controller.performance.response.PriceInfo;
 import ssafy.batt.api.service.performance.response.PerformanceServiceResponse;
 import ssafy.batt.api.controller.performance.response.PerformanceScheduleResponse;
+import ssafy.batt.api.controller.performance.response.PerformanceDetailResponse;
+import ssafy.batt.domain.seat.Grade;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +21,7 @@ import java.util.stream.Collectors;
 import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.review.QReview.review;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
+import static ssafy.batt.domain.seat.QSeat.seat;
 
 @Repository
 @RequiredArgsConstructor
@@ -139,5 +143,55 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
                         .collect(Collectors.toList());
 
         return new PerformanceScheduleResponse(performanceId, performanceScheduleInfos);
+    }
+
+    @Override
+    public PerformanceDetailResponse findPerformanceDetailById(Long performanceId) {
+        Performance performanceEntity = queryFactory
+                .selectFrom(performance)
+                .where(performance.id.eq(performanceId))
+                .fetchOne();
+
+        if (performanceEntity == null) {
+            return null;
+        }
+
+        Map<Grade, Integer> priceMap = queryFactory
+                .select(seat.grade, seat.price.min())
+                .from(seat)
+                .join(seat.performanceSchedule, performanceSchedule)
+                .where(performanceSchedule.performance.id.eq(performanceId))
+                .groupBy(seat.grade)
+                .fetch()
+                .stream()
+                .collect(Collectors.toMap(
+                        tuple -> tuple.get(seat.grade),
+                        tuple -> tuple.get(seat.price.min())
+                ));
+
+        PriceInfo priceInfo = new PriceInfo(
+                priceMap.get(Grade.VIP),
+                priceMap.get(Grade.R),
+                priceMap.get(Grade.S),
+                priceMap.get(Grade.A),
+                priceMap.get(Grade.B)
+        );
+
+        return PerformanceDetailResponse.of(
+                performanceEntity.getId(),
+                performanceEntity.getTitle(),
+                performanceEntity.getDurationMinute(),
+                performanceEntity.getGenre(),
+                performanceEntity.getVenueName(),
+                performanceEntity.getVenueAddress(),
+                performanceEntity.getAgeRestriction(),
+                performanceEntity.getPosterImageUrl(),
+                performanceEntity.getDescriptionUrl(),
+                performanceEntity.getStatus(),
+                performanceEntity.getCreatedAt(),
+                performanceEntity.getPerformanceStartDate(),
+                performanceEntity.getPerformanceEndDate(),
+                priceInfo
+        );
     }
 }
