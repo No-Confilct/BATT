@@ -5,17 +5,20 @@ import type {Seat}  from "../types/Seat";
 import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
-import { useSearchParams } from "react-router-dom";
-import { getSeats } from "../api/booking.ts";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { getSeats, holdSeats } from "../api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
+import { isAxiosError } from "axios";
 
 
 // const seats: Seat[] = (seatData as any[]).map(seat => ({
 //   ...seat,
 //   seatGrade: seat.seatGrade as Seat['seatGrade'],
 // }))
+const memberId = 1
 
 export default function BookingPage() {
+  const navigate = useNavigate()
   const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
   const bookingInfo: BookingInfo = {
     seats: selectedSeats,
@@ -49,6 +52,28 @@ export default function BookingPage() {
   }, [])
   const [searchParams] = useSearchParams()
   const step = searchParams.get("step") || "seat"
+  const handleHoldSeats = async () => {
+    try {
+      const result = await holdSeats(scheduleId, memberId, selectedSeats.map(s => s.seatId))
+      if (result.failedSeatIds.length === 0) {
+        navigate('/booking?step=confirm')
+      } else {
+        alert('이미 선택된 좌석입니다.')
+        window.location.reload()
+      }
+      console.log(result)
+    } catch (error) {
+      if (isAxiosError(error) && error.response?.status === 409) {
+        alert('이미 선택된 좌석입니다.')
+        window.location.reload()
+      }
+      console.error(error);
+      
+    }
+  }
+  const goToPayment = function () {
+    navigate('/payment', {state: bookingInfo})
+  }
   return (
     <div>
       <Header />
@@ -58,10 +83,12 @@ export default function BookingPage() {
             seats={seats}
             selectedSeats={selectedSeats}
             setSelectedSeats={setSelectedSeats}
+            onClick={handleHoldSeats}
           />}
         {step === "confirm" &&
           <Confirmation
             bookingInfo={bookingInfo}
+            handleNext={goToPayment}
           />
         }
       </div>

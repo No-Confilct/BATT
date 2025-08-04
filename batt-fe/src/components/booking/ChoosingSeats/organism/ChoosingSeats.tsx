@@ -8,12 +8,14 @@ interface Props {
   seats: SeatCoordinate[]
   selectedSeats: Seat[]
   setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
+  onClick: () => void
 }
 
 export default function ChoosingSeats({
   seats,
   selectedSeats,
   setSelectedSeats,
+  onClick,
 }: Props) {
   return (
     <Grid
@@ -43,6 +45,7 @@ export default function ChoosingSeats({
           onRemoveSeat={(id) => {
             setSelectedSeats((prev) => prev.filter((seat) => seat.seatId !== id))
           }}
+          onClick={onClick}
         />
       </Grid>
     </Grid>

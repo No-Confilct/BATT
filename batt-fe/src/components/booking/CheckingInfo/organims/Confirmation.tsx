@@ -7,10 +7,12 @@ import type { User } from "../../../../types/User";
 
 interface Props {
   bookingInfo: BookingInfo,
+  handleNext: () => void,
 }
 
 export default function Confirmation({
-  bookingInfo
+  bookingInfo,
+  handleNext
 }: Props) {
   const sampleUser: User = {
     name: "홍길동",
@@ -66,6 +68,7 @@ export default function Confirmation({
         <TicketInfo
           bookingInfo={bookingInfo}
           isAllChecked={isAllChecked}
+          handleNext={handleNext}
         />
       </Grid>
     </Grid>

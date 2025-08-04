@@ -1,7 +1,7 @@
 import type {Seat} from "./Seat"
 
 export interface SeatCoordinate {
-    id: string
+    id: number
     seat: Seat
     x: number
     y: number

@@ -1,19 +1,12 @@
 import { Button } from "@mui/joy";
-import { useLocation, useNavigate } from "react-router-dom";
 
 interface Props {
   isAble: boolean
   text: string
-  nextStep: string
+  onClick: () => void
 }
 
-export default function NextButton({ isAble, text, nextStep }: Props) {
-  const navigate = useNavigate()
-  const location = useLocation()
-  const handleNext = () => {
-    navigate(`${location.pathname}?step=${nextStep}`)
-  }
-
+export default function NextButton({ isAble, text, onClick }: Props) {
   return (
     <Button
       fullWidth
@@ -23,7 +16,7 @@ export default function NextButton({ isAble, text, nextStep }: Props) {
       // }}
       disabled={!isAble}
       variant="solid"
-      onClick={handleNext}
+      onClick={onClick}
     >
       {text}
     </Button>

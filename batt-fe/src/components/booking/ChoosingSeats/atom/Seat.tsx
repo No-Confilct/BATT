@@ -1,7 +1,7 @@
 interface Props {
     x: number
     y: number
-    onClick: () => void
+    onClick: () => void | undefined
     isSelected: boolean
     fillColor: string
 }

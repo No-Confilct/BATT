@@ -3,13 +3,15 @@ import SelectedSeatCard from "../molecules/SelectedSeatCard"
 import NextButton from "../atom/NextButton"
 interface Props {
   selectedSeats: Seat[]
-  onRemoveSeat: (id: string) => void
+  onRemoveSeat: (id: number) => void
+  onClick: () => void
 }
 
 
 export default function SelectedSeatsList({
   selectedSeats,
   onRemoveSeat,
+  onClick,
 }: Props) {
   return (
     <div
@@ -52,7 +54,7 @@ export default function SelectedSeatsList({
       >
         <NextButton
           isAble={selectedSeats.length > 0}
-          nextStep="confirm"
+          onClick={onClick}
           text="다음" />
       </div>
     </div>

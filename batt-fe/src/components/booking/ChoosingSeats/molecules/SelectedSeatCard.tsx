@@ -5,7 +5,7 @@ import type { Seat } from "@/types/Seat";
 
 interface Props {
   seat: Seat
-  onRemove: (id: string) => void
+  onRemove: (id: number) => void
 }
 
 export default function SelectedSeatCard({

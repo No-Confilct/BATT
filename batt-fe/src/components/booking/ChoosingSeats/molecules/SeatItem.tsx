@@ -1,7 +1,7 @@
 import Seat from "../atom/Seat"
 
 interface Props {
-  id: String
+  id: number
   x: number
   y: number
   seatGrade: string
@@ -35,9 +35,12 @@ export default function SeatItem({
 }: Props) {
   const fillColor = (isAvailable ? getColor(seatGrade) : '#D3D3D3')
   return <Seat
+    
     x={x}
     y={y}
     fillColor={fillColor}
     isSelected={isSelected}
-    onClick={onClick} />
+    onClick={() =>{
+      if (isAvailable) onClick()
+    }} />
 }
