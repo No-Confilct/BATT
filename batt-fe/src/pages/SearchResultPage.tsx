@@ -32,7 +32,7 @@ const SearchResultPage = () => {
   return (
     <Box
       sx={{
-        width: "100%",
+        width: "90%",
         maxWidth: "1152px",
         mx: "auto",
         mt: "50px",
@@ -40,10 +40,19 @@ const SearchResultPage = () => {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        alignItems: "center",
+        // alignItems: "flex-start",
       }}
     >
-      <Typography level="h4">"{query}" 검색결과</Typography>
+      <Typography
+        level="h3"
+        sx={{
+          borderBottom: "1px solid #c1c1c1ff",
+          pb: "20px",
+          mb: "20px",
+        }}
+      >
+        "<span style={{ color: "#4A4A8C" }}>{query}</span>" 검색결과
+      </Typography>
       <ResultList performances={filteredData} />
     </Box>
   );

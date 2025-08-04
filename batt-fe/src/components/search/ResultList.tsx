@@ -57,7 +57,7 @@ const searchResultList: React.FC<OwnProp> = ({ performances }) => {
             }}
           />
           <Typography level="body-lg">검색 결과가 없습니다.</Typography>
-          <Button color="neutral" onClick={() => navigate("/")}>
+          <Button size="lg" color="neutral" onClick={() => navigate("/")}>
             메인으로
           </Button>
         </Box>
