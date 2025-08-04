@@ -22,7 +22,7 @@ public class BookingService {
   private final BookingRepository bookingRepository;
 
   public BookingPageResponse getMyPageBookingInfo(Pageable pageable, Long memberId) {
-    Page<ssafy.batt.api.controller.booking.response.BookingPageResponse> bookingResponses = bookingRepository.getMyPageBookingsBy(pageable, memberId);
+    Page<BookingResponse> bookingResponses = bookingRepository.getMyPageBookingsBy(pageable, memberId);
     return BookingPageResponse.from(bookingResponses);
   }
 

@@ -30,7 +30,7 @@ public class PerformanceReviewPageResponse {
     PageInfo pageInfo = new PageInfo(
         reviewResponse.getTotalElements(),
         reviewResponse.getTotalPages(),
-        reviewResponse.getNumber(),
+        reviewResponse.getNumber() + 1,
         reviewResponse.getSize()
     );
 

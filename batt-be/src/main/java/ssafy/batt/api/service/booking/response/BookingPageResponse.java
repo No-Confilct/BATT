@@ -24,28 +24,16 @@ public class BookingPageResponse {
     private int pageSize;
   }
 
-  public static BookingPageResponse from(Page<ssafy.batt.api.controller.booking.response.BookingPageResponse> bookingResponse) {
+  public static BookingPageResponse from(Page<BookingResponse> bookingResponse) {
 
     PageInfo pageInfo = new PageInfo(
         bookingResponse.getTotalElements(),
         bookingResponse.getTotalPages(),
-        bookingResponse.getNumber(),
+        bookingResponse.getNumber() + 1,
         bookingResponse.getSize()
     );
 
-    List<BookingResponse> bookings = bookingResponse.getContent().stream()
-        .map(controllerResponse -> new BookingResponse(
-            controllerResponse.getId(),
-            controllerResponse.getTitle(),
-            controllerResponse.getBookingNumber(),
-            java.time.LocalDateTime.of(controllerResponse.getPerformanceDate(), controllerResponse.getPerformanceTime()),
-            controllerResponse.getSeatCount(),
-            controllerResponse.getVenueName(),
-            controllerResponse.getStatus(),
-            controllerResponse.getBookingCreatedAt()
-        ))
-        .toList();
-    
+    List<BookingResponse> bookings = bookingResponse.getContent();
     return new BookingPageResponse(pageInfo, bookings);
   }
 }
