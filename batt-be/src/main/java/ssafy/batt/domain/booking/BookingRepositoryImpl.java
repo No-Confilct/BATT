@@ -2,6 +2,7 @@ package ssafy.batt.domain.booking;
 
 import static ssafy.batt.domain.booking.QBooking.booking;
 import static ssafy.batt.domain.member.QMember.member;
+import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 
 import com.querydsl.core.types.Projections;
@@ -24,18 +25,18 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
     List<BookingResponse> content = queryFactory
         .select(Projections.constructor(BookingResponse.class,
             booking.id,
-            booking.performanceSchedule.performance.title,
+            booking.performance.title,
             booking.bookingNumber,
-            booking.performanceSchedule.performanceStartDate,
-            booking.performanceSchedule.performanceEndDate,
+            booking.performance.performanceStartDate,
+            booking.performance.performanceEndDate,
             booking.seatCount,
-            booking.performanceSchedule.performance.venueName,
+            booking.performance.venueName,
             booking.status,
             booking.createdAt
         ))
         .from(booking)
         .innerJoin(booking.member, member)
-        .innerJoin(booking.performanceSchedule, performanceSchedule)
+        .innerJoin(booking.performance, performance)
         .where(booking.member.id.eq(memberId))
         .orderBy(booking.createdAt.desc())
         .offset(pageable.getOffset())
