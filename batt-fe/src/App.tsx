@@ -29,9 +29,6 @@ function App() {
     <>
       <CssBaseline />
       <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/transfer" element={<TransferPerformancePage />} />
-
         <Route element={<LayoutWithHeader />}>
           <Route path="/" element={<MainPage />} />
           <Route path="/search" element={<SearchResultPage />} />
@@ -41,12 +38,11 @@ function App() {
             path="/performance/:performanceId"
             element={<PerformanceInfoPage />}
           />
-          <Route path="/booking" element={<BookingPage />} />
-          <Route path="/payment" element={<PaymentPage />} />
-          <Route path="/success" element={<PaymentSuccessPage />} />
-          <Route path="/fail" element={<FailPage />} />
         </Route>
         <Route path="/booking" element={<BookingPage />} />
+        <Route path="/payment" element={<PaymentPage />} />
+        <Route path="/success" element={<PaymentSuccessPage />} />
+        <Route path="/fail" element={<FailPage />} />
         <Route path="/mypage/*" element={<MypageLayout />} />
       </Routes>
     </>
