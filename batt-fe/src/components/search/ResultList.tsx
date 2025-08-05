@@ -8,7 +8,7 @@ interface OwnProp {
   performances: Performance[];
 }
 
-const searchResultList: React.FC<OwnProp> = ({ performances }) => {
+const ResultList: React.FC<OwnProp> = ({ performances }) => {
   const navigate = useNavigate();
 
   return (
@@ -66,4 +66,4 @@ const searchResultList: React.FC<OwnProp> = ({ performances }) => {
   );
 };
 
-export default searchResultList;
+export default ResultList;
