@@ -1,32 +1,31 @@
 package ssafy.batt.api.controller.performance.response;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Map;
-import java.util.stream.Collectors;
 import ssafy.batt.domain.seat.Grade;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record PriceInfo(@JsonIgnore Map<String, Integer> prices) {
+public record PriceInfo(Integer vip, Integer r, Integer s, Integer a, Integer b) {
 
   public static PriceInfo from(Map<Grade, Integer> priceMap) {
-    Map<String, Integer> stringMap = priceMap.entrySet().stream()
-        .collect(Collectors.toMap(
-            entry -> entry.getKey().name(),
-            Map.Entry::getValue
-        ));
-    return new PriceInfo(stringMap);
+    return new PriceInfo(
+        priceMap.get(Grade.VIP),
+        priceMap.get(Grade.R),
+        priceMap.get(Grade.S),
+        priceMap.get(Grade.A),
+        priceMap.get(Grade.B)
+    );
   }
 
   @JsonProperty("VIP")
-  public Integer getVip() { return prices.get("VIP"); }
+  public Integer getVip() { return vip; }
   @JsonProperty("R")
-  public Integer getR() { return prices.get("R"); }
+  public Integer getR() { return r; }
   @JsonProperty("S")
-  public Integer getS() { return prices.get("S"); }
+  public Integer getS() { return s; }
   @JsonProperty("A")
-  public Integer getA() { return prices.get("A"); }
+  public Integer getA() { return a; }
   @JsonProperty("B")
-  public Integer getB() { return prices.get("B"); }
+  public Integer getB() { return b; }
 }
