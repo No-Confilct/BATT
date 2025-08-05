@@ -11,9 +11,12 @@ import { FailPage } from "./pages/FailPage";
 
 import Header from "./components/Header";
 import PerformanceInfoPage from "./pages/PerformanceInfoPage";
+import LoginPage from "./pages/LoginPage";
+import LogoutPage from "./pages/LogoutPage";
 import MypageLayout from "./pages/MypageLayout";
 import "./app/globals.css";
 import SearchResultPage from "./pages/SearchResultPage";
+import LoginRedirectPage from "./pages/LoginRedirectPage";
 
 const LayoutWithHeader = () => {
   return (
@@ -29,9 +32,6 @@ function App() {
     <>
       <CssBaseline />
       <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/transfer" element={<TransferPerformancePage />} />
-
         <Route element={<LayoutWithHeader />}>
           <Route path="/" element={<MainPage />} />
           <Route path="/search" element={<SearchResultPage />} />
@@ -48,6 +48,9 @@ function App() {
         </Route>
         <Route path="/booking" element={<BookingPage />} />
         <Route path="/mypage/*" element={<MypageLayout />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/logout" element={<LogoutPage />} />
+        <Route path="/login/callback" element={<LoginRedirectPage />} />
       </Routes>
     </>
   );

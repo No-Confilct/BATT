@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
+import apiClent from "../lib/axios";
 import type { Performance } from "../types/Performance";
 import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import axiosInstance from "../api/axiosInstance";
 
 const settings = {
   dots: true,
@@ -58,7 +58,6 @@ const images: imageInfo[] = [
 ];
 
 const MainPage = () => {
-  const axios = axiosInstance;
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
@@ -71,15 +70,12 @@ const MainPage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get(
-          `/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
+        const response = await apiClent.get(
+          `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
         );
-        // const response = await fetch("/data/rating_desc.json");
-        // const data = await response.json();
+        console.log("공연 목록 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
-        // setTotalPages(data.pageInfo.totalPages);
-        // setPerformances(data.data);
       } catch (error) {
         console.log("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
