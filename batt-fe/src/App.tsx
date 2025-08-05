@@ -6,11 +6,13 @@ import TransferPerformancePage from "./pages/TransferPerformancePage";
 import PerformanceInfoPage from "./pages/PerformanceInfoPage";
 import BookingPage from "./pages/BookingPage";
 import LoginPage from "./pages/LoginPage";
+import LogoutPage from "./pages/LogoutPage";
 import MypageLayout from "./pages/MypageLayout";
 import "./app/globals.css";
 import Header from "./components/Header";
 import { CssBaseline } from "@mui/joy";
 import SearchResultPage from "./pages/SearchResultPage";
+import LoginRedirectPage from "./pages/LoginRedirectPage";
 
 const LayoutWithHeader = () => {
   return (
@@ -22,7 +24,6 @@ const LayoutWithHeader = () => {
 };
 
 function App() {
-
   return (
     <>
       <CssBaseline />
@@ -40,6 +41,8 @@ function App() {
         <Route path="/booking" element={<BookingPage />} />
         <Route path="/mypage/*" element={<MypageLayout />} />
         <Route path="login" element={<LoginPage />} />
+        <Route path="logout" element={<LogoutPage />} />
+        <Route path="/login/callback" element={<LoginRedirectPage />} />
       </Routes>
     </>
   );

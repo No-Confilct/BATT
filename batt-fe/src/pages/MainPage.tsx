@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
 import apiClent from "../lib/axios";
-import type { Performance, CarouselImage } from "../types/Performance";
+import type { Performance } from "../types/Performance";
 import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -72,8 +72,10 @@ const MainPage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await apiClent.get(`/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`);
-        console.log("정보 불러오기 성공", response.data);
+        const response = await apiClent.get(
+          `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
+        );
+        console.log("공연 목록 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
       } catch (error) {

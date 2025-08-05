@@ -1,15 +1,22 @@
-import { AspectRatio, Box, Button, Typography, Link } from "@mui/joy";
-import axios from "axios";
-import React from "react";
+import { Box, Button, Typography, Link } from "@mui/joy";
 
 const LoginPage = () => {
-
-  function handleKakaoLogin() {
-    console.log("카카오로그인 요청")
+  const handleKakaoLogin = async () => {
+    console.log("카카오로그인 요청");
+    try {
+      window.location.href = "http://localhost:8080/oauth2/authorization/kakao";
+    } catch (error) {
+      console.log("로그인 요청 실패:", error);
+    }
   };
 
-  function handleNaverLogin() {
-    console.log("네이버로그인 요청")
+  const handleNaverLogin = async () => {
+    console.log("네이버로그인 요청");
+    try {
+      window.location.href = "http://localhost:8080/oauth2/authorization/naver";
+    } catch (error) {
+      console.log("로그인 요청 실패:", error);
+    }
   };
 
   return (
@@ -25,7 +32,6 @@ const LoginPage = () => {
         alignItems: "center",
       }}
     >
-      {/* 사이트 로고 */}
       <Box
         sx={{
           width: "90%",
@@ -41,7 +47,6 @@ const LoginPage = () => {
         <img src="/images/Logo.png" alt="BATT 캐릭터 로고" width="100%" />
         <img src="/images/Logo(BATT).png" alt="BATT 로고" width="100%" />
       </Box>
-      {/* 로그인 방식 선택 */}
       <Box
         sx={{
           width: "90%",
