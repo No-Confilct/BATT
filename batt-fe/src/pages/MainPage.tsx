@@ -8,7 +8,6 @@ import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import axiosInstance from "../api/axiosInstance";
 
 const settings = {
   dots: true,
@@ -59,7 +58,6 @@ const images: imageInfo[] = [
 ];
 
 const MainPage = () => {
-  const axios = axiosInstance;
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
