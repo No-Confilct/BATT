@@ -2,7 +2,7 @@ import * as React from "react";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Box from "@mui/material/Box";
-import performanceInfo from "../../assets/images/memphis_info.jpg";
+import performanceInfo from "../../assets/images/memphisInfo.jpg";
 import PerformanceReview from "./PerformanceReview";
 import SalesInfo from "./SalesInfo";
 
@@ -38,7 +38,7 @@ function a11yProps(index: number) {
 export default function BasicTabs() {
   const [value, setValue] = React.useState(0);
 
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (_: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
 

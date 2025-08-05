@@ -140,7 +140,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           {booking.seatDetails.map((seat: Seat, index: number) => (
             <tr key={index}>
               <td>{seat.grade}</td>
-              <td>{seat.number}</td>
+              <td>{seat.seatNumber}</td>
               <td>{seat.price.toLocaleString()}원</td>
             </tr>
           ))}

@@ -1,44 +1,69 @@
 import { IconButton } from "@mui/joy";
-import type { Seat } from "../../../../types/Seat"
-import SeatItem from "../molecules/SeatItem"
-import AddIcon from '@mui/icons-material/Add';
-import RemoveIcon from '@mui/icons-material/Remove';
+import type { Seat } from "../../../../types/Seat";
+import SeatItem from "../molecules/SeatItem";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import { useState } from "react";
+import type { SeatCoordinate } from "../../../../types/SeatCoordinate";
+import type { BookingInfo } from "../../../../types/BookingInfo";
 
 interface Props {
-  seats: Seat[]
-  selectedSeats: Seat[]
-  setSelectedSeats: React.Dispatch<React.SetStateAction<Seat[]>>
+  seats: SeatCoordinate[];
+  selectedSeats: Seat[];
+  setInfo: React.Dispatch<React.SetStateAction<BookingInfo>>;
 }
-export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Props) {
-  const [scale, setScale] = useState(1)
+
+export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
+  const [scale, setScale] = useState(1);
   const toggle = (seat: Seat) => {
-    setSelectedSeats((prev) =>
-      prev.find(s => s.id === seat.id) ? prev.filter((s) => s.id !== seat.id) : [...prev, seat])
-  }
+    console.log("토글 호출");
+
+    setInfo((prev) => {
+      const isSelected = prev.selectedSeats.find(
+        (s) => s.seatId === seat.seatId,
+      );
+      const updatedSeats = isSelected
+        ? prev.selectedSeats.filter((s) => s.seatId !== seat.seatId)
+        : [...prev.selectedSeats, seat];
+      const updatedPrice = updatedSeats.reduce((sum, s) => sum + s.price, 0);
+      return {
+        ...prev,
+        selectedSeats: updatedSeats,
+        price: updatedPrice,
+      };
+    });
+  };
   return (
     <div>
       <div
         style={{
           width: "100%",
-          height: "500px",
+          height: "auto",
           overflow: "scroll",
-          scrollbarWidth: "none",
-        }}>
+          // scrollbarWidth: "none",
+        }}
+      >
         <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-          <svg width={800} height={500}>
-
-            {seats.map(seat => (
+          <svg
+            viewBox="0 0 1000 600"
+            width={800}
+            height={500}
+            preserveAspectRatio="xMidYMid meet"
+          >
+            {seats.map((seat) => (
               <SeatItem
                 key={seat.id}
                 id={seat.id}
+                isAvailable={seat.status === "AVAILABLE" ? true : false}
                 x={seat.x + 5}
                 y={seat.y + 5}
-                seatGrade={seat.seatGrade}
-                isSelected={selectedSeats.some(s => s.id === seat.id)}
+                seatGrade={seat.seat.grade}
+                isSelected={selectedSeats.some(
+                  (s) => s.seatId === seat.seat.seatId,
+                )}
                 onClick={() => {
-                  toggle(seat)
-                  console.log(`Seat ${seat.id} clicked`)
+                  toggle(seat.seat);
+                  console.log(`Seat ${seat.id} clicked`);
                 }}
               />
             ))}
@@ -50,14 +75,19 @@ export default function SeatMap({ seats, selectedSeats, setSelectedSeats }: Prop
           display: "flex",
           flexDirection: "row",
           justifyContent: "center",
-        }}>
+        }}
+      >
         <IconButton aria-label="zoom-in">
-          <AddIcon onClick={() => setScale((prev) => Math.min(prev + 0.2, 3))} />
+          <AddIcon
+            onClick={() => setScale((prev) => Math.min(prev + 0.2, 3))}
+          />
         </IconButton>
         <IconButton aria-label="zoom-out">
-          <RemoveIcon onClick={() => setScale((prev) => Math.max(prev - 0.2, 0.5))} />
+          <RemoveIcon
+            onClick={() => setScale((prev) => Math.max(prev - 0.2, 0.5))}
+          />
         </IconButton>
       </div>
     </div>
-  )
+  );
 }

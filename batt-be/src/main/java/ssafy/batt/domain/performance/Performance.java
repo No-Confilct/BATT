@@ -46,6 +46,12 @@ public class Performance extends BaseEntity {
 
   private Integer ageRestriction;
 
+  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+  private LocalDateTime performanceStartDate;
+
+  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+  private LocalDateTime performanceEndDate;
+
   private String posterImageUrl;
 
   private String descriptionUrl;

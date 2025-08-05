@@ -5,6 +5,6 @@ export interface BookingInfo {
   date: string;
   time: string;
   theater: string;
-  seats: Seat[];
+  selectedSeats: Seat[];
   price: number;
 }

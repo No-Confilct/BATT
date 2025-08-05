@@ -57,8 +57,6 @@ const images: imageInfo[] = [
   },
 ];
 
-const pageLimit = 12;
-
 const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
@@ -67,7 +65,7 @@ const MainPage = () => {
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
   // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
-
+  const pageLimit = 12;
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);

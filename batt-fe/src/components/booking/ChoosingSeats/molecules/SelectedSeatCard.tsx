@@ -1,17 +1,14 @@
 import { Card } from "@mui/joy";
 import { IconButton } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
-import type { Seat } from "@/types/Seat";
+import type { Seat } from "../../../../types/Seat";
 
 interface Props {
-  seat: Seat
-  onRemove: (id: string) => void
+  seat: Seat;
+  onRemove: (id: number) => void;
 }
 
-export default function SelectedSeatCard({
-  seat,
-  onRemove,
-} : Props) {
+export default function SelectedSeatCard({ seat, onRemove }: Props) {
   return (
     <Card
       variant="plain"
@@ -27,13 +24,13 @@ export default function SelectedSeatCard({
       }}
     >
       <div>
-        <h4>{seat.seatGrade}석</h4>
-        <p>{seat.floor}층 B구역 {seat.seatRow}열 {seat.seatNumber}번</p>
+        <h4>{seat.grade}석</h4>
+        <p>{seat.seatNumber}</p>
       </div>
       <h4>
         {seat.price}원
         <IconButton aria-label="delete">
-          <DeleteIcon onClick={() => onRemove(seat.id)} />
+          <DeleteIcon onClick={() => onRemove(seat.seatId)} />
         </IconButton>
       </h4>
     </Card>

@@ -51,12 +51,6 @@ public class PerformanceSchedule extends BaseEntity {
   @Enumerated(STRING)
   private Status status = SCHEDULED;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime performanceStartDate;
-
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime performanceEndDate;
-
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "performance_id", nullable = false)
   private Performance performance;
@@ -76,8 +70,6 @@ public class PerformanceSchedule extends BaseEntity {
     this.totalSeat = totalSeat;
     this.availableSeat = availableSeat;
     this.status = status;
-    this.performanceStartDate = performanceStartDate;
-    this.performanceEndDate = performanceEndDate;
     this.performance = performance;
   }
 }

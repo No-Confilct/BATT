@@ -1,4 +1,3 @@
-import React from "react";
 import type { TransferPerformance } from "../../types/Performance";
 import { Box } from "@mui/joy";
 import TransferPerformanceItem from "./TransferPerformanceItem";
