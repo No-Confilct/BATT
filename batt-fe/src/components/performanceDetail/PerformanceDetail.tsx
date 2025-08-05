@@ -2,9 +2,9 @@ import * as React from "react";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Box from "@mui/material/Box";
-import performanceInfo from "../../assets/images/memphisInfo.jpg";
 import PerformanceReview from "./PerformanceReview";
 import SalesInfo from "./SalesInfo";
+import type { PerformanceData } from "../../types/PerformanceData";
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -35,7 +35,13 @@ function a11yProps(index: number) {
   };
 }
 
-export default function BasicTabs() {
+interface PerformanceDetailProps {
+  performanceData: PerformanceData;
+}
+
+export default function BasicTabs({
+  performanceData,
+}: PerformanceDetailProps) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (_: React.SyntheticEvent, newValue: number) => {
@@ -75,7 +81,11 @@ export default function BasicTabs() {
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <img src={performanceInfo} alt="performanceInfo" />
+        <img
+          src={performanceData.descriptionUrl}
+          alt={`${performanceData.title} description`}
+          style={{ width: "100%" }}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
         <SalesInfo />
