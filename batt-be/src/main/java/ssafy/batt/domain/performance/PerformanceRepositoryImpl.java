@@ -157,16 +157,16 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
         }
 
         Map<Grade, Integer> priceMap = queryFactory
-                .select(seat.grade, seat.price.min())
+                .select(seat.grade, seat.price)
                 .from(seat)
                 .join(seat.performanceSchedule, performanceSchedule)
                 .where(performanceSchedule.performance.id.eq(performanceId))
-                .groupBy(seat.grade)
                 .fetch()
                 .stream()
                 .collect(Collectors.toMap(
                         tuple -> tuple.get(seat.grade),
-                        tuple -> tuple.get(seat.price.min())
+                        tuple -> tuple.get(seat.price),
+                        (existing, replacement) -> existing
                 ));
 
         PriceInfo priceInfo = PriceInfo.from(priceMap);
