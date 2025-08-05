@@ -17,12 +17,30 @@ services:
     ports:
       - "8080:8080"
     environment:
-      SPRING_PROFILES_ACTIVE: docker
-      SPRING_DATASOURCE_URL: jdbc:postgresql://172.17.0.1:5433/${POSTGRES_DB}
+      # Spring Boot 기본 설정
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_PORT: 6379
+      # Kakao OAuth2
+      OAUTH2_KAKAO_AUTHORIZATION_URL: https://kauth.kakao.com/oauth/authorize
+      OAUTH2_KAKAO_TOKEN_URL: https://kauth.kakao.com/oauth/token
+      OAUTH2_KAKAO_USER_INFO_URI: https://kapi.kakao.com/v2/user/me
+      OAUTH2_KAKAO_OIDC_JWK_SET_URI: https://kauth.kakao.com/.well-known/jwks.json
+      OAUTH2_KAKAO_GRANT_TYPE: authorization_code
+      OAUTH2_KAKAO_LOGIN_REDIRECT_URI: ${OAUTH2_KAKAO_LOGIN_REDIRECT_URI}
+      OAUTH2_KAKAO_CLIENT_ID: ${OAUTH2_KAKAO_CLIENT_ID}
+      OAUTH2_KAKAO_CLIENT_SECRET: ${OAUTH2_KAKAO_CLIENT_SECRET}
+      # Naver OAuth2  
+      OAUTH2_NAVER_AUTHORIZATION_URL: https://nid.naver.com/oauth2.0/authorize
+      OAUTH2_NAVER_TOKEN_URL: https://nid.naver.com/oauth2.0/token
+      OAUTH2_NAVER_USER_INFO_URI: https://openapi.naver.com/v1/nid/me
+      OAUTH2_NAVER_GRANT_TYPE: authorization_code
+      OAUTH2_NAVER_LOGIN_REDIRECT_URI: ${OAUTH2_NEVER_LOGIN_REDIRECT_URI}
+      OAUTH2_NAVER_CLIENT_ID: ${OAUTH2_NAVER_CLIENT_ID}
+      OAUTH2_NAVER_CLIENT_SECRET: ${OAUTH2_NAVER_CLIENT_SECRET}
+      # JWT
+      JWT_SECRET: ${JWT_SECRET}
     depends_on:
       - redis
     networks:
