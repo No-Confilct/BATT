@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/MyInfoBox.module.css";
 import modalStyles from "../common/Modal.module.css";
 import naverIcon from "@/assets/images/naver.png";
@@ -8,19 +8,32 @@ import kakaoIcon from "@/assets/images/kakao.png";
 import type { User } from "../../types/User";
 import { fetchUserInfo, withdrawMember } from "../../lib/api/members";
 import Modal from "../common/Modal";
+import { useAuthStore } from "../../stores/authStore";
 
 const MyInfoBox: React.FC = () => {
-  const memberId = 15;
+  const { user, setUser, clearAccessToken } = useAuthStore();
+  const queryClient = useQueryClient();
 
   const {
     data: userInfo,
     isLoading,
     isError,
     error,
+    isSuccess,
   } = useQuery<User, Error>({
-    queryKey: ["userInfo", memberId],
-    queryFn: () => fetchUserInfo(memberId),
+    queryKey: ["userInfo", user?.id],
+    queryFn: () => {
+      if (!user) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(user.id);
+    },
+    enabled: !!user,
   });
+
+  useEffect(() => {
+    if (isSuccess && userInfo) {
+      setUser(userInfo);
+    }
+  }, [isSuccess, userInfo, setUser]);
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCompleteModalOpen, setIsCompleteModalOpen] = useState(false);
@@ -28,10 +41,12 @@ const MyInfoBox: React.FC = () => {
 
   const withdrawMutation = useMutation({
     mutationFn: () => {
-      if (!userInfo) throw new Error("사용자 정보가 없습니다.");
-      return withdrawMember(userInfo.id);
+      if (!user) throw new Error("사용자 정보가 없습니다.");
+      return withdrawMember(user.id);
     },
     onSuccess: () => {
+      clearAccessToken();
+      queryClient.invalidateQueries({ queryKey: ["userInfo"] });
       setIsConfirmModalOpen(false);
       setIsCompleteModalOpen(true);
       setTimeout(() => {
@@ -52,18 +67,21 @@ const MyInfoBox: React.FC = () => {
     return <div className={styles.box}>에러: {error?.message}</div>;
   }
 
-  if (!userInfo) {
+  const currentUser = userInfo || user;
+
+  if (!currentUser) {
     return <div className={styles.box}>사용자 정보를 불러올 수 없습니다.</div>;
   }
 
   const providerDetails = {
-    naver: { icon: naverIcon, name: "NAVER" },
-    kakao: { icon: kakaoIcon, name: "KAKAO" },
+    NAVER: { icon: naverIcon, name: "NAVER" },
+    KAKAO: { icon: kakaoIcon, name: "KAKAO" },
   };
 
   const currentProvider =
-    providerDetails[userInfo.provider as keyof typeof providerDetails] ||
-    providerDetails.naver;
+    providerDetails[
+      currentUser.providerType as keyof typeof providerDetails
+    ] || providerDetails.NAVER;
 
   const handleWithdrawClick = () => {
     setIsConfirmModalOpen(true);
@@ -82,7 +100,7 @@ const MyInfoBox: React.FC = () => {
       <div className={styles.detailsSection}>
         <div className={styles.infoGrid}>
           <span className={styles.label}>이름</span>
-          <span className={styles.value}>{userInfo.name}</span>
+          <span className={styles.value}>{currentUser.name}</span>
 
           <span className={styles.label}>이메일</span>
           <span className={styles.value}>
@@ -91,20 +109,19 @@ const MyInfoBox: React.FC = () => {
               alt={currentProvider.name}
               className={styles.providerIcon}
             />
-            {userInfo.email}
+            {currentUser.email}
           </span>
 
           <span className={styles.label}>연락처</span>
-          <span className={styles.value}>{userInfo.phoneNumber}</span>
+          <span className={styles.value}>{currentUser.phoneNumber}</span>
 
           <span className={styles.label}>생일</span>
-          <span className={styles.value}>{userInfo.birth}</span>
+          <span className={styles.value}>{currentUser.birth}</span>
 
           <span className={styles.label}>성별</span>
-          <span className={styles.value}>{userInfo.sex}</span>
+          <span className={styles.value}>{currentUser.sex}</span>
         </div>
         <div className={styles.actions}>
-          <button className={styles.verifyButton}>본인인증 하기</button>
           <button onClick={handleWithdrawClick} className={styles.withdrawLink}>
             BATT 탈퇴
           </button>
