@@ -169,13 +169,7 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
                         tuple -> tuple.get(seat.price.min())
                 ));
 
-        PriceInfo priceInfo = new PriceInfo(
-                priceMap.get(Grade.VIP),
-                priceMap.get(Grade.R),
-                priceMap.get(Grade.S),
-                priceMap.get(Grade.A),
-                priceMap.get(Grade.B)
-        );
+        PriceInfo priceInfo = PriceInfo.from(priceMap);
 
         return PerformanceDetailResponse.of(
                 performanceEntity.getId(),
