@@ -3,7 +3,6 @@ spring:
   application:
     name: batt
   
-  # Docker 환경용 설정
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -72,9 +71,12 @@ spring:
               - mobile
               - email
 
-# JWT 설정 (application-local.yml과 동일)
 jwt:
   secret: ${JWT.SECRET}
+
+host:
+  backend: ${HOST.DOCKER.BACKEND_HOST}
+  frontend: ${HOST.DOCKER.FRONTEND_HOST}
 
 # 헬스체크용 actuator
 management:
@@ -92,7 +94,7 @@ logging:
     root: INFO
     org.hibernate.SQL: WARN
 
-# logback-spring.xml용 설정만 추가 (패턴 제외!)
+# logback-spring.xml용 설정만 추가 (패턴 제외)
 log:
   config:
     path: ./batt-be/logs
