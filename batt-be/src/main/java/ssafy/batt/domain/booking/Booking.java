@@ -36,7 +36,7 @@ public class Booking extends BaseEntity {
   private Long id;
 
   @Column(unique = true, nullable = false)
-  private String bookingNumber;
+  private String orderId;
 
   private Integer seatCount;
 
@@ -74,4 +74,26 @@ public class Booking extends BaseEntity {
   @OneToMany(mappedBy = "booking")
   private final List<Review> reviews = new ArrayList<>();
 
+  protected Booking() {}
+
+  public Booking(String orderId, Integer seatCount, Integer totalAmount, 
+                 PaymentMethod paymentMethod, String paymentKey, Member member, 
+                 PerformanceSchedule performanceSchedule) {
+    this.orderId = orderId;
+    this.seatCount = seatCount;
+    this.totalAmount = totalAmount;
+    this.paymentMethod = paymentMethod;
+    this.paymentKey = paymentKey;
+    this.member = member;
+    this.performanceSchedule = performanceSchedule;
+  }
+
+  public void confirmBooking() {
+    this.status = Status.CONFIRMED;
+  }
+
+  public void cancelBooking() {
+    this.status = Status.CANCELLED;
+    this.cancelledDate = LocalDateTime.now();
+  }
 }
