@@ -7,6 +7,12 @@ import SortSelector from "../components/SortSelector";
 import apiClent from "../lib/axios";
 
 const pageLimit = 10;
+const sortTypeConvert = {
+  rating_desc: "POPULAR",
+  latest: "LATEST",
+  upcoming: "PERFORMANCE_DATE",
+  review_count: "REVIEW_COUNT",
+} as const;
 
 const TransferPerformancePage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
@@ -20,8 +26,10 @@ const TransferPerformancePage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
+        const sort =
+          sortTypeConvert[selectedStandard as keyof typeof sortTypeConvert];
         const response = await apiClent.get(
-          `/api/v1/transfers?sortType=${selectedStandard}&page=${page}&size=${pageLimit}`,
+          `/api/v1/transfers?sort=${sort}&page=${page - 1}&size=${pageLimit}`,
         );
         console.log("정보 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
