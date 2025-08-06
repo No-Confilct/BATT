@@ -35,8 +35,10 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
       <Box
         sx={{
           height: "100%",
+          width: "112px",
           mr: "10px",
           p: 0,
+          bgcolor: "#FCFCFC",
           "& img": {
             height: "100%",
             borderRadius: "4px",
@@ -44,7 +46,10 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
           },
         }}
       >
-        <img src={"/assets/poster.png"} alt={performanceInfo.title} />
+        <img
+          src={performanceInfo.posterImageUrl}
+          alt={`${performanceInfo.title} 포스터`}
+        />
       </Box>
       <Box
         sx={{
