@@ -29,7 +29,7 @@ public class CoinPageResponse {
     PageInfo pageInfo = new PageInfo(
         coinResponse.getTotalElements(),
         coinResponse.getTotalPages(),
-        coinResponse.getNumber(),
+        coinResponse.getNumber() + 1,
         coinResponse.getSize()
     );
 

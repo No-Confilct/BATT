@@ -2,7 +2,6 @@ package ssafy.batt.domain.booking;
 
 import static ssafy.batt.domain.booking.QBooking.booking;
 import static ssafy.batt.domain.member.QMember.member;
-import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 
 import com.querydsl.core.types.Projections;
@@ -27,8 +26,8 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
             booking.id,
             booking.performanceSchedule.performance.title,
             booking.bookingNumber,
-            booking.performanceSchedule.performance.performanceStartDate,
-            booking.performanceSchedule.performance.performanceEndDate,
+            booking.performanceSchedule.performanceDate,
+            booking.performanceSchedule.performanceTime,
             booking.seatCount,
             booking.performanceSchedule.performance.venueName,
             booking.status,
