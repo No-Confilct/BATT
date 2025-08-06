@@ -14,9 +14,7 @@ const StarRating: React.FC<StarRatingProps> = ({
   readOnly = false,
   size = "medium",
 }) => {
-  const valueIn5Scale = readOnly
-    ? Math.round(rating) / 2
-    : rating / 2;
+  const valueIn5Scale = readOnly ? Math.round(rating) / 2 : rating / 2;
 
   const handleChange = (
     _event: React.SyntheticEvent,

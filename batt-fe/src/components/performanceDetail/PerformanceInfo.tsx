@@ -48,7 +48,9 @@ const PerformanceInfo: React.FC<PerformanceInfoProps> = ({
             <span className={styles.label}>가격</span>
             <div className={styles.priceList}>
               {performanceData.prices.VIP && (
-                <span>VIP석 {performanceData.prices.VIP.toLocaleString()}원</span>
+                <span>
+                  VIP석 {performanceData.prices.VIP.toLocaleString()}원
+                </span>
               )}
               {performanceData.prices.R && (
                 <span>R석 {performanceData.prices.R.toLocaleString()}원</span>

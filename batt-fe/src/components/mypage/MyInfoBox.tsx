@@ -79,9 +79,8 @@ const MyInfoBox: React.FC = () => {
   };
 
   const currentProvider =
-    providerDetails[
-      currentUser.providerType as keyof typeof providerDetails
-    ] || providerDetails.NAVER;
+    providerDetails[currentUser.providerType as keyof typeof providerDetails] ||
+    providerDetails.NAVER;
 
   const handleWithdrawClick = () => {
     setIsConfirmModalOpen(true);

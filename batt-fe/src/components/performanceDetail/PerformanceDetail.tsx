@@ -39,9 +39,7 @@ interface PerformanceDetailProps {
   performanceData: PerformanceData;
 }
 
-export default function BasicTabs({
-  performanceData,
-}: PerformanceDetailProps) {
+export default function BasicTabs({ performanceData }: PerformanceDetailProps) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (_: React.SyntheticEvent, newValue: number) => {

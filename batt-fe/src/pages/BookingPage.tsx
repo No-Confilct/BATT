@@ -45,7 +45,7 @@ export default function BookingPage() {
     email: "aa@naver.com",
     sex: "M",
     providerType: "",
-  }
+  };
   const scheduleId = 4;
   useEffect(() => {
     // const saved = sessionStorage.getItem("")

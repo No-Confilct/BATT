@@ -47,11 +47,14 @@ function App() {
         <Route path="/fail" element={<FailPage />} />
         <Route path="/mypage/*" element={<MypageLayout />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/logout" element={
-          <ProtectRoute>
-            <LogoutPage />
-          </ProtectRoute>
-        } />
+        <Route
+          path="/logout"
+          element={
+            <ProtectRoute>
+              <LogoutPage />
+            </ProtectRoute>
+          }
+        />
         <Route path="/login/callback" element={<LoginRedirectPage />} />
       </Routes>
     </>

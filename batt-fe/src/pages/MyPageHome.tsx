@@ -61,7 +61,9 @@ const MyPageHome = () => {
   const currentUser = userInfo || user;
 
   if (!currentUser) {
-    return <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>;
+    return (
+      <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>
+    );
   }
 
   const isKakao = currentUser.providerType === "KAKAO";
@@ -76,7 +78,9 @@ const MyPageHome = () => {
         <MypageBox size="large">
           <div className={styles.welcomeContainer}>
             <div>
-              <h2 className={styles.welcomeTitle}>{currentUser.name} 님 환영합니다</h2>
+              <h2 className={styles.welcomeTitle}>
+                {currentUser.name} 님 환영합니다
+              </h2>
               <div className={styles.emailContainer}>
                 <img
                   src={providerIcon}

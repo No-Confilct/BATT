@@ -60,7 +60,9 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
   }
 
   if (isError) {
-    return <div className={styles.container}>리뷰를 불러오는 데 실패했습니다.</div>;
+    return (
+      <div className={styles.container}>리뷰를 불러오는 데 실패했습니다.</div>
+    );
   }
 
   return (
@@ -141,8 +143,7 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
               })
             }
             disabled={
-              !reviewData ||
-              currentPage === reviewData.pageInfo.totalPages - 1
+              !reviewData || currentPage === reviewData.pageInfo.totalPages - 1
             }
           >
             &gt;
@@ -152,8 +153,7 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
               setCurrentPage((reviewData?.pageInfo.totalPages ?? 1) - 1)
             }
             disabled={
-              !reviewData ||
-              currentPage === reviewData.pageInfo.totalPages - 1
+              !reviewData || currentPage === reviewData.pageInfo.totalPages - 1
             }
           >
             &gt;&gt;
