@@ -28,4 +28,7 @@ public class ConstantUtil {
   public static final int ACCESS_TOKEN_EXPIRE_TIME = 1000 * 60 * 60 * 3; // 3 hours
   public static final int REFRESH_TOKEN_EXPIRE_TIME = 1000 * 60 * 60 * 24 * 3; // 3 days
 
+  // BlackList Key Prefix
+  public static final String BLACKLIST_KEY_PREFIX = "blacklist:";
+
 }

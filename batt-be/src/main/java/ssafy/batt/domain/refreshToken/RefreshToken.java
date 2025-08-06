@@ -8,7 +8,7 @@ import org.springframework.data.redis.core.RedisHash;
 import org.springframework.data.redis.core.index.Indexed;
 
 @Getter
-@RedisHash(value = "memberId", timeToLive = REFRESH_TOKEN_EXPIRE_TIME)
+@RedisHash(value = "memberId", timeToLive = REFRESH_TOKEN_EXPIRE_TIME / 1_000)
 public class RefreshToken {
 
   @Id

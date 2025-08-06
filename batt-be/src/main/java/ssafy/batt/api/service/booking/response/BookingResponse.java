@@ -12,7 +12,7 @@ import ssafy.batt.domain.booking.Status;
 @AllArgsConstructor
 public class BookingResponse {
 
-  private Long id;
+  private Long bookingId;
 
   private String title;
 
