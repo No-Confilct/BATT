@@ -70,6 +70,8 @@ spring:
               - mobile              # 네이버계정(전화번호)
               - email               # 네이버계정(이메일)
 
+jwt:
+  secret: ${JWT.SECRET}
 
 host:
   backend: ${HOST.LOCAL.BACKEND_HOST}

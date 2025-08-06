@@ -13,13 +13,16 @@ const TransferPerformancePage = () => {
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedStandard, setSelectedStandard] = useState<string>("rating_desc");
+  const [selectedStandard, setSelectedStandard] =
+    useState<string>("rating_desc");
 
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await apiClent.get(`/api/v1/transfers?sortType=${selectedStandard}&page=${page}&size=${pageLimit}`);
+        const response = await apiClent.get(
+          `/api/v1/transfers?sortType=${selectedStandard}&page=${page}&size=${pageLimit}`,
+        );
         console.log("정보 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.transfers);

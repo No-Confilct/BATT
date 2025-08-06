@@ -25,7 +25,7 @@ public class CoinRepositoryImpl implements CoinRepositoryCustom {
             coin.amount,
             coin.description,
             coin.transactionType,
-            coin.remainingCoin,
+            coin.remainCoin,
             coin.createdAt
         ))
         .from(coin)

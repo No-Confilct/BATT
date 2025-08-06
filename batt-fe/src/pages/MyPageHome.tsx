@@ -9,6 +9,7 @@ import naver from "../assets/images/naver.png";
 import { useQuery } from "@tanstack/react-query";
 import type { User } from "../types/User";
 import { fetchUserInfo } from "../lib/api/members";
+import { useAuthStore } from "../stores/authStore";
 
 const SettingsIcon = () => (
   <span>
@@ -32,27 +33,40 @@ const CoinIcon = () => (
 );
 
 const MyPageHome = () => {
-  const memberId = 1;
+  const { user } = useAuthStore();
+
   const {
-    data: user,
+    data: userInfo,
     isLoading,
     isError,
   } = useQuery<User, Error>({
-    queryKey: ["userInfo", memberId],
-    queryFn: () => fetchUserInfo(memberId),
+    queryKey: ["userInfo", user?.id],
+    queryFn: () => {
+      if (!user) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(user.id);
+    },
+    enabled: !!user,
   });
 
   if (isLoading) {
     return <div className={styles.container}>로딩 중...</div>;
   }
 
-  if (isError || !user) {
+  if (isError || !userInfo) {
     return (
       <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>
     );
   }
 
-  const isKakao = user.email.includes("@kakao");
+  const currentUser = userInfo || user;
+
+  if (!currentUser) {
+    return (
+      <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>
+    );
+  }
+
+  const isKakao = currentUser.providerType === "KAKAO";
   const providerIcon = isKakao ? kakao : naver;
   const providerName = isKakao ? "Kakao" : "Naver";
 
@@ -64,14 +78,16 @@ const MyPageHome = () => {
         <MypageBox size="large">
           <div className={styles.welcomeContainer}>
             <div>
-              <h2 className={styles.welcomeTitle}>{user.name} 님 환영합니다</h2>
+              <h2 className={styles.welcomeTitle}>
+                {currentUser.name} 님 환영합니다
+              </h2>
               <div className={styles.emailContainer}>
                 <img
                   src={providerIcon}
                   alt={providerName}
                   className={styles.providerIcon}
                 />
-                <span className={styles.email}>{user.email}</span>
+                <span className={styles.email}>{currentUser.email}</span>
               </div>
             </div>
             <a href="/logout" className={styles.logoutLink}>
