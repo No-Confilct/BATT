@@ -78,7 +78,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
         </AspectRatio>
         <CardContent
           sx={{
-            width: "260px",
+            width: "100%",
             gap: "10px",
           }}
         >
