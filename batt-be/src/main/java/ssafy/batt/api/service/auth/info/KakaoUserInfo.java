@@ -49,7 +49,7 @@ public record KakaoUserInfo(
 
   @Override
   public String getPhoneNumber() {
-    String numberBody = phoneNumber.substring(3);
-    return String.format("010-%s", numberBody);
+    String numberBody = phoneNumber.substring(4);
+    return String.format("0%s", numberBody);
   }
 }
