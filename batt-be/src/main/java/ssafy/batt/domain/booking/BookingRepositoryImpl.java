@@ -2,6 +2,7 @@ package ssafy.batt.domain.booking;
 
 import static ssafy.batt.domain.booking.QBooking.booking;
 import static ssafy.batt.domain.member.QMember.member;
+import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 
 import com.querydsl.jpa.impl.JPAQueryFactory;
