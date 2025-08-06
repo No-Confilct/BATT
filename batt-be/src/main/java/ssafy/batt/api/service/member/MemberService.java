@@ -8,9 +8,7 @@ import static ssafy.batt.common.constant.ConstantUtil.COOKIE_NAME;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.time.Duration;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -61,9 +59,6 @@ public class MemberService {
 
   private void removeRefreshToken(Member member) {
     refreshTokenRepository.findById(member.getId())
-        .ifPresent(refreshToken -> {
-          refreshTokenRepository.delete(refreshToken);
-          log.info("Refresh token for member ID {} has been deleted", member.getId());
-        });
+        .ifPresent(refreshTokenRepository::delete);
   }
 }

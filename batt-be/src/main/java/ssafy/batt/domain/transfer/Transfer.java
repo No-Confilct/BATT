@@ -2,7 +2,8 @@ package ssafy.batt.domain.transfer;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
-import static ssafy.batt.domain.transfer.Status.*;
+import static lombok.AccessLevel.PROTECTED;
+import static ssafy.batt.domain.transfer.Status.ACTIVE;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -18,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import ssafy.batt.domain.BaseEntity;
 import ssafy.batt.domain.bid.Bid;
 import ssafy.batt.domain.booking.Booking;
@@ -28,6 +30,7 @@ import ssafy.batt.domain.result.TransferResult;
 @Entity
 @Getter
 @Table(name = "transfer")
+@NoArgsConstructor(access = PROTECTED)
 public class Transfer extends BaseEntity {
 
   @Id
@@ -44,8 +47,6 @@ public class Transfer extends BaseEntity {
 
   private Integer currentHighestBid;
 
-  private LocalDateTime auctionStartDate;
-
   private LocalDateTime auctionEndDate;
 
   @Enumerated(STRING)
@@ -60,4 +61,18 @@ public class Transfer extends BaseEntity {
   @OneToOne(mappedBy = "transferAuction")
   private TransferResult transferResult;
 
+  private Transfer(Booking booking, Member member, int currentHighestBid, LocalDateTime auctionEndDate) {
+    this.booking = booking;
+    this.seller = member;
+    this.currentHighestBid = currentHighestBid;
+    this.auctionEndDate = auctionEndDate;
+  }
+
+  public static Transfer from(Member member, Booking booking, LocalDateTime auctionEndDate) {
+    return new Transfer(booking, member, 0, auctionEndDate);
+  }
+
+  public void updateHighestBid(Integer newHighestBid) {
+    this.currentHighestBid = newHighestBid;
+  }
 }
