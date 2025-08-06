@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { KakaoAccessTokenIssue } from "../lib/api/auth";
+import { AccessTokenIssue } from "../lib/api/auth";
 
 const LoginRedirectPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
     const handleKakaoLogin = async () => {
-      const success = await KakaoAccessTokenIssue();
+      const success = await AccessTokenIssue();
       if (success) {
         navigate("/");
       } else {

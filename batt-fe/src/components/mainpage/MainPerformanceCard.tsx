@@ -84,8 +84,8 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
             whiteSpace: "normal",
             textOverflow: "ellipsis",
             display: "-webkit-box",
-            "-webkit-line-clamp": "2",
-            "-webkitBoxOrient": "vertical",
+            WebkitLineClamp: "2",
+            WebkitBoxOrient: "vertical",
             wordBreak: "break-word",
           }}
           level="title-lg"
