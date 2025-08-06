@@ -25,9 +25,7 @@ const Header = () => {
 
   const [searchInput, setSearchInput] = useState<string>("");
 
-  // temp data
-  const battPoint = 9999;
-  // temp end
+  const battPoint = useAuthStore((state) => state.coin);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();

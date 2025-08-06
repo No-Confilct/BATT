@@ -11,6 +11,8 @@ export const AccessTokenIssue = async () => {
     }
     useAuthStore.getState().setAccessToken(accessToken);
     console.log("엑세스 토큰 저장 완료");
+    useAuthStore.getState().setMemberId(response.data.memberId);
+    useAuthStore.getState().setCoin(response.data.coinBalance);
     return true;
   } catch (error) {
     console.log("로그인 처리 중 오류 발생:", error);

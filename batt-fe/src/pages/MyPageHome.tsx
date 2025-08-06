@@ -33,19 +33,19 @@ const CoinIcon = () => (
 );
 
 const MyPageHome = () => {
-  const { user } = useAuthStore();
+  const { memberId } = useAuthStore();
 
   const {
     data: userInfo,
     isLoading,
     isError,
   } = useQuery<User, Error>({
-    queryKey: ["userInfo", user?.id],
+    queryKey: ["userInfo", memberId],
     queryFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return fetchUserInfo(user.id);
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(memberId);
     },
-    enabled: !!user,
+    enabled: !!memberId,
   });
 
   if (isLoading) {
@@ -54,11 +54,11 @@ const MyPageHome = () => {
 
   if (isError || !userInfo) {
     return (
-      <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>
+      <div className={styles.container}>사용자 정보를 불러올 수 없습니다ㅜㅜ.</div>
     );
   }
 
-  const currentUser = userInfo || user;
+  const currentUser = userInfo || memberId;
 
   if (!currentUser) {
     return (
