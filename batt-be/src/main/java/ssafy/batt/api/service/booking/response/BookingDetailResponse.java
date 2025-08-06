@@ -23,7 +23,7 @@ public class BookingDetailResponse {
   private String posterImageUrl;
   private String title;
   private String venueName;
-  private String bookingNumber;
+  private List<String> bookingNumbers;
 
   @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
   private LocalDateTime bookingCreatedAt;
@@ -52,11 +52,15 @@ public class BookingDetailResponse {
   }
 
   public static BookingDetailResponse of(Member member, Booking booking) {
+    List<String> bookingNumbers = booking.getBookingSeats().stream()
+        .map(BookingSeat::getBookingNumber)
+        .toList();
+
     return new BookingDetailResponse(
         booking.getPerformanceSchedule().getPerformance().getPosterImageUrl(),
         booking.getPerformanceSchedule().getPerformance().getTitle(),
         booking.getPerformanceSchedule().getPerformance().getVenueName(),
-        booking.getBookingNumber(),
+        bookingNumbers,
         booking.getCreatedAt(),
         booking.getPerformanceSchedule().getPerformanceDate(),
         booking.getPerformanceSchedule().getPerformanceTime(),
