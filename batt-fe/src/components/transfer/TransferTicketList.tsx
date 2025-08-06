@@ -10,9 +10,9 @@ const TransferItem: React.FC<{
   const [isClosed, setIsClosed] = useState(transfer.status === "ENDED");
   // const [remainingTime, setRemainingTime] = useState(transfer.ramainTime || "");
   // const [isUrgent, setIsUrgent] = useState(false);
-  const remainingTime = transfer.ramainTime
-  const isUrgent = false
-  
+  const remainingTime = transfer.ramainTime;
+  const isUrgent = false;
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const year = date.getFullYear();
@@ -81,8 +81,8 @@ const TransferItem: React.FC<{
 const TransferList: React.FC = () => {
   // const [transfers, setTransfers] = useState<Transfer[]>([]);
   // const [isLoading, setIsLoading] = useState(true);
-  const transfers: Transfer[] = []
-  const isLoading = true
+  const transfers: Transfer[] = [];
+  const isLoading = true;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedTransfer, setSelectedTransfer] = useState<Transfer | null>(
     null,

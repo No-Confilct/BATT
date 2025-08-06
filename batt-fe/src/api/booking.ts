@@ -50,5 +50,4 @@ export async function holdSeats(
     { seatIds: seats },
   );
   return res.data;
-
 }

@@ -4,11 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import styles from "../../styles/MyBookingBox.module.css";
 import type { BookingListPage } from "../../types/BookingListPage";
 import { fetchBookings } from "../../lib/api/bookings";
+import { useAuthStore } from "../../stores/authStore";
 
 const MyBookingBox: React.FC = () => {
   const [page, setPage] = useState(0);
   const navigate = useNavigate();
-  const memberId = 1;
+  const { user } = useAuthStore();
   const pageSize = 10;
 
   const {
@@ -17,8 +18,12 @@ const MyBookingBox: React.FC = () => {
     isError,
     error,
   } = useQuery<BookingListPage, Error>({
-    queryKey: ["bookings", memberId, page],
-    queryFn: () => fetchBookings({ memberId, page, size: pageSize }),
+    queryKey: ["bookings", user?.id, page],
+    queryFn: () => {
+      if (!user) throw new Error("사용자 정보가 없습니다.");
+      return fetchBookings({ memberId: user.id, page, size: pageSize });
+    },
+    enabled: !!user,
     placeholderData: (previousData) => previousData,
   });
 
