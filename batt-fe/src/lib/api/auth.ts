@@ -1,7 +1,7 @@
 import apiClient from "../axios";
 import { useAuthStore } from "../../stores/authStore";
 
-export const KakaoAccessTokenIssue = async () => {
+export const AccessTokenIssue = async () => {
   try {
     const response = await apiClient.post("/api/v1/token/reissue");
     const accessToken = response.headers["authorization"];
@@ -13,7 +13,7 @@ export const KakaoAccessTokenIssue = async () => {
     console.log("엑세스 토큰 저장 완료");
     return true;
   } catch (error) {
-    console.log("카카오 로그인 처리 중 오류 발생:", error);
+    console.log("로그인 처리 중 오류 발생:", error);
     return false;
   }
 };
