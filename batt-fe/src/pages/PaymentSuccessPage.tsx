@@ -1,42 +1,33 @@
-// export default function PaymentSuccessPage() {
-//     return (
-//         <div>
-//             <h1>예매가 완료되었습니다</h1>
-//         </div>
-//     )
-// }
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import style from "../styles/Payment.module.css";
+import axiosInstance from "../api/axiosInstance";
 
+interface paymentResponseData {
+    orderID: string
+    bookingNumber: string[]
+    paymentStatus: string
+}
 export function PaymentSuccessPage() {
+  const axios = axiosInstance
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [responseData, setResponseData] = useState(null);
+  const [responseData, setResponseData] = useState<paymentResponseData | null>(null);
 
   useEffect(() => {
     async function confirm() {
       const requestData = {
+        userId: 1,
+        performanceScheduleId: 1,
+        seatCount: 2,
+        seatIds : [101, 102],
         orderId: searchParams.get("orderId"),
         amount: searchParams.get("amount"),
         paymentKey: searchParams.get("paymentKey"),
       };
 
-      const response = await fetch("/api/confirm/payment", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(requestData),
-      });
-
-      const json = await response.json();
-
-      if (!response.ok) {
-        throw { message: json.message, code: json.code };
-      }
-
-      return json;
+      const response = await axios.post<paymentResponseData>("/payment/success", requestData);
+      return response.data;
     }
 
     confirm()
