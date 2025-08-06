@@ -44,7 +44,7 @@ export default function BookingPage() {
     phoneNumber: "",
     email: "aa@naver.com",
     sex: "M",
-    provider: "",
+    providerType: "",
   }
   const scheduleId = 4;
   useEffect(() => {

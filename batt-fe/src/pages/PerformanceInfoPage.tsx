@@ -65,7 +65,7 @@ const PerfomanceInfoPage = () => {
         <div className={styles.stickyWrapper}>
           <BookingCalendar
             scheduleData={scheduleData}
-            performanceId={parseInt(performanceId, 10)}
+            performanceId={parseInt(performanceId!, 10)}
           />
         </div>
       </div>

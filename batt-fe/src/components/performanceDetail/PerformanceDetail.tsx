@@ -91,7 +91,7 @@ export default function BasicTabs({
         <SalesInfo />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <PerformanceReview />
+        <PerformanceReview performanceId={performanceData.id} />
       </CustomTabPanel>
     </Box>
   );
