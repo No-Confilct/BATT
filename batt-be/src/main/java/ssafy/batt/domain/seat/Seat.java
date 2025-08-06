@@ -31,22 +31,25 @@ public class Seat extends BaseEntity {
   private Long id;
 
   @Column(nullable = false)
-  private Integer number;
-
-  private Integer floor;
-
-  private String zone;
-
   private Integer row;
+
+  @Column(nullable = false)
+  private Integer number;
 
   @Enumerated(STRING)
   private Grade grade;
 
-  private Integer price;
+  @Column(nullable = false)
+  private Integer floor;
+
+  @Column(nullable = false)
+  private String zone;
 
   private String x;
 
   private String y;
+
+  private Integer price;
 
   @Enumerated(STRING)
   private Status status = AVAILABLE;
@@ -58,5 +61,13 @@ public class Seat extends BaseEntity {
   @OneToMany(mappedBy = "seat")
   private final List<BookingSeat> bookingSeats = new ArrayList<>();
 
+  public String generateFormattingSeatNumber() {
+    return String.format("%d층 %s구역 %d열 %d번",
+        this.floor,
+        this.zone,
+        this.row,
+        this.number
+    );
+  }
 }
 
