@@ -73,7 +73,10 @@ const MainPage = () => {
         const response = await apiClent.get(
           `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
         );
-        console.log("공연 목록 불러오기 성공. 길이:", response.data.performances.length);
+        console.log(
+          "공연 목록 불러오기 성공. 길이:",
+          response.data.performances.length,
+        );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
       } catch (error) {

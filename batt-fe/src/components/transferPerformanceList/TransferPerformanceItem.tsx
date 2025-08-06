@@ -51,7 +51,10 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
           },
         }}
       >
-        <img src={performanceInfo.posterImageUrl} alt={`${performanceInfo.title} 포스터`} />
+        <img
+          src={performanceInfo.posterImageUrl}
+          alt={`${performanceInfo.title} 포스터`}
+        />
       </Box>
       <Box
         sx={{
