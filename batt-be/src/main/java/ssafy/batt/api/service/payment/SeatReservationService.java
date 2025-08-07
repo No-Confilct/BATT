@@ -10,6 +10,8 @@ import ssafy.batt.domain.booingSeat.BookingSeatRepository;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.seat.Seat;
 import ssafy.batt.domain.seat.SeatRepository;
+import ssafy.batt.common.snowflake.Snowflake;
+import ssafy.batt.common.snowflake.SnowflakeFormatter;
 
 import java.util.List;
 
@@ -20,7 +22,8 @@ public class SeatReservationService {
 
     private final SeatRepository seatRepository;
     private final BookingSeatRepository bookingSeatRepository;
-    private final BookingNumberGenerator bookingNumberGenerator;
+    private final Snowflake snowflake;
+    private final SnowflakeFormatter snowflakeFormatter;
 
     public void validateSeatAvailability(List<Long> seatIds) {
         for (Long seatId : seatIds) {
@@ -42,7 +45,7 @@ public class SeatReservationService {
         for (Seat seat : seats) {
             seat.reserve();
             
-            String bookingNumber = bookingNumberGenerator.generateBookingNumber(request.performanceScheduleId());
+            String bookingNumber = snowflakeFormatter.formatId(snowflake.nextId());
             
             BookingSeat bookingSeat = new BookingSeat(
                 booking,
