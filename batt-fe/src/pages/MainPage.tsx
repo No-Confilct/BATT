@@ -9,6 +9,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { DeleteToken } from "../lib/api/auth";
+import { usePageStore } from "../stores/pageStore";
 
 const settings = {
   dots: true,
@@ -50,12 +51,15 @@ const images: imageInfo[] = [
 const pageLimit = 12;
 
 const MainPage = () => {
-  const [totalPages, setTotalPages] = useState<number>(0);
-  const [page, setPage] = useState<number>(1);
+
+  const moving = usePageStore((state)=> state.moving);
+
+  const [totalPages, setTotalPages] = useState<number>(4);
+  const [page, setPage] = useState<number>(usePageStore((state)=>state.pageNumber) || 1);
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
-    useState<string>("rating_desc");
+    useState<string>(usePageStore.getState().sortType);
   const [logout, setLogout] = useState<string | null>(localStorage.getItem("logout") || "X");
   const [isLogoutProcessed, setIsLogoutProcessed] = useState(false);
 
@@ -73,6 +77,11 @@ const MainPage = () => {
   // 로그아웃 처리가 완료된 후에 공연 목록 불러오기
   useEffect(() => {
     if (!isLogoutProcessed) return; // 로그아웃 처리가 완료될 때까지 대기
+    
+    if (moving === "o") {
+      usePageStore.getState().setMoving("x");
+      usePageStore.getState().setPageNumber(1);
+    };
 
     const fetchData = async () => {
       setIsLoading(true);
@@ -90,6 +99,18 @@ const MainPage = () => {
     };
     fetchData();
   }, [selectedStandard, page, isLogoutProcessed]);
+
+  // useEffect(()=>{
+  //   if (localStorage.getItem("moving")===) {}
+  // }, []);
+
+  useEffect(() => {
+    usePageStore.getState().setPageNumber(page);
+  }, [page]);
+
+  useEffect(() => {
+    usePageStore.getState().setSortType(selectedStandard);
+  }, [selectedStandard]);
 
   return (
     <Box
@@ -127,6 +148,7 @@ const MainPage = () => {
       <SortSelector
         setSelectedStandard={setSelectedStandard}
         setPage={setPage}
+        currentSelected={selectedStandard}
       />
       {isLoading ? (
         <p>loading...</p>

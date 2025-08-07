@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet } from "react-router-dom";
+import { Routes, Route, Outlet, useLocation } from "react-router-dom";
 import MainPage from "./pages/MainPage";
 import TransferPage from "./pages/TransferPage";
 import TransferPerformancePage from "./pages/TransferPerformancePage";
@@ -16,6 +16,8 @@ import "./app/globals.css";
 import SearchResultPage from "./pages/SearchResultPage";
 import LoginRedirectPage from "./pages/LoginRedirectPage";
 import ProtectRoute from "./lib/auth/ProtectRoute";
+import { useEffect } from "react";
+import { usePageStore } from "./stores/pageStore";
 
 const LayoutWithHeader = () => {
   return (
@@ -26,72 +28,86 @@ const LayoutWithHeader = () => {
   );
 };
 
+const RouteChangeTracker = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    // console.log(location)
+    usePageStore.getState().resetPageInfo();
+  }, [location]);
+
+  return null;
+};
+
+
 function App() {
   return (
     <>
       <CssBaseline />
-      <Routes>
-        <Route element={<LayoutWithHeader />}>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/search" element={<SearchResultPage />} />
-          <Route path="/transfer" element={<TransferPerformancePage />} />
-          <Route path="/transfer-performance" element={<TransferPage />} />
+      <RouteChangeTracker />
+        <Routes>
+          <Route element={<LayoutWithHeader />}>
+            <Route path="/" element={<MainPage />} />
+            <Route path="/search" element={<SearchResultPage />} />
+            <Route path="/transfer" element={<TransferPerformancePage />} />
+            <Route path="/transfer-performance" element={<TransferPage />} />
+            <Route
+              path="/performance/:performanceId"
+              element={<PerformanceInfoPage />}
+            />
+          </Route>
           <Route
-            path="/performance/:performanceId"
-            element={<PerformanceInfoPage />}
+            path="/booking"
+            element={
+              <ProtectRoute>
+                <BookingPage />
+              </ProtectRoute>
+            }
           />
-        </Route>
-        <Route
-          path="/booking"
-          element={
-            <ProtectRoute>
-              <BookingPage />
-            </ProtectRoute>
-          }
-        />
-        <Route
-          path="/payment"
-          element={
-            <ProtectRoute>
-              <PaymentPage />
-            </ProtectRoute>
-          }
-        />
-        <Route
-          path="/success"
-          element={
-            <ProtectRoute>
-              <PaymentSuccessPage />
-            </ProtectRoute>
-          }
-        />
-        <Route
-          path="/fail"
-          element={
-            <ProtectRoute>
-              <FailPage />
-            </ProtectRoute>
-          }
-        />
-        <Route
-          path="/mypage/*"
-          element={
-            <ProtectRoute>
-              <MypageLayout />
-            </ProtectRoute>
-          }
-        />
-        <Route path="/login" element={<LoginPage />} />
-        <Route
-          path="/logout"
-          element={
-            <ProtectRoute>
-              <LogoutPage />
-            </ProtectRoute>
-          }
-        />
-        <Route path="/login/callback" element={<LoginRedirectPage />} />
-      </Routes>
+          <Route
+            path="/payment"
+            element={
+              <ProtectRoute>
+                <PaymentPage />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="/success"
+            element={
+              <ProtectRoute>
+                <PaymentSuccessPage />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="/fail"
+            element={
+              <ProtectRoute>
+                <FailPage />
+              </ProtectRoute>
+            }
+          />
+          <Route
+            path="/mypage/*"
+            element={
+              <ProtectRoute>
+                <MypageLayout />
+              </ProtectRoute>
+            }
+          />
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/logout"
+            element={
+              <ProtectRoute>
+                <LogoutPage />
+              </ProtectRoute>
+            }
+          />
+          <Route path="/login/callback" element={<LoginRedirectPage />} />
+        </Routes>
+
     </>
   );
 }
