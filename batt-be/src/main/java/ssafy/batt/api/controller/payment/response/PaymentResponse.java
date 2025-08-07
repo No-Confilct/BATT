@@ -1,6 +1,7 @@
 package ssafy.batt.api.controller.payment.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,5 +19,5 @@ public class PaymentResponse {
   private String status;
   
   @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime requestTime;
+  private Timestamp requestTime;
 }
