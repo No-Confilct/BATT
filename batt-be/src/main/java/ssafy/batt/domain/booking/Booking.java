@@ -2,6 +2,7 @@ package ssafy.batt.domain.booking;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static java.time.Instant.now;
 import static ssafy.batt.domain.booking.Status.CONFIRMED;
 
 import jakarta.persistence.Column;
@@ -14,7 +15,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
@@ -50,7 +51,7 @@ public class Booking extends BaseEntity {
 
   private String paymentKey;
 
-  private LocalDateTime cancelledDate;
+  private Instant cancelledDate;
 
   private Integer cancellationFee;
 
@@ -95,6 +96,6 @@ public class Booking extends BaseEntity {
 
   public void cancelBooking() {
     this.status = Status.CANCELLED;
-    this.cancelledDate = LocalDateTime.now();
+    this.cancelledDate = now();
   }
 }
