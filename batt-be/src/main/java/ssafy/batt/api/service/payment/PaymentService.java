@@ -1,5 +1,7 @@
 package ssafy.batt.api.service.payment;
 
+import static ssafy.batt.domain.payment.Method.TOSS;
+
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -114,7 +116,7 @@ public class PaymentService {
         booking,
         request.paymentKey(),
         request.amount(),
-        ssafy.batt.domain.payment.Method.TOSS
+        TOSS
     );
     payment.completePayment();
     return payment;
