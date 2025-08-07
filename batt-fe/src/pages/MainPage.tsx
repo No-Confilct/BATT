@@ -62,7 +62,7 @@ const MainPage = () => {
   // 로그아웃 처리를 먼저 수행
   useEffect(() => {
     if (logout === "O") {
-      localStorage.removeItem("logout");
+      setLogout("X");
       DeleteToken();
       setIsLogoutProcessed(true);
     } else {
