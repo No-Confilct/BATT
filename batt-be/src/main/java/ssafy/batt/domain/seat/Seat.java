@@ -66,5 +66,14 @@ public class Seat extends BaseEntity {
     this.status = Status.AVAILABLE;
   }
 
+  public String generateFormattingSeatNumber() {
+    return String.format("%d층 %s구역 %d열 %d번",
+        this.floor,
+        this.zone,
+        this.row,
+        this.number
+    );
+  }
+
 }
 
