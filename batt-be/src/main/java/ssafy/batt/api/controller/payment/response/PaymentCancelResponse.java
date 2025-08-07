@@ -1,18 +1,15 @@
 package ssafy.batt.api.controller.payment.response;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 
 @Getter
 public class PaymentCancelResponse {
 
     private Long bookingId;
-    
-    @JsonProperty("HTTP Status")
-    private String httpStatus;
+    private String message;
 
-    public PaymentCancelResponse(Long bookingId, String httpStatus) {
+    public PaymentCancelResponse(Long bookingId, String message) {
         this.bookingId = bookingId;
-        this.httpStatus = httpStatus;
+        this.message = message;
     }
 }
