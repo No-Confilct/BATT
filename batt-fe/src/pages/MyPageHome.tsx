@@ -11,7 +11,6 @@ import type { User } from "../types/User";
 import { fetchUserInfo } from "../lib/api/members";
 import { useAuthStore } from "../stores/authStore";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 const SettingsIcon = () => (
   <span>
@@ -35,7 +34,7 @@ const CoinIcon = () => (
 );
 
 const MyPageHome = () => {
-  const { memberId, clearAccessToken } = useAuthStore();
+  const { memberId } = useAuthStore();
   const navigate = useNavigate();
 
   const {

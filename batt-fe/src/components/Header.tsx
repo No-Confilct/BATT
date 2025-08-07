@@ -12,11 +12,11 @@ import {
 import { useNavigate, useLocation } from "react-router-dom";
 import React, { useState } from "react";
 import { Search } from "@mui/icons-material";
+import { DeleteToken } from "../lib/api/auth";
 import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
   const accessToken = useAuthStore((state) => state.accessToken);
-  const clearAccessToken = useAuthStore((state) => state.clearAccessToken);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -38,7 +38,7 @@ const Header = () => {
   };
 
   const handleLogout = () => {
-    clearAccessToken();
+    DeleteToken();
     navigate("/");
   };
 

@@ -8,7 +8,7 @@ import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { useAuthStore } from "../stores/authStore";
+import { DeleteToken } from "../lib/api/auth";
 
 const settings = {
   dots: true,
@@ -62,18 +62,28 @@ const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
-  const { clearAccessToken } = useAuthStore();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
   // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
   const pageLimit = 12;
+  const [logout, setLogout] = useState<string | null>(localStorage.getItem("logout") || "X");
+  const [isLogoutProcessed, setIsLogoutProcessed] = useState(false);
+
+  // 로그아웃 처리를 먼저 수행
   useEffect(() => {
-    const logout = localStorage.getItem("logout");
     if (logout === "O") {
       localStorage.removeItem("logout");
-      clearAccessToken();
+      DeleteToken();
+      setIsLogoutProcessed(true);
+    } else {
+      setIsLogoutProcessed(true);
     }
+  }, [logout]);
+
+  // 로그아웃 처리가 완료된 후에 공연 목록 불러오기
+  useEffect(() => {
+    if (!isLogoutProcessed) return; // 로그아웃 처리가 완료될 때까지 대기
 
     const fetchData = async () => {
       setIsLoading(true);
@@ -94,7 +104,7 @@ const MainPage = () => {
       }
     };
     fetchData();
-  }, [selectedStandard, page]);
+  }, [selectedStandard, page, isLogoutProcessed]);
 
   return (
     <Box
