@@ -11,6 +11,7 @@ import type { User } from "../types/User";
 import { fetchUserInfo } from "../lib/api/members";
 import { useAuthStore } from "../stores/authStore";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 const SettingsIcon = () => (
   <span>
@@ -73,7 +74,7 @@ const MyPageHome = () => {
   const providerName = isKakao ? "Kakao" : "Naver";
 
   const handleLogout = () => {
-    clearAccessToken();
+    localStorage.setItem("logout", "O");
     navigate("/");
   };
 

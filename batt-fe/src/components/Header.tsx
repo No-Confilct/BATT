@@ -114,7 +114,7 @@ const Header = () => {
             </Breadcrumbs>
           ) : (
             <Breadcrumbs>
-              <Link color="neutral" level="title-sm" href="/login">
+              <Link color="neutral" level="title-sm" onClick={() => localStorage.setItem("redirectPath", location.pathname)} href="/login">
                 로그인
               </Link>
             </Breadcrumbs>
