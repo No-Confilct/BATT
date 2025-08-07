@@ -22,22 +22,13 @@ public class SeatResponse {
   public static SeatResponse of(Seat seat, Status effectiveStatus, Long heldByUserId) {
     return new SeatResponse(
         seat.getId(),
-        generateFormattingSeatNumber(seat),
+        seat.generateFormattingSeatNumber(),
         seat.getGrade(),
         seat.getPrice(),
         seat.getX(),
         seat.getY(),
         effectiveStatus,
         heldByUserId
-    );
-  }
-
-  private static String generateFormattingSeatNumber(Seat seat) {
-    return String.format("%d층 %s구역 %d열 %d번",
-        seat.getFloor(),
-        seat.getZone(),
-        seat.getRow(),
-        seat.getNumber()
     );
   }
 
