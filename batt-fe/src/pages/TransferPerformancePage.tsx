@@ -45,9 +45,13 @@ const TransferPerformancePage = () => {
   return (
     <Box
       sx={{
-        margin: 0,
+        width: "100%",
+        maxWidth: "1440px",
+        mx: "auto",
+        p: 0,
         display: "flex",
         flexDirection: "column",
+        justifyContent: "center",
         alignItems: "center",
       }}
     >

@@ -15,7 +15,7 @@ const MainPerformanceList: React.FC<OwnProp> = ({ performances }) => {
         maxWidth: "1152px",
         display: "flex",
         flexDirection: "row",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         flexWrap: "wrap",
         gap: "37.3px",
         p: 0,
