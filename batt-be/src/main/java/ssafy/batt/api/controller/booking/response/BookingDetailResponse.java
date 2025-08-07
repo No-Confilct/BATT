@@ -1,4 +1,4 @@
-package ssafy.batt.api.service.booking.response;
+package ssafy.batt.api.controller.booking.response;
 
 import static lombok.AccessLevel.PRIVATE;
 
@@ -23,7 +23,7 @@ public class BookingDetailResponse {
   private String posterImageUrl;
   private String title;
   private String venueName;
-  private String bookingNumber;
+  private String orderId;
 
   @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
   private LocalDateTime bookingCreatedAt;
@@ -46,6 +46,7 @@ public class BookingDetailResponse {
   @AllArgsConstructor(access = PRIVATE)
   public static class SeatDetail {
 
+    private String bookingNumber;
     private Grade grade;
     private String number;
     private int price;
@@ -56,7 +57,7 @@ public class BookingDetailResponse {
         booking.getPerformanceSchedule().getPerformance().getPosterImageUrl(),
         booking.getPerformanceSchedule().getPerformance().getTitle(),
         booking.getPerformanceSchedule().getPerformance().getVenueName(),
-        booking.getBookingNumber(),
+        booking.getOrderId(),
         booking.getCreatedAt(),
         booking.getPerformanceSchedule().getPerformanceDate(),
         booking.getPerformanceSchedule().getPerformanceTime(),
@@ -68,6 +69,7 @@ public class BookingDetailResponse {
         booking.getSeatCount(),
         booking.getBookingSeats().stream()
             .map(seat -> new SeatDetail(
+                seat.getBookingNumber(),
                 seat.getSeat().getGrade(),
                 generateFormattingSeatNumber(seat),
                 seat.getPrice())

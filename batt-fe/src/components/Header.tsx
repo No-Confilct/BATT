@@ -7,12 +7,16 @@ import {
   IconButton,
   Breadcrumbs,
   Link,
+  Typography,
 } from "@mui/joy";
 import { useNavigate, useLocation } from "react-router-dom";
 import React, { useState } from "react";
 import { Search } from "@mui/icons-material";
+import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const clearAccessToken = useAuthStore((state) => state.clearAccessToken);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -22,13 +26,7 @@ const Header = () => {
 
   const [searchInput, setSearchInput] = useState<string>("");
 
-  // temp data
-  // const [isLoggedin, setIsLoggedin] = useState<boolean>(true);
-  const isLoggedin = true
-  // // const [isLoggedin, setIsLoggedin] = useState<boolean>(false)
-  // const [battPoint, setBattPoint] = useState<number>(9999);
-  const battPoint = 9999
-  // temp end
+  const battPoint = useAuthStore((state) => state.coin);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +35,11 @@ const Header = () => {
       setSearchInput("");
       navigate(`/search?query=${encodeURIComponent(keyword)}`);
     }
+  };
+
+  const handleLogout = () => {
+    clearAccessToken();
+    navigate("/");
   };
 
   return (
@@ -97,21 +100,21 @@ const Header = () => {
           </form>
         </Box>
         <Box>
-          {isLoggedin ? (
+          {accessToken ? (
             <Breadcrumbs separator="" sx={{ "--Breadcrumbs-gap": "10px" }}>
-              <Link sx={{ color: "#755345" }} level="title-sm">
+              <Typography sx={{ color: "#755345" }} level="title-sm">
                 {battPoint.toLocaleString("ko-KR")} BATT
-              </Link>
-              <Link color="neutral" level="title-sm">
+              </Typography>
+              <Link color="neutral" level="title-sm" href="/mypage">
                 마이 페이지
               </Link>
-              <Link color="neutral" level="title-sm">
+              <Link color="neutral" level="title-sm" onClick={handleLogout} style={{ cursor: 'pointer' }}>
                 로그아웃
               </Link>
             </Breadcrumbs>
           ) : (
             <Breadcrumbs>
-              <Link color="neutral" level="title-sm">
+              <Link color="neutral" level="title-sm" onClick={() => localStorage.setItem("redirectPath", location.pathname)} href="/login">
                 로그인
               </Link>
             </Breadcrumbs>

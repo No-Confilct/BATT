@@ -1,6 +1,7 @@
 package ssafy.batt.common.jwt;
 
 import static io.jsonwebtoken.io.Decoders.BASE64;
+import static java.lang.System.currentTimeMillis;
 import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 import static ssafy.batt.common.constant.ConstantUtil.BEARER_PREFIX;
 import static ssafy.batt.common.exception.auth.AuthErrorCode.TOKEN_EXPIRED;
@@ -91,5 +92,12 @@ public class JwtTokenValidator {
     } catch (IllegalArgumentException e) {
       throw new BattException(TOKEN_WRONG);
     }
+  }
+
+  public long calculateTokenRemainingTime(String token) {
+    Claims claims = parseClaims(token);
+    long expirationTime = claims.getExpiration().getTime();
+    long currentTime = currentTimeMillis();
+    return (expirationTime - currentTime) / 1_000;
   }
 }

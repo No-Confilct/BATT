@@ -1,12 +1,15 @@
 import React from "react";
 import type { TransferPerformance } from "../../types/Performance";
 import { Box, Typography, Button } from "@mui/joy";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
   performanceInfo: TransferPerformance;
 }
 
 const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
+  const navigate = useNavigate();
+
   const performanceStartDate = new Date(performanceInfo.performanceStartDate);
   const performanceEndDate = new Date(performanceInfo.performanceEndDate);
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -17,6 +20,10 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
     formattedStartDate === formattedEndDate
       ? formattedStartDate
       : `${formattedStartDate} - ${formattedEndDate}`;
+
+  const handleClick = () => {
+    navigate(`/transfer-performance/${performanceInfo.id}`);
+  };
 
   return (
     <Box
@@ -44,7 +51,10 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
           },
         }}
       >
-        <img src={"/assets/poster.png"} alt={performanceInfo.title} />
+        <img
+          src={performanceInfo.posterImageUrl}
+          alt={`${performanceInfo.title} 포스터`}
+        />
       </Box>
       <Box
         sx={{
@@ -92,6 +102,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
           bgcolor: "#4A4A8C",
         }}
         variant="solid"
+        onClick={handleClick}
       >
         양도 티켓{" "}
         <span style={{ color: "#FFC300", margin: "0 4px" }}>

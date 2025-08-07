@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/MyInfoBox.module.css";
 import modalStyles from "../common/Modal.module.css";
 import naverIcon from "@/assets/images/naver.png";
@@ -8,9 +8,11 @@ import kakaoIcon from "@/assets/images/kakao.png";
 import type { User } from "../../types/User";
 import { fetchUserInfo, withdrawMember } from "../../lib/api/members";
 import Modal from "../common/Modal";
+import { useAuthStore } from "../../stores/authStore";
 
 const MyInfoBox: React.FC = () => {
-  const memberId = 15;
+  const { memberId, clearAccessToken } = useAuthStore();
+  const queryClient = useQueryClient();
 
   const {
     data: userInfo,
@@ -19,7 +21,11 @@ const MyInfoBox: React.FC = () => {
     error,
   } = useQuery<User, Error>({
     queryKey: ["userInfo", memberId],
-    queryFn: () => fetchUserInfo(memberId),
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(memberId);
+    },
+    enabled: !!memberId,
   });
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
@@ -28,10 +34,12 @@ const MyInfoBox: React.FC = () => {
 
   const withdrawMutation = useMutation({
     mutationFn: () => {
-      if (!userInfo) throw new Error("사용자 정보가 없습니다.");
-      return withdrawMember(userInfo.id);
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return withdrawMember(memberId);
     },
     onSuccess: () => {
+      clearAccessToken();
+      queryClient.invalidateQueries({ queryKey: ["userInfo"] });
       setIsConfirmModalOpen(false);
       setIsCompleteModalOpen(true);
       setTimeout(() => {
@@ -57,13 +65,13 @@ const MyInfoBox: React.FC = () => {
   }
 
   const providerDetails = {
-    naver: { icon: naverIcon, name: "NAVER" },
-    kakao: { icon: kakaoIcon, name: "KAKAO" },
+    NAVER: { icon: naverIcon, name: "NAVER" },
+    KAKAO: { icon: kakaoIcon, name: "KAKAO" },
   };
 
   const currentProvider =
-    providerDetails[userInfo.provider as keyof typeof providerDetails] ||
-    providerDetails.naver;
+    providerDetails[userInfo.providerType as keyof typeof providerDetails] ||
+    providerDetails.NAVER;
 
   const handleWithdrawClick = () => {
     setIsConfirmModalOpen(true);
@@ -104,7 +112,6 @@ const MyInfoBox: React.FC = () => {
           <span className={styles.value}>{userInfo.sex}</span>
         </div>
         <div className={styles.actions}>
-          <button className={styles.verifyButton}>본인인증 하기</button>
           <button onClick={handleWithdrawClick} className={styles.withdrawLink}>
             BATT 탈퇴
           </button>

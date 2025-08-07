@@ -3,12 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import styles from "@styles/MyCoinBox.module.css";
 import type { CoinPage } from "../../types/CoinPage";
 import { fetchCoins } from "../../lib/api/coins";
+import { useAuthStore } from "../../stores/authStore";
 
 const ITEMS_PER_PAGE = 10;
 
 const MyCoinBox = () => {
   const [page, setPage] = useState(0);
-  const memberId = 1;
+  const { memberId } = useAuthStore();
 
   const {
     data: coinData,
@@ -17,7 +18,11 @@ const MyCoinBox = () => {
     error,
   } = useQuery<CoinPage, Error>({
     queryKey: ["coins", memberId, page],
-    queryFn: () => fetchCoins({ memberId, page, size: ITEMS_PER_PAGE }),
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchCoins({ memberId, page, size: ITEMS_PER_PAGE });
+    },
+    enabled: !!memberId,
     placeholderData: (previousData) => previousData,
   });
 
@@ -47,7 +52,17 @@ const MyCoinBox = () => {
   if (isError) return <div>에러: {error.message}</div>;
   if (!coinData) return <div>코인 내역을 불러올 수 없습니다.</div>;
 
-  const reversedCoins = [...coinData.coins].reverse();
+  // 코인 내역이 비어있는 경우
+  if (coinData.coins.length === 0) {
+    return (
+      <div className={styles.box}>
+        <div className={styles.emptyState}>
+          <p>아직 코인 내역이 없습니다!</p>
+          <p>공연 예매나 활동으로 코인을 적립해보세요 💰</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.box}>
@@ -63,7 +78,7 @@ const MyCoinBox = () => {
           </tr>
         </thead>
         <tbody>
-          {reversedCoins.map((item, index) => {
+          {coinData.coins.map((item, index) => {
             const isEarned = item.status === "EARNED";
             const amount = isEarned ? item.amount : Math.abs(item.amount);
             return (
@@ -83,7 +98,12 @@ const MyCoinBox = () => {
                 <td className={isEarned ? styles.plus : styles.minus}>
                   {isEarned ? "+" : "−"} {amount.toLocaleString()} C
                 </td>
-                <td>{item.remainingCoin.toLocaleString()} C</td>
+                <td>
+                  {item.remainingCoin !== null &&
+                  item.remainingCoin !== undefined
+                    ? `${item.remainingCoin.toLocaleString()} C`
+                    : "-"}
+                </td>
               </tr>
             );
           })}
