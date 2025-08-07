@@ -1,10 +1,10 @@
 package ssafy.batt.api.service.booking.request;
 
-import java.time.LocalDateTime;
-import ssafy.batt.api.controller.booking.request.BookingTransferCreateRequest;
+import java.time.Instant;
+import ssafy.batt.api.controller.transfer.request.BookingTransferCreateRequest;
 
 public record BookingTransferCreateServiceRequest(
-    LocalDateTime transferEndDateTime
+    Instant transferEndDateTime
 ) {
 
   public static BookingTransferCreateServiceRequest from(BookingTransferCreateRequest request) {
