@@ -6,9 +6,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.payment.request.PaymentCancelRequest;
-import ssafy.batt.api.service.payment.request.PaymentSuccessServiceRequest;
+import ssafy.batt.api.controller.payment.request.PaymentSuccessRequest;
 import ssafy.batt.api.controller.payment.response.PaymentCancelResponse;
-import ssafy.batt.api.service.payment.response.PaymentSuccessServiceResponse;
+import ssafy.batt.api.controller.payment.response.PaymentSuccessResponse;
 import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booingSeat.BookingSeatRepository;
 import ssafy.batt.domain.booking.Booking;
@@ -38,7 +38,7 @@ public class PaymentService {
 
 
   @Transactional
-  public PaymentSuccessServiceResponse processPaymentSuccess(PaymentSuccessServiceRequest request) {
+  public PaymentSuccessResponse processPaymentSuccess(PaymentSuccessRequest request) {
 
     java.util.Optional<Payment> existingPayment = paymentRepository.findByPaymentKey(request.paymentKey());
     if (existingPayment.isPresent()) {
@@ -49,7 +49,7 @@ public class PaymentService {
           .map(BookingSeat::getBookingNumber)
           .toList();
       
-      return new PaymentSuccessServiceResponse(
+      return new PaymentSuccessResponse(
           existingBooking.getOrderId(),
           existingBookingNumbers,
           "COMPLETED"
@@ -88,14 +88,14 @@ public class PaymentService {
     
     log.info("결제 성공 처리 완료 - orderId: {}, bookingNumbers: {}", request.orderId(), bookingNumbers);
     
-    return new PaymentSuccessServiceResponse(
+    return new PaymentSuccessResponse(
         request.orderId(),
         bookingNumbers,
         "COMPLETED"
     );
   }
   
-  private Booking createBooking(PaymentSuccessServiceRequest request, Member member, PerformanceSchedule performanceSchedule) {
+  private Booking createBooking(PaymentSuccessRequest request, Member member, PerformanceSchedule performanceSchedule) {
     Booking booking = new Booking(
         request.orderId(),
         request.seatCount(),
@@ -109,7 +109,7 @@ public class PaymentService {
     return booking;
   }
   
-  private Payment createPayment(PaymentSuccessServiceRequest request, Booking booking) {
+  private Payment createPayment(PaymentSuccessRequest request, Booking booking) {
     Payment payment = new Payment(
         booking,
         request.paymentKey(),
