@@ -8,6 +8,7 @@ import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useAuthStore } from "../stores/authStore";
 
 const settings = {
   dots: true,
@@ -51,11 +52,18 @@ const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
+  const { clearAccessToken } = useAuthStore();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
 
   useEffect(() => {
+    const logout = localStorage.getItem("logout");
+    if (logout === "O") {
+      localStorage.removeItem("logout");
+      clearAccessToken();
+    }
+
     const fetchData = async () => {
       setIsLoading(true);
       try {

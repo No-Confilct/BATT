@@ -15,7 +15,7 @@ interface BookingDetailBoxProps {
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
-  const { user } = useAuthStore();
+  const { memberId } = useAuthStore();
 
   const {
     data: booking,
@@ -23,18 +23,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     isError,
     error,
   } = useQuery<BookingDetail, Error>({
-    queryKey: ["bookingDetail", user?.id, bookingId],
+    queryKey: ["bookingDetail", memberId, bookingId],
     queryFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return fetchBookingDetail({ memberId: user.id, bookingId });
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchBookingDetail({ memberId, bookingId });
     },
-    enabled: !!user,
+    enabled: !!memberId,
   });
 
   const createReviewMutation = useMutation({
     mutationFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return createReview(user.id, bookingId, {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return createReview(memberId, bookingId, {
         rating: rating,
         content: reviewContent,
       });
