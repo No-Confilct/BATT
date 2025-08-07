@@ -38,4 +38,16 @@ public class Refund extends BaseEntity {
   @Enumerated(STRING)
   private Status status = PENDING;
 
+  protected Refund() {}
+
+  public Refund(Payment payment, Integer refundAmount, Integer cancellationFee, String reason) {
+    this.payment = payment;
+    this.refundAmount = refundAmount;
+    this.cancellationFee = cancellationFee;
+    this.reason = reason;
+  }
+
+  public void completeRefund() {
+    this.status = Status.COMPLETED;
+  }
 }

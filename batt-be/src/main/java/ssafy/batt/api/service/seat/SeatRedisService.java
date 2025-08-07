@@ -13,7 +13,7 @@ public class SeatRedisService {
   private final RedisTemplate<String, Object> redisTemplate;
   
   private static final String SEAT_HOLD_PREFIX = "seat:hold:";
-  private static final Duration HOLD_DURATION = Duration.ofMinutes(10);
+  private static final Duration HOLD_DURATION = Duration.ofMinutes(1);
 
   public boolean holdSeat(Long seatId, Long userId) {
     String key = SEAT_HOLD_PREFIX + seatId;

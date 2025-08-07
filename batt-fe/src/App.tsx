@@ -41,11 +41,46 @@ function App() {
             element={<PerformanceInfoPage />}
           />
         </Route>
-        <Route path="/booking" element={<BookingPage />} />
-        <Route path="/payment" element={<PaymentPage />} />
-        <Route path="/success" element={<PaymentSuccessPage />} />
-        <Route path="/fail" element={<FailPage />} />
-        <Route path="/mypage/*" element={<MypageLayout />} />
+        <Route
+          path="/booking"
+          element={
+            <ProtectRoute>
+              <BookingPage />
+            </ProtectRoute>
+          }
+        />
+        <Route
+          path="/payment"
+          element={
+            <ProtectRoute>
+              <PaymentPage />
+            </ProtectRoute>
+          }
+        />
+        <Route
+          path="/success"
+          element={
+            <ProtectRoute>
+              <PaymentSuccessPage />
+            </ProtectRoute>
+          }
+        />
+        <Route
+          path="/fail"
+          element={
+            <ProtectRoute>
+              <FailPage />
+            </ProtectRoute>
+          }
+        />
+        <Route
+          path="/mypage/*"
+          element={
+            <ProtectRoute>
+              <MypageLayout />
+            </ProtectRoute>
+          }
+        />
         <Route path="/login" element={<LoginPage />} />
         <Route
           path="/logout"

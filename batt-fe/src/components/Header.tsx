@@ -12,6 +12,7 @@ import {
 import { useNavigate, useLocation } from "react-router-dom";
 import React, { useState } from "react";
 import { Search } from "@mui/icons-material";
+import { DeleteToken } from "../lib/api/auth";
 import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
@@ -25,9 +26,7 @@ const Header = () => {
 
   const [searchInput, setSearchInput] = useState<string>("");
 
-  // temp data
-  const battPoint = 9999;
-  // temp end
+  const battPoint = useAuthStore((state) => state.coin);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,6 +35,11 @@ const Header = () => {
       setSearchInput("");
       navigate(`/search?query=${encodeURIComponent(keyword)}`);
     }
+  };
+
+  const handleLogout = () => {
+    DeleteToken();
+    navigate("/");
   };
 
   return (
@@ -104,13 +108,13 @@ const Header = () => {
               <Link color="neutral" level="title-sm" href="/mypage">
                 마이 페이지
               </Link>
-              <Link color="neutral" level="title-sm" href="/logout">
+              <Link color="neutral" level="title-sm" onClick={handleLogout} style={{ cursor: 'pointer' }}>
                 로그아웃
               </Link>
             </Breadcrumbs>
           ) : (
             <Breadcrumbs>
-              <Link color="neutral" level="title-sm" href="/login">
+              <Link color="neutral" level="title-sm" onClick={() => localStorage.setItem("redirectPath", location.pathname)} href="/login">
                 로그인
               </Link>
             </Breadcrumbs>
