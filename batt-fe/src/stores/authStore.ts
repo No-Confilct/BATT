@@ -1,12 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { User } from "../types/User";
 
 interface AuthState {
   accessToken: string;
-  user: User | null;
+  memberId: number;
+  coin:number;
   setAccessToken: (token: string) => void;
-  setUser: (user: User) => void;
+  setMemberId: (memberId: number) => void;
+  setCoin: (coin: number) => void;
   clearAccessToken: () => void;
 }
 
@@ -14,21 +15,15 @@ export const useAuthStore = create(
   persist<AuthState>(
     (set) => ({
       accessToken: "",
-      user: {
-        id: 1,
-        name: "임시 사용자",
-        sex: "UNKNOWN",
-        birth: "2000-01-01",
-        phoneNumber: "010-0000-0000",
-        email: "temp-user@example.com",
-        providerType: "KAKAO",
-      },
+      memberId: 0,
+      coin: 0,
       setAccessToken: (token) => set({ accessToken: token }),
-      setUser: (user) => set({ user }),
-      clearAccessToken: () => set({ accessToken: "", user: null }),
+      setMemberId: (memberId) => set({ memberId }),
+      setCoin: (coin) => set({ coin }),
+      clearAccessToken: () => set({ accessToken: "", memberId: 0, coin: 0 }),
     }),
     {
-      name: "auth-storage-v2", // 로컬 스토리지 키 이름 변경
+      name: "auth-storage",
     },
   ),
 );

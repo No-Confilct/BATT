@@ -9,7 +9,7 @@ import { useAuthStore } from "../../stores/authStore";
 const MyBookingBox: React.FC = () => {
   const [page, setPage] = useState(0);
   const navigate = useNavigate();
-  const { user } = useAuthStore();
+  const { memberId } = useAuthStore();
   const pageSize = 10;
 
   const {
@@ -18,12 +18,12 @@ const MyBookingBox: React.FC = () => {
     isError,
     error,
   } = useQuery<BookingListPage, Error>({
-    queryKey: ["bookings", user?.id, page],
+    queryKey: ["bookings", memberId, page],
     queryFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return fetchBookings({ memberId: user.id, page, size: pageSize });
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchBookings({ memberId, page, size: pageSize });
     },
-    enabled: !!user,
+    enabled: !!memberId,
     placeholderData: (previousData) => previousData,
   });
 
@@ -51,6 +51,18 @@ const MyBookingBox: React.FC = () => {
   if (isLoading) return <div>로딩 중...</div>;
   if (isError) return <div>에러: {error.message}</div>;
   if (!bookingData) return <div>예매 내역을 불러올 수 없습니다.</div>;
+
+  // 예매 내역이 비어있는 경우
+  if (bookingData.bookings.length === 0) {
+    return (
+      <div className={styles.box}>
+        <div className={styles.emptyState}>
+          <p>아직 예매 내역이 없습니다!</p>
+          <p>첫 공연을 예매해보세요 🎭</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.box}>

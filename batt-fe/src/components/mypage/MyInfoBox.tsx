@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/MyInfoBox.module.css";
@@ -11,7 +11,7 @@ import Modal from "../common/Modal";
 import { useAuthStore } from "../../stores/authStore";
 
 const MyInfoBox: React.FC = () => {
-  const { user, setUser, clearAccessToken } = useAuthStore();
+  const { memberId, clearAccessToken } = useAuthStore();
   const queryClient = useQueryClient();
 
   const {
@@ -19,21 +19,14 @@ const MyInfoBox: React.FC = () => {
     isLoading,
     isError,
     error,
-    isSuccess,
   } = useQuery<User, Error>({
-    queryKey: ["userInfo", user?.id],
+    queryKey: ["userInfo", memberId],
     queryFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return fetchUserInfo(user.id);
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(memberId);
     },
-    enabled: !!user,
+    enabled: !!memberId,
   });
-
-  useEffect(() => {
-    if (isSuccess && userInfo) {
-      setUser(userInfo);
-    }
-  }, [isSuccess, userInfo, setUser]);
 
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCompleteModalOpen, setIsCompleteModalOpen] = useState(false);
@@ -41,8 +34,8 @@ const MyInfoBox: React.FC = () => {
 
   const withdrawMutation = useMutation({
     mutationFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return withdrawMember(user.id);
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return withdrawMember(memberId);
     },
     onSuccess: () => {
       clearAccessToken();
@@ -67,9 +60,7 @@ const MyInfoBox: React.FC = () => {
     return <div className={styles.box}>에러: {error?.message}</div>;
   }
 
-  const currentUser = userInfo || user;
-
-  if (!currentUser) {
+  if (!userInfo) {
     return <div className={styles.box}>사용자 정보를 불러올 수 없습니다.</div>;
   }
 
@@ -79,7 +70,7 @@ const MyInfoBox: React.FC = () => {
   };
 
   const currentProvider =
-    providerDetails[currentUser.providerType as keyof typeof providerDetails] ||
+    providerDetails[userInfo.providerType as keyof typeof providerDetails] ||
     providerDetails.NAVER;
 
   const handleWithdrawClick = () => {
@@ -99,7 +90,7 @@ const MyInfoBox: React.FC = () => {
       <div className={styles.detailsSection}>
         <div className={styles.infoGrid}>
           <span className={styles.label}>이름</span>
-          <span className={styles.value}>{currentUser.name}</span>
+          <span className={styles.value}>{userInfo.name}</span>
 
           <span className={styles.label}>이메일</span>
           <span className={styles.value}>
@@ -108,17 +99,17 @@ const MyInfoBox: React.FC = () => {
               alt={currentProvider.name}
               className={styles.providerIcon}
             />
-            {currentUser.email}
+            {userInfo.email}
           </span>
 
           <span className={styles.label}>연락처</span>
-          <span className={styles.value}>{currentUser.phoneNumber}</span>
+          <span className={styles.value}>{userInfo.phoneNumber}</span>
 
           <span className={styles.label}>생일</span>
-          <span className={styles.value}>{currentUser.birth}</span>
+          <span className={styles.value}>{userInfo.birth}</span>
 
           <span className={styles.label}>성별</span>
-          <span className={styles.value}>{currentUser.sex}</span>
+          <span className={styles.value}>{userInfo.sex}</span>
         </div>
         <div className={styles.actions}>
           <button onClick={handleWithdrawClick} className={styles.withdrawLink}>

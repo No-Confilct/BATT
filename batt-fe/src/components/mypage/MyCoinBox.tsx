@@ -9,7 +9,7 @@ const ITEMS_PER_PAGE = 10;
 
 const MyCoinBox = () => {
   const [page, setPage] = useState(0);
-  const { user } = useAuthStore();
+  const { memberId } = useAuthStore();
 
   const {
     data: coinData,
@@ -17,12 +17,12 @@ const MyCoinBox = () => {
     isError,
     error,
   } = useQuery<CoinPage, Error>({
-    queryKey: ["coins", user?.id, page],
+    queryKey: ["coins", memberId, page],
     queryFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return fetchCoins({ memberId: user.id, page, size: ITEMS_PER_PAGE });
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchCoins({ memberId, page, size: ITEMS_PER_PAGE });
     },
-    enabled: !!user,
+    enabled: !!memberId,
     placeholderData: (previousData) => previousData,
   });
 
@@ -51,6 +51,18 @@ const MyCoinBox = () => {
   if (isLoading) return <div>로딩 중...</div>;
   if (isError) return <div>에러: {error.message}</div>;
   if (!coinData) return <div>코인 내역을 불러올 수 없습니다.</div>;
+
+  // 코인 내역이 비어있는 경우
+  if (coinData.coins.length === 0) {
+    return (
+      <div className={styles.box}>
+        <div className={styles.emptyState}>
+          <p>아직 코인 내역이 없습니다!</p>
+          <p>공연 예매나 활동으로 코인을 적립해보세요 💰</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.box}>

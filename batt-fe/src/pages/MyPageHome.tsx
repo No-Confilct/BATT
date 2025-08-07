@@ -10,6 +10,8 @@ import { useQuery } from "@tanstack/react-query";
 import type { User } from "../types/User";
 import { fetchUserInfo } from "../lib/api/members";
 import { useAuthStore } from "../stores/authStore";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 const SettingsIcon = () => (
   <span>
@@ -33,19 +35,20 @@ const CoinIcon = () => (
 );
 
 const MyPageHome = () => {
-  const { user } = useAuthStore();
+  const { memberId, clearAccessToken } = useAuthStore();
+  const navigate = useNavigate();
 
   const {
     data: userInfo,
     isLoading,
     isError,
   } = useQuery<User, Error>({
-    queryKey: ["userInfo", user?.id],
+    queryKey: ["userInfo", memberId],
     queryFn: () => {
-      if (!user) throw new Error("사용자 정보가 없습니다.");
-      return fetchUserInfo(user.id);
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(memberId);
     },
-    enabled: !!user,
+    enabled: !!memberId,
   });
 
   if (isLoading) {
@@ -54,11 +57,11 @@ const MyPageHome = () => {
 
   if (isError || !userInfo) {
     return (
-      <div className={styles.container}>사용자 정보를 불러올 수 없습니다.</div>
+      <div className={styles.container}>사용자 정보를 불러올 수 없습니다ㅜㅜ.</div>
     );
   }
 
-  const currentUser = userInfo || user;
+  const currentUser = userInfo || memberId;
 
   if (!currentUser) {
     return (
@@ -69,6 +72,11 @@ const MyPageHome = () => {
   const isKakao = currentUser.providerType === "KAKAO";
   const providerIcon = isKakao ? kakao : naver;
   const providerName = isKakao ? "Kakao" : "Naver";
+
+  const handleLogout = () => {
+    localStorage.setItem("logout", "O");
+    navigate("/");
+  };
 
   return (
     <div className={styles.container}>
@@ -90,9 +98,9 @@ const MyPageHome = () => {
                 <span className={styles.email}>{currentUser.email}</span>
               </div>
             </div>
-            <a href="/logout" className={styles.logoutLink}>
+            <button onClick={handleLogout} className={styles.logoutButton}>
               로그아웃
-            </a>
+            </button>
           </div>
         </MypageBox>
 
