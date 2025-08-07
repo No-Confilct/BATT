@@ -43,6 +43,7 @@ const images: imageInfo[] = [
     title: "pointAdv",
     src: "/mainCarousel/pointAdv.png",
     alt: "바티 포인트 홍보",
+
   },
 ];
 
@@ -68,7 +69,7 @@ const MainPage = () => {
       setIsLoading(true);
       try {
         const response = await apiClent.get(
-          `/api/v1/performances?sort=${selectedStandard}&page=${page - 1}&limit=${pageLimit}`,
+          `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
