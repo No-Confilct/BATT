@@ -22,7 +22,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
       : `${formattedStartDate} - ${formattedEndDate}`;
 
   const handleClick = () => {
-    navigate(`/transfer-performance/${performanceInfo.id}`);
+    navigate(`/transfer-performance/${performanceInfo.performanceId}`);
   };
 
   return (
