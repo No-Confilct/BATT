@@ -71,18 +71,10 @@ public class BookingDetailResponse {
             .map(seat -> new SeatDetail(
                 seat.getBookingNumber(),
                 seat.getSeat().getGrade(),
-                generateFormattingSeatNumber(seat),
+                seat.getSeat().generateFormattingSeatNumber(),
                 seat.getPrice())
             ).toList()
     );
   }
 
-  private static String generateFormattingSeatNumber(BookingSeat bookingSeat) {
-    return String.format("%d층 %s구역 %d열 %d번",
-        bookingSeat.getSeat().getFloor(),
-        bookingSeat.getSeat().getZone(),
-        bookingSeat.getSeat().getRow(),
-        bookingSeat.getSeat().getNumber()
-    );
-  }
 }
