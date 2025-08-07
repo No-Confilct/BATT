@@ -3,7 +3,6 @@ spring:
   application:
     name: batt
   
-  # Docker 환경용 설정
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -25,6 +24,60 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+  # OAuth2 설정 (application-local.yml과 동일 구조)
+  security:
+    oauth2:
+      client:
+        provider:
+          kakao:
+            authorization-uri: ${OAUTH2.KAKAO.AUTHORIZATION-URL}
+            token-uri: ${OAUTH2.KAKAO.TOKEN-URL}
+            user-info-uri: ${OAUTH2.KAKAO.USER-INFO-URI}
+            jwk-set-uri: ${OAUTH2.KAKAO.OIDC-JWK-SET-URI}
+            user-name-attribute: sub
+          naver:
+            authorization-uri: ${OAUTH2.NAVER.AUTHORIZATION-URL}
+            token-uri: ${OAUTH2.NAVER.TOKEN-URL}
+            user-info-uri: ${OAUTH2.NAVER.USER-INFO-URI}
+            user-name-attribute: response
+        registration:
+          kakao:
+            authorization-grant-type: ${OAUTH2.KAKAO.GRANT-TYPE}
+            redirect-uri: ${OAUTH2.KAKAO.LOGIN-REDIRECT-URI}
+            client-name: Kakao
+            client-authentication-method: client_secret_post
+            client-id: ${OAUTH2.KAKAO.CLIENT-ID}
+            client-secret: ${OAUTH2.KAKAO.CLIENT-SECRET-KEY}
+            scope:
+              - openid
+              - name
+              - gender
+              - birthday
+              - birthyear
+              - phone_number
+              - account_email
+          naver:
+            authorization-grant-type: ${OAUTH2.NAVER.GRANT-TYPE}
+            redirect-uri: ${OAUTH2.NAVER.LOGIN-REDIRECT-URI}
+            client-name: Naver
+            client-authentication-method: client_secret_post
+            client-id: ${OAUTH2.NAVER.CLIENT-ID}
+            client-secret: ${OAUTH2.NAVER.CLIENT-SECRET-KEY}
+            scope:
+              - name
+              - gender
+              - birthday
+              - birthyear
+              - mobile
+              - email
+
+jwt:
+  secret: ${JWT.SECRET}
+
+host:
+  backend: ${HOST.DOCKER.BACKEND_HOST}
+  frontend: ${HOST.DOCKER.FRONTEND_HOST}
+
 # 헬스체크용 actuator
 management:
   endpoints:
@@ -41,7 +94,7 @@ logging:
     root: INFO
     org.hibernate.SQL: WARN
 
-# logback-spring.xml용 설정만 추가 (패턴 제외!)
+# logback-spring.xml용 설정만 추가 (패턴 제외)
 log:
   config:
     path: ./batt-be/logs

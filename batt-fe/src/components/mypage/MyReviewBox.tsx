@@ -4,10 +4,11 @@ import styles from "../../styles/MyReviewBox.module.css";
 import type { ReviewPage } from "../../types/ReviewPage";
 import { fetchReviews } from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
+import { useAuthStore } from "../../stores/authStore";
 
 const MyReviewBox: React.FC = () => {
   const [page, setPage] = useState(0);
-  const memberId = 1;
+  const { memberId } = useAuthStore();
   const pageSize = 5;
 
   const {
@@ -17,7 +18,11 @@ const MyReviewBox: React.FC = () => {
     error,
   } = useQuery<ReviewPage, Error>({
     queryKey: ["reviews", memberId, page],
-    queryFn: () => fetchReviews({ memberId, page, size: pageSize }),
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchReviews({ memberId, page, size: pageSize });
+    },
+    enabled: !!memberId,
     placeholderData: (previousData) => previousData,
   });
 
@@ -41,6 +46,18 @@ const MyReviewBox: React.FC = () => {
   if (isLoading) return <div>로딩 중...</div>;
   if (isError) return <div>에러: {error.message}</div>;
   if (!reviewData) return <div>리뷰 데이터를 불러올 수 없습니다.</div>;
+
+  // 리뷰 내역이 비어있는 경우
+  if (reviewData.reviews.length === 0) {
+    return (
+      <div className={styles.box}>
+        <div className={styles.emptyState}>
+          <p>아직 리뷰 내역이 없습니다!</p>
+          <p>공연 관람 후 첫 리뷰를 작성해보세요 ⭐</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.box}>

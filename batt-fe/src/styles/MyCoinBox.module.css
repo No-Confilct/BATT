@@ -107,3 +107,21 @@
 .error {
   color: #f03e3e;
 }
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #868e96;
+}
+
+.emptyState p:first-child {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.emptyState p:last-child {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
