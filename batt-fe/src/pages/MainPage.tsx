@@ -27,35 +27,13 @@ type imageInfo = {
 const images: imageInfo[] = [
   {
     id: 1,
-    title: "disney",
-    src: "/mainCarousel/disney.gif",
-    alt: "메인 배너 디즈니",
-  },
-  {
-    id: 2,
-    title: "mammamia",
-    src: "/mainCarousel/mammamia.gif",
-    alt: "메인 배너 맘마미아",
-  },
-  {
-    id: 3,
-    title: "phantom",
-    src: "/mainCarousel/phantom.gif",
-    alt: "메인 배너 팬텀",
-  },
-  {
-    id: 4,
-    title: "summerswag",
-    src: "/mainCarousel/summerswag.gif",
-    alt: "메인 배너 흠뻑쇼",
-  },
-  {
-    id: 5,
     title: "transferAdv",
     src: "/mainCarousel/advs.png",
     alt: "메인 배너 양도 홍보",
   },
 ];
+
+const pageLimit = 12;
 
 const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
@@ -64,8 +42,7 @@ const MainPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
-  // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
-  const pageLimit = 12;
+
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
@@ -73,7 +50,6 @@ const MainPage = () => {
         const response = await apiClent.get(
           `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
         );
-        console.log("공연 목록 불러오기 성공", response.data);
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
       } catch (error) {
