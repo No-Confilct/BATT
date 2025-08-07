@@ -35,8 +35,8 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
             performance.posterImageUrl,
             performance.title,
             performance.venueName,
-            performanceSchedule.performanceTime,
-            performanceSchedule.performanceDate,
+            performanceSchedule.performance.performanceStartDate,
+            performanceSchedule.performance.performanceEndDate,
             transfer.count()
         ))
         .from(transfer)
@@ -48,8 +48,8 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
             performance.posterImageUrl,
             performance.title,
             performance.venueName,
-            performanceSchedule.performanceTime,
-            performanceSchedule.performanceDate
+            performanceSchedule.performance.performanceStartDate,
+            performanceSchedule.performance.performanceEndDate
         )
         .orderBy(getOrderSpecifier(sortType))
         .offset(pageable.getOffset())
