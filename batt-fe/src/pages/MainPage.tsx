@@ -8,6 +8,7 @@ import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useAuthStore } from "../stores/authStore";
 
 const settings = {
   dots: true,
@@ -61,19 +62,29 @@ const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<Performance[]>([]);
+  const { clearAccessToken } = useAuthStore();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
   // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
   const pageLimit = 12;
   useEffect(() => {
+    const logout = localStorage.getItem("logout");
+    if (logout === "O") {
+      localStorage.removeItem("logout");
+      clearAccessToken();
+    }
+
     const fetchData = async () => {
       setIsLoading(true);
       try {
         const response = await apiClent.get(
           `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
         );
-        console.log("공연 목록 불러오기 성공", response.data);
+        console.log(
+          "공연 목록 불러오기 성공. 길이:",
+          response.data.performances.length,
+        );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
       } catch (error) {

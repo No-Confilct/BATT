@@ -6,6 +6,7 @@ import type { Seat } from "../../types/Seat";
 import { fetchBookingDetail } from "../../lib/api/bookings";
 import { createReview } from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
+import { useAuthStore } from "../../stores/authStore";
 
 interface BookingDetailBoxProps {
   bookingId: number;
@@ -14,7 +15,7 @@ interface BookingDetailBoxProps {
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
-  const memberId = 1;
+  const { memberId } = useAuthStore();
 
   const {
     data: booking,
@@ -23,15 +24,21 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     error,
   } = useQuery<BookingDetail, Error>({
     queryKey: ["bookingDetail", memberId, bookingId],
-    queryFn: () => fetchBookingDetail({ memberId, bookingId }),
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchBookingDetail({ memberId, bookingId });
+    },
+    enabled: !!memberId,
   });
 
   const createReviewMutation = useMutation({
-    mutationFn: () =>
-      createReview(memberId, bookingId, {
+    mutationFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return createReview(memberId, bookingId, {
         rating: rating,
         content: reviewContent,
-      }),
+      });
+    },
     onSuccess: () => {
       alert("리뷰가 작성되었습니다.");
       setReviewContent("");

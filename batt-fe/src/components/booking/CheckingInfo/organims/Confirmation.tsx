@@ -20,7 +20,7 @@ export default function Confirmation({ bookingInfo, handleNext }: Props) {
     phoneNumber: "",
     email: "aa@naver.com",
     sex: "M",
-    provider: "",
+    providerType: "",
   };
   const [userInfo, setUserInfo] = useState({
     user: sampleUser,

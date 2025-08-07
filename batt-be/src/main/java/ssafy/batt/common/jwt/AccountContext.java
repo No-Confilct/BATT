@@ -46,6 +46,8 @@ public class AccountContext implements UserDetails, OAuth2User, OidcUser {
         .oauth2Id(oAuth2User.getName())
         .attributes(oAuth2User.getAttributes())
         .socialUserInfo(socialUserInfo)
+        .email(socialUserInfo.getEmail())
+        .password(socialUserInfo.getEmail())
         .registrationId(registrationId)
         .roles(List.of(new SimpleGrantedAuthority(toAuthority(USER))))
         .build();

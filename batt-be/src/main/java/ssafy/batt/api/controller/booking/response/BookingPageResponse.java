@@ -1,13 +1,17 @@
-package ssafy.batt.api.service.booking.response;
+package ssafy.batt.api.controller.booking.response;
 
+import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 import static lombok.AccessLevel.PRIVATE;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.data.domain.Page;
+import ssafy.batt.api.service.booking.response.BookingResponse;
 
 @Getter
+@JsonInclude(NON_NULL)
 @AllArgsConstructor(access = PRIVATE)
 public class BookingPageResponse {
 

@@ -20,7 +20,7 @@ public class CoinResponse {
 
   private TransactionType status;
 
-  private Long remainingCoin;
+  private Long remainCoin;
 
   @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
   private LocalDateTime logCreatedAt;
