@@ -146,7 +146,7 @@ public class PaymentService {
 
     log.info("결제 취소 처리 완료 - bookingId: {}", request.getBookingId());
 
-    return new PaymentCancelResponse(request.getBookingId(), "200 OK");
+    return new PaymentCancelResponse(request.getBookingId(), "결제가 성공적으로 취소되었습니다");
   }
 
 }
