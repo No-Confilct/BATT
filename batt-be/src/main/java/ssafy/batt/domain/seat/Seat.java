@@ -58,5 +58,13 @@ public class Seat extends BaseEntity {
   @OneToMany(mappedBy = "seat")
   private final List<BookingSeat> bookingSeats = new ArrayList<>();
 
+  public void reserve() {
+    this.status = Status.RESERVED;
+  }
+  
+  public void release() {
+    this.status = Status.AVAILABLE;
+  }
+
 }
 
