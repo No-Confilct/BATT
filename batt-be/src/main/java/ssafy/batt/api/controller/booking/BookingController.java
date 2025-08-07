@@ -1,7 +1,8 @@
 package ssafy.batt.api.controller.booking;
 
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Pageable;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,12 +16,12 @@ import ssafy.batt.api.controller.booking.request.BookingTransferCreateRequest;
 import ssafy.batt.api.controller.booking.response.SnowflakeResponse;
 import ssafy.batt.api.service.booking.BookingService;
 import ssafy.batt.api.service.booking.request.BookingTransferCreateServiceRequest;
-import ssafy.batt.api.service.booking.response.BookingDetailResponse;
-import ssafy.batt.api.service.booking.response.BookingPageResponse;
+import ssafy.batt.api.controller.booking.response.BookingDetailResponse;
 import ssafy.batt.common.jwt.JwtTokenValidator;
 import ssafy.batt.common.snowflake.Snowflake;
 import ssafy.batt.domain.member.Member;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/bookings")
@@ -31,13 +32,14 @@ public class BookingController {
   private final Snowflake snowflake;
 
   @GetMapping(params = "memberId")
-  public ResponseEntity<BookingPageResponse> getMyPageBookingInfo(
-      Pageable pageable,
+  public ResponseEntity<Object> getMyPageBookingInfo(
       Member member,
+      Optional<Integer> page,
+      Optional<Integer> size,
       @RequestParam Long memberId
   ) {
-    BookingPageResponse bookingPageResponse = bookingService.getMyPageBookingInfo(pageable, member, memberId);
-    return ResponseEntity.ok().body(bookingPageResponse);
+    Object myPageBookingResponse = bookingService.getMyPageBookingInfo(page, size, member, memberId);
+    return ResponseEntity.ok().body(myPageBookingResponse);
   }
 
   @GetMapping(params = {"memberId", "bookingId"})

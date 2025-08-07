@@ -2,6 +2,7 @@ package ssafy.batt.api.controller.review;
 
 import static org.springframework.http.HttpStatus.OK;
 
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -16,8 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.controller.review.request.ReviewCreateRequest;
 import ssafy.batt.api.controller.review.response.MemberReviewPageResponse;
 import ssafy.batt.api.controller.review.response.PerformanceReviewPageResponse;
+import ssafy.batt.api.controller.review.response.ReviewResponse;
 import ssafy.batt.api.service.review.ReviewService;
 import ssafy.batt.api.service.review.request.ReviewCreateServiceRequest;
+import ssafy.batt.domain.member.Member;
 
 @RestController
 @RequiredArgsConstructor
@@ -42,6 +45,16 @@ public class ReviewController {
     PerformanceReviewPageResponse performanceReviewPageResponse = reviewService
         .getPerformanceReviewsBy(performanceId, pageable);
     return ResponseEntity.status(OK).body(performanceReviewPageResponse);
+  }
+
+  @GetMapping(value = "/api/v1/reviews", params = {"memberId", "bookingId"})
+  public ResponseEntity<Map<String, ReviewResponse>> getReviewByMemberAndBooking(
+      @RequestParam("memberId") Long memberId,
+      @RequestParam("bookingId") Long bookingId,
+      Member member
+  ) {
+    ReviewResponse reviewResponse = reviewService.getReviewByMemberIdAndBookingId(member, memberId, bookingId);
+    return ResponseEntity.status(OK).body(Map.of("reviewInfo", reviewResponse));
   }
 
   @PostMapping("/api/v1/members/{memberId}/bookings/{bookingId}/reviews")

@@ -66,4 +66,24 @@ public class ReviewService {
         .mapToDouble(ReviewResponse::getRating)
         .average().orElse(0.0)));
   }
+
+  public ReviewResponse getReviewByMemberIdAndBookingId(Member member, Long memberId, Long bookingId) {
+
+    boolean hasReviewed = reviewRepository.existsByMemberIdAndBookingId(memberId, bookingId);
+
+    if (!hasReviewed) {
+      ReviewResponse reviewResponse = ReviewResponse.builder().build();
+      reviewResponse.updateReviewStatus(false);
+      return reviewResponse;
+    }
+
+    Review review = reviewRepository.findByMemberIdAndBookingId(memberId, bookingId)
+        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 리뷰입니다."));
+
+    return ReviewResponse.builder()
+        .reviewId(review.getId())
+        .content(review.getContent())
+        .rating(review.getRating())
+        .build();
+  }
 }

@@ -1,18 +1,20 @@
 package ssafy.batt.domain.booking;
 
+import static java.time.LocalDate.now;
 import static ssafy.batt.domain.booking.QBooking.booking;
-import static ssafy.batt.domain.member.QMember.member;
 import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import ssafy.batt.api.service.booking.response.BookingResponse;
 
+@Slf4j
 @RequiredArgsConstructor
 public class BookingRepositoryImpl implements BookingRepositoryCustom {
 
@@ -32,7 +34,9 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
         .fetch();
 
     List<BookingResponse> content = bookings.stream()
-        .map(this::convertToBookingResponse)
+        .map(booking -> BookingResponse.of(
+            booking, null, booking.getCreatedAt())
+        )
         .toList();
 
     Long countResult = queryFactory
@@ -45,21 +49,23 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
     return new PageImpl<>(content, pageable, total);
   }
 
-  private BookingResponse convertToBookingResponse(Booking booking) {
-    List<String> bookingNumbers = booking.getBookingSeats().stream()
-        .map(bookingSeat -> bookingSeat.getBookingNumber())
-        .toList();
+  @Override
+  public List<BookingResponse> getMyPageBookingsBy(Long memberId) {
+    List<Booking> bookings = queryFactory
+        .selectFrom(booking)
+        .innerJoin(booking.performanceSchedule, performanceSchedule).fetchJoin()
+        .innerJoin(booking.performanceSchedule.performance, performance).fetchJoin()
+        .leftJoin(booking.bookingSeats).fetchJoin()
+        .where(booking.member.id.eq(memberId)
+            .and(booking.performanceSchedule.performanceDate.between(now(), now().plusDays(3))))
+        .orderBy(
+            booking.performanceSchedule.performanceDate.asc(),
+            booking.performanceSchedule.performanceTime.asc()
+        )
+        .fetch();
 
-    return new BookingResponse(
-        booking.getId(),
-        booking.getPerformanceSchedule().getPerformance().getTitle(),
-        bookingNumbers,
-        booking.getPerformanceSchedule().getPerformance().getPerformanceStartDate(),
-        booking.getPerformanceSchedule().getPerformance().getPerformanceEndDate(),
-        booking.getSeatCount(),
-        booking.getPerformanceSchedule().getPerformance().getVenueName(),
-        booking.getStatus(),
-        booking.getCreatedAt()
-    );
+    return bookings.stream()
+        .map(booking -> BookingResponse.of(booking, null, null))
+        .toList();
   }
 }
