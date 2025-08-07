@@ -60,7 +60,7 @@ const MainPage = () => {
       setIsLoading(true);
       try {
         const response = await apiClent.get(
-          `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
+          `/api/v1/performances?sort=${selectedStandard}&page=${page - 1}&limit=${pageLimit}`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
