@@ -11,8 +11,6 @@ import ssafy.batt.api.controller.payment.request.PaymentSuccessRequest;
 import ssafy.batt.api.controller.payment.response.PaymentCancelResponse;
 import ssafy.batt.api.controller.payment.response.PaymentSuccessResponse;
 import ssafy.batt.api.service.payment.PaymentService;
-import ssafy.batt.api.service.payment.request.PaymentSuccessServiceRequest;
-import ssafy.batt.api.service.payment.response.PaymentSuccessServiceResponse;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,15 +21,7 @@ public class PaymentController {
 
   @PostMapping("/success")
   public ResponseEntity<PaymentSuccessResponse> processPaymentSuccess(@RequestBody PaymentSuccessRequest request) {
-    PaymentSuccessServiceRequest serviceRequest = PaymentSuccessServiceRequest.from(request);
-    PaymentSuccessServiceResponse serviceResponse = paymentService.processPaymentSuccess(serviceRequest);
-    
-    PaymentSuccessResponse response = new PaymentSuccessResponse(
-        serviceResponse.getOrderId(),
-        serviceResponse.getBookingNumbers(),
-        serviceResponse.getPaymentStatus()
-    );
-    
+    PaymentSuccessResponse response = paymentService.processPaymentSuccess(request);
     return ResponseEntity.ok().body(response);
   }
 
