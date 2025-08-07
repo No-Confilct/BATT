@@ -1,6 +1,8 @@
 package com.a506.batticket
 
 import android.content.Context
+import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -51,6 +53,10 @@ class PerformanceAdapter(
         binding.performanceVenueText.text = performance.venueName
         binding.root.setOnClickListener {
             // TODO: 티켓 상세 페이지로 이동
+            val intent = Intent(context, TicketDetailActivity::class.java)
+            intent.putExtra("bookingId", performance.bookingId)
+            Log.d("bookingId", performance.bookingId.toString())
+            context.startActivity(intent)
         }
 
     }

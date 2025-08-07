@@ -3,6 +3,7 @@ package com.a506.batticket.retrofit
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 class RetrofitService {
@@ -25,8 +26,9 @@ class RetrofitService {
             .build()
 
         retrofit = Retrofit.Builder()
-            .baseUrl("http://localhost:8080")
+            .baseUrl("http://192.168.45.76:8080")
             .client(okHttpClient)
+            .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
     fun getRetrofit() : Retrofit { return retrofit }

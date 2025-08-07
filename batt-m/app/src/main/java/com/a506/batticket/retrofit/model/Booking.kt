@@ -4,7 +4,7 @@ import com.a506.batticket.Performance
 
 data class Booking(
     val bookingNumber: String,
-    val id: Long,
+    val bookingId: Long,
     val seatCount: Int,
     val showDateTime: String,
     val status: String,

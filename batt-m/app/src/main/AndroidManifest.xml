@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -23,6 +24,10 @@
         <activity android:name=".VerificationActivity" />
         <activity android:name=".TicketListActivity" />
         <activity android:name=".TicketDetailActivity" />
+<!--        <activity android:name="com.kakao.sdk.auth.AuthCodeHandlerActivity"-->
+<!--            android:exported="true">-->
+
+<!--        </activity>-->
     </application>
 
 </manifest>

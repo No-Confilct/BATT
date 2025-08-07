@@ -2,6 +2,7 @@ package com.a506.batticket
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
@@ -27,14 +28,17 @@ class TicketDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityTicketDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        
+
         initViews()
         observeLiveData()
+        Log.d("bookingId", bookingId.toString())
+        viewModel.getTicketDetail(1, bookingId)
     }
     
     private fun initViews() {
         viewModel = ViewModelProvider(this)[TicketViewModel::class.java]
         bookingId = intent.getLongExtra("bookingId", 0)
+        Log.d("bookingId", bookingId.toString())
         viewPager = findViewById(R.id.ticketViewPager)
         tabLayout = findViewById(R.id.ticketTabLayout)
         performanceTitleText = findViewById(R.id.performanceTitleText)

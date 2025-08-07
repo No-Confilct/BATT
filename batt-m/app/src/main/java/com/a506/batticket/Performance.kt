@@ -4,7 +4,7 @@ import com.a506.batticket.retrofit.model.TicketModel
 
 data class Performance(
     val id: Long,
-    val bookingNumber: String,
+    val orderId: String,
     val title: String,
     val showDateTime: String,
     val venue: String,

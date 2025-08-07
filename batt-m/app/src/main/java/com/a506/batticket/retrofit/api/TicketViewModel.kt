@@ -32,6 +32,7 @@ class TicketViewModel : ViewModel() {
                 Log.d("test", "${p0.request()}")
                 if (p1.isSuccessful) {
                     Log.d("test", "${p1.body()}")
+                    _ticketList.value = p1.body()?.bookings
                 } else {
                     Log.e("test", "${p1.errorBody()?.string()}")
                 }
@@ -44,7 +45,7 @@ class TicketViewModel : ViewModel() {
         })
     }
 
-    fun getTicketDetail(memberId: Int, bookingId: Int) {
+    fun getTicketDetail(memberId: Long, bookingId: Long) {
         retrofitService.getTicket(memberId, bookingId).enqueue(object : Callback<TicketResponseDto> {
             override fun onResponse(
                 p0: Call<TicketResponseDto?>,
@@ -53,6 +54,7 @@ class TicketViewModel : ViewModel() {
                 Log.d("ticket", "${p0.request()}")
                 if (p1.isSuccessful) {
                     Log.d("ticket", "${p1.body()}")
+                    _ticketDetail.value = p1.body()?.toModel(bookingId)
                 } else {
                     Log.e("ticket", "${p1.errorBody()?.string()}")
                 }
@@ -64,6 +66,4 @@ class TicketViewModel : ViewModel() {
             }
         })
     }
-
-
 }

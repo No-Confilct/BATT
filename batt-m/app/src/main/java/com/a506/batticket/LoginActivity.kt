@@ -23,6 +23,7 @@ class LoginActivity : AppCompatActivity() {
         // 카카오 로그인 버튼 클릭 시
         binding.kakaoLoginButton.setOnClickListener {
             // (실제로는 카카오 SDK 로그인 로직 호출 후 성공 시 화면 전환)
+
             openVerificationScreen()
         }
 
@@ -32,4 +33,6 @@ class LoginActivity : AppCompatActivity() {
             openVerificationScreen()
         }
     }
+
+
 }

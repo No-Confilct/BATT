@@ -40,8 +40,8 @@ android {
 
 dependencies {
     // 로그인 SDK는 나중에 실제 구현 시 추가 예정
-    // implementation("com.kakao.sdk:v2-user:2.20.1")
-    // implementation("com.navercorp.nid:oauth:5.9.1")
+     implementation(libs.v2.user)
+     implementation(libs.oauth)
 
     // QR 코드는 임시로 회색 배경으로 표시 (나중에 실제 QR 이미지 추가 예정)
     // implementation("com.google.zxing:core:3.5.2")

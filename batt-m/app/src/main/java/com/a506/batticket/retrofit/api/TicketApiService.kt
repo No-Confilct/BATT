@@ -16,8 +16,8 @@ interface TicketApiService {
 
     @GET("/api/v1/bookings")
     fun getTicket(
-        @Query("memberId") memberId: Int,
-        @Query("bookingId") bookingId: Int
+        @Query("memberId") memberId: Long,
+        @Query("bookingId") bookingId: Long
     ): Call<TicketResponseDto>
 
 }

@@ -4,14 +4,13 @@ import com.a506.batticket.Performance
 
 data class TicketResponseDto(
     val bookingCreatedAt: String,
-    val bookingNumber: String,
-    val cancellationDeadline: String,
+    val cancellationDeadline: Any,
     val memberName: String,
+    val orderId: String,
     val paymentMethod: String,
     val performanceDate: String,
     val performanceTime: String,
     val posterImageUrl: String,
-    val reviewInfo: ReviewInfo,
     val seatCount: Int,
     val seatDetails: List<SeatDetail>,
     val status: String,
@@ -21,7 +20,7 @@ data class TicketResponseDto(
 ) {
     fun toModel(id: Long): Performance = Performance(
         id = id,
-        bookingNumber = bookingNumber,
+        orderId = orderId,
         seatCount = seatCount,
         showDateTime = performanceDate,
         status = status,
