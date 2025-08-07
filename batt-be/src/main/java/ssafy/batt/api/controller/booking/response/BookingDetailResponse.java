@@ -3,8 +3,8 @@ package ssafy.batt.api.controller.booking.response;
 import static lombok.AccessLevel.PRIVATE;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import lombok.AllArgsConstructor;
@@ -25,8 +25,7 @@ public class BookingDetailResponse {
   private String venueName;
   private String orderId;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime bookingCreatedAt;
+  private Instant bookingCreatedAt;
 
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate performanceDate;
@@ -34,7 +33,7 @@ public class BookingDetailResponse {
   @JsonFormat(pattern = "HH:mm")
   private LocalTime performanceTime;
 
-  private LocalDateTime cancellationDeadline;
+  private Instant cancellationDeadline;
   private String memberName;
   private Status status;
   private PaymentMethod paymentMethod;
@@ -46,10 +45,10 @@ public class BookingDetailResponse {
   @AllArgsConstructor(access = PRIVATE)
   public static class SeatDetail {
 
-    private String bookingNumber;
-    private Grade grade;
-    private String number;
     private int price;
+    private Grade grade;
+    private String seatNumber;
+    private String bookingNumber;
   }
 
   public static BookingDetailResponse of(Member member, Booking booking) {
@@ -69,7 +68,7 @@ public class BookingDetailResponse {
         booking.getSeatCount(),
         booking.getBookingSeats().stream()
             .map(seat -> new SeatDetail(
-                seat.getBookingNumber(),
+                seat.getPrice(),
                 seat.getSeat().getGrade(),
                 seat.getSeat().generateFormattingSeatNumber(),
                 seat.getPrice())

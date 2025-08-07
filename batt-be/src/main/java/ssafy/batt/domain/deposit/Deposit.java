@@ -12,7 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import lombok.Getter;
 import ssafy.batt.domain.BaseEntity;
 import ssafy.batt.domain.member.Member;
@@ -40,6 +40,6 @@ public class Deposit extends BaseEntity {
   @Enumerated(STRING)
   private Status status = DEPOSITED;
 
-  private LocalDateTime refundDate;
+  private Instant refundDate;
 
 }

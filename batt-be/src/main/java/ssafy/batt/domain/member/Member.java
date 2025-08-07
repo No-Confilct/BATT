@@ -2,6 +2,7 @@ package ssafy.batt.domain.member;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static java.time.Instant.*;
 import static lombok.AccessLevel.PROTECTED;
 import static ssafy.batt.domain.member.Role.USER;
 
@@ -12,7 +13,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Builder;
@@ -62,7 +63,7 @@ public class Member extends BaseEntity {
 
   private Boolean isActive = true;
 
-  private LocalDateTime deletedAt;
+  private Instant deletedAt;
 
   @Enumerated(STRING)
   private Role role = USER;
@@ -111,6 +112,6 @@ public class Member extends BaseEntity {
 
   public void softDelete() {
     this.isActive = false;
-    this.deletedAt = LocalDateTime.now();
+    this.deletedAt = now();
   }
 }
