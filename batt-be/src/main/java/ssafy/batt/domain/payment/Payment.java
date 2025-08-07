@@ -47,6 +47,8 @@ public class Payment extends BaseEntity {
   @OneToMany(mappedBy = "payment")
   private final List<Refund> refunds = new ArrayList<>();
 
+  protected Payment() {}
+
   public Payment(Booking booking, String paymentKey, Integer amount, Method method) {
     this.booking = booking;
     this.paymentKey = paymentKey;
@@ -56,5 +58,13 @@ public class Payment extends BaseEntity {
 
   public void completePayment() {
     this.status = Status.COMPLETED;
+  }
+
+  public void cancelPayment() {
+    this.status = Status.CANCELLED;
+  }
+
+  public boolean isCancelled() {
+    return this.status == Status.CANCELLED;
   }
 }
