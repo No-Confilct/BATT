@@ -1,0 +1,69 @@
+package com.a506.batticket.retrofit.api
+
+import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import com.a506.batticket.Performance
+import com.a506.batticket.retrofit.RetrofitService
+import com.a506.batticket.retrofit.model.Booking
+import com.a506.batticket.retrofit.model.TicketModel
+import com.a506.batticket.retrofit.model.TicketListResponseDto
+import com.a506.batticket.retrofit.model.TicketResponseDto
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
+class TicketViewModel : ViewModel() {
+    private val retrofitService = RetrofitService().getRetrofit().create(TicketApiService::class.java)
+
+    private val _ticketList = MutableLiveData<List<Booking>>()
+    val ticketList: LiveData<List<Booking>> get() = _ticketList
+
+    private val _ticketDetail = MutableLiveData<Performance>()
+    val ticketDetail: LiveData<Performance> get() = _ticketDetail
+
+    fun getTicketList(memberId : Int) {
+        retrofitService.getTicketList(memberId).enqueue(object : Callback<TicketListResponseDto> {
+            override fun onResponse(
+                p0: Call<TicketListResponseDto?>,
+                p1: Response<TicketListResponseDto?>
+            ) {
+                Log.d("test", "${p0.request()}")
+                if (p1.isSuccessful) {
+                    Log.d("test", "${p1.body()}")
+                } else {
+                    Log.e("test", "${p1.errorBody()?.string()}")
+                }
+            }
+
+            override fun onFailure(p0: Call<TicketListResponseDto?>, p1: Throwable) {
+                Log.i("test", "${p0.request()}")
+                Log.e("test", p1.message.toString())
+            }
+        })
+    }
+
+    fun getTicketDetail(memberId: Int, bookingId: Int) {
+        retrofitService.getTicket(memberId, bookingId).enqueue(object : Callback<TicketResponseDto> {
+            override fun onResponse(
+                p0: Call<TicketResponseDto?>,
+                p1: Response<TicketResponseDto?>
+            ) {
+                Log.d("ticket", "${p0.request()}")
+                if (p1.isSuccessful) {
+                    Log.d("ticket", "${p1.body()}")
+                } else {
+                    Log.e("ticket", "${p1.errorBody()?.string()}")
+                }
+            }
+
+            override fun onFailure(p0: Call<TicketResponseDto?>, p1: Throwable) {
+                Log.i("ticket", "${p0.request()}")
+                Log.e("ticket", p1.message.toString())
+            }
+        })
+    }
+
+
+}

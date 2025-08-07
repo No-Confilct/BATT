@@ -1,4 +1,4 @@
-package com.a506.batticket.retrofit.api
+package com.a506.batticket.retrofit
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

@@ -1,12 +1,18 @@
 package com.a506.batticket.retrofit.model
 
+import com.a506.batticket.Performance
+
 data class Booking(
-    val bookingCreatedAt: String,
     val bookingNumber: String,
-    val id: Int,
+    val id: Long,
     val seatCount: Int,
     val showDateTime: String,
     val status: String,
     val title: String,
     val venueName: String
-)
+) {
+//    fun toModel(): Performance = Performance(
+//        id = id,
+
+//    )
+}

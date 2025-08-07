@@ -1,5 +1,7 @@
 package com.a506.batticket.retrofit.model
 
+import com.a506.batticket.Performance
+
 data class TicketResponseDto(
     val bookingCreatedAt: String,
     val bookingNumber: String,
@@ -16,4 +18,15 @@ data class TicketResponseDto(
     val title: String,
     val totalAmount: Int,
     val venueName: String
-)
+) {
+    fun toModel(id: Long): Performance = Performance(
+        id = id,
+        bookingNumber = bookingNumber,
+        seatCount = seatCount,
+        showDateTime = performanceDate,
+        status = status,
+        title = title,
+        venue = venueName,
+        tickets = seatDetails.map { it.toModel() }
+    )
+}

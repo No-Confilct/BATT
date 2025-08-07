@@ -1,12 +1,16 @@
 package com.a506.batticket
 
+import com.a506.batticket.retrofit.model.TicketModel
+
 data class Performance(
-    val id: String,
+    val id: Long,
+    val bookingNumber: String,
     val title: String,
-    val date: String,
-    val time: String,
+    val showDateTime: String,
     val venue: String,
-    val tickets: List<Ticket>
+    val seatCount: Int,
+    val status: String,
+    val tickets: List<TicketModel>
 ) {
     val ticketCount: Int get() = tickets.size
     val totalPrice: String get() {

@@ -1,41 +1,58 @@
 package com.a506.batticket
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.a506.batticket.databinding.ItemPerformanceBinding
+import com.a506.batticket.retrofit.model.Booking
 
+//class PerformanceAdapter(
+//    private val performances: List<Performance>,
+//    private val onPerformanceClick: (Performance) -> Unit
+//) : RecyclerView.Adapter<PerformanceAdapter.PerformanceViewHolder>() {
 class PerformanceAdapter(
-    private val performances: List<Performance>,
-    private val onPerformanceClick: (Performance) -> Unit
-) : RecyclerView.Adapter<PerformanceAdapter.PerformanceViewHolder>() {
-
-    class PerformanceViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val performanceTitleText: TextView = itemView.findViewById(R.id.performanceTitleText)
-        val ticketCountBadge: TextView = itemView.findViewById(R.id.ticketCountBadge)
-        val performanceDateTimeText: TextView = itemView.findViewById(R.id.performanceDateTimeText)
-        val performanceVenueText: TextView = itemView.findViewById(R.id.performanceVenueText)
-        val totalPriceText: TextView = itemView.findViewById(R.id.totalPriceText)
-    }
+    private val performances: List<Booking>,
+    private val context: Context,
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    class PerformanceViewHolder(val binding: ItemPerformanceBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PerformanceViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_performance, parent, false)
-        return PerformanceViewHolder(view)
+        val view =
+            LayoutInflater.from(parent.context).inflate(R.layout.item_performance, parent, false)
+        return PerformanceViewHolder(
+            ItemPerformanceBinding.inflate(
+                LayoutInflater.from(parent.context),
+                parent,
+                false
+            )
+        )
     }
 
-    override fun onBindViewHolder(holder: PerformanceViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        val binding = (holder as PerformanceViewHolder).binding
         val performance = performances[position]
         
-        holder.performanceTitleText.text = performance.title
-        holder.ticketCountBadge.text = "${performance.ticketCount}매"
-        holder.performanceDateTimeText.text = "${performance.date} ${performance.time}"
-        holder.performanceVenueText.text = performance.venue
-        holder.totalPriceText.text = performance.totalPrice
-        
-        holder.itemView.setOnClickListener {
-            onPerformanceClick(performance)
+//        holder.performanceTitleText.text = performance.title
+//        holder.ticketCountBadge.text = "${performance.ticketCount}매"
+//        holder.performanceDateTimeText.text = "${performance.date} ${performance.time}"
+//        holder.performanceVenueText.text = performance.venue
+//        holder.totalPriceText.text = performance.totalPrice
+//
+//        holder.itemView.setOnClickListener {
+//            onPerformanceClick(performance)
+//        }
+
+        binding.performanceTitleText.text = performance.title
+        binding.ticketCountBadge.text = "${itemCount}매"
+        binding.performanceDateTimeText.text = performance.showDateTime
+        binding.performanceVenueText.text = performance.venueName
+        binding.root.setOnClickListener {
+            // TODO: 티켓 상세 페이지로 이동
         }
+
     }
 
     override fun getItemCount(): Int = performances.size
