@@ -28,8 +28,20 @@ const images: imageInfo[] = [
   {
     id: 1,
     title: "transferAdv",
-    src: "/mainCarousel/advs.png",
+    src: "/mainCarousel/transferAdv.png",
     alt: "메인 배너 양도 홍보",
+  },
+  {
+    id: 2,
+    title: "mobileTicketAdv",
+    src: "/mainCarousel/mobileAdv.png",
+    alt: "모바일 티켓 홍보",
+  },
+  {
+    id: 3,
+    title: "pointAdv",
+    src: "/mainCarousel/pointAdv.png",
+    alt: "바티 포인트 홍보",
   },
 ];
 
