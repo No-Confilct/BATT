@@ -16,6 +16,7 @@ import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
   const accessToken = useAuthStore((state) => state.accessToken);
+  const clearAccessToken = useAuthStore((state) => state.clearAccessToken);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -34,6 +35,11 @@ const Header = () => {
       setSearchInput("");
       navigate(`/search?query=${encodeURIComponent(keyword)}`);
     }
+  };
+
+  const handleLogout = () => {
+    clearAccessToken();
+    navigate("/");
   };
 
   return (
@@ -102,7 +108,7 @@ const Header = () => {
               <Link color="neutral" level="title-sm" href="/mypage">
                 마이 페이지
               </Link>
-              <Link color="neutral" level="title-sm" href="/logout">
+              <Link color="neutral" level="title-sm" onClick={handleLogout} style={{ cursor: 'pointer' }}>
                 로그아웃
               </Link>
             </Breadcrumbs>

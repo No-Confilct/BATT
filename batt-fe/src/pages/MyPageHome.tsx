@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { User } from "../types/User";
 import { fetchUserInfo } from "../lib/api/members";
 import { useAuthStore } from "../stores/authStore";
+import { useNavigate } from "react-router-dom";
 
 const SettingsIcon = () => (
   <span>
@@ -33,7 +34,8 @@ const CoinIcon = () => (
 );
 
 const MyPageHome = () => {
-  const { memberId } = useAuthStore();
+  const { memberId, clearAccessToken } = useAuthStore();
+  const navigate = useNavigate();
 
   const {
     data: userInfo,
@@ -70,6 +72,11 @@ const MyPageHome = () => {
   const providerIcon = isKakao ? kakao : naver;
   const providerName = isKakao ? "Kakao" : "Naver";
 
+  const handleLogout = () => {
+    clearAccessToken();
+    navigate("/");
+  };
+
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>마이페이지</h1>
@@ -90,9 +97,9 @@ const MyPageHome = () => {
                 <span className={styles.email}>{currentUser.email}</span>
               </div>
             </div>
-            <a href="/logout" className={styles.logoutLink}>
+            <button onClick={handleLogout} className={styles.logoutButton}>
               로그아웃
-            </a>
+            </button>
           </div>
         </MypageBox>
 

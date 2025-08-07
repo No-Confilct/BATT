@@ -45,9 +45,12 @@
   margin: 0;
 }
 
-.logoutLink {
+.logoutButton {
   color: #868e96;
   text-decoration: none;
   font-size: 0.9rem;
   align-self: flex-end;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
