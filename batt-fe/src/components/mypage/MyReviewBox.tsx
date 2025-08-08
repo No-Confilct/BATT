@@ -58,7 +58,6 @@ const MyReviewBox: React.FC = () => {
     );
   }
 
-  const email = reviewData.reviews[0].email.slice(0, 3) + "*****";
 
   return (
     <div className={styles.box}>

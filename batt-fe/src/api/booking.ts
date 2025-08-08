@@ -26,6 +26,7 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
       seatNumber: apiRes.number,
       grade: apiRes.grade as "VIP" | "R" | "S" | "A" | "B",
       price: apiRes.price,
+      bookingNumber: ""
     },
     x: apiRes.x,
     y: apiRes.y,
