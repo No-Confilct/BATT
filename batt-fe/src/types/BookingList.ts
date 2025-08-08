@@ -1,8 +1,8 @@
 export interface BookingList {
   id: number;
   title: string;
-  bookingNumber: string;
-  showDate: string;
+  orderId: string;
+  performanceDate: string;
   seatCount: number;
   venueName: string;
   status: string;

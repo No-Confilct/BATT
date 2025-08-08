@@ -62,8 +62,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     return <div>예매 정보를 찾을 수 없습니다.</div>;
   }
 
-  const isPastPerformance = new Date(booking.showDate) < new Date();
-  const isCancellable = booking.status === "CONFIRMED";
+  const isPastPerformance = new Date(booking.performanceDate) < new Date();
+  const isCancellable = booking.status === "CONFIRMED" && new Date(booking.performanceDate) > new Date();
 
   const getStatusText = (status: string) => {
     switch (status) {
@@ -71,7 +71,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         return "취소";
       case "CONFIRMED":
         return "예매 완료";
-      case "TRANSFERED":
+      case "TRANSFERRED":
         return "양도";
       default:
         return status;
@@ -90,11 +90,6 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     createReviewMutation.mutate();
   };
 
-  const totalTicketPrice = booking.seatDetails.reduce(
-    (sum: number, seat: Seat) => sum + seat.price,
-    0,
-  );
-
   return (
     <div className={styles.box}>
       <div className={styles.infoBox}>
@@ -107,17 +102,17 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           <h2>{booking.title}</h2>
           <div className={styles.grid}>
             <span>예매 번호</span>
-            <strong>{booking.bookingNumber}</strong>
+            <strong>{booking.orderId}</strong>
             <span>공연장</span>
             <span>{booking.venueName}</span>
             <span>예매 일시</span>
-            <span>{booking.bookingCreatedAt}</span>
+            <span>{booking.bookingCreatedAt.split('T')[0]} {booking.bookingCreatedAt.split('T')[1].split(':')[0]}:{booking.bookingCreatedAt.split('T')[1].split(':')[1]}</span>
             <span>예매자</span>
             <span>{booking.memberName}</span>
             <span>관람 일시</span>
-            <span>{booking.showDate}</span>
+            <span>{booking.performanceDate} {booking.performanceTime}</span>
             <span>취소 가능</span>
-            <span>{booking.cancellationDeadline || "없음"}</span>
+            <span>{isCancellable ? `${booking.performanceDate} 까지` : '불가능'}</span>
             <span>매수</span>
             <span>{booking.seatCount}매</span>
             <span>상태</span>
@@ -126,41 +121,33 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         </div>
       </div>
 
-      <h3 className={styles.sectionTitle}>구매 내역</h3>
-      <div className={styles.priceBox}>
-        <span>
-          총 구매금액 <strong>{booking.totalAmount.toLocaleString()}원</strong>
-        </span>
-        <span>티켓 가격 {totalTicketPrice.toLocaleString()}원</span>
+      <h3 className={styles.sectionTitle}>결제 정보</h3>
+      <div className={styles.paymentGrid}>
+        <span>결제 수단</span>
+        <span>{booking.paymentMethod}</span>
+        <span>결제 금액</span>
+        <span>{booking.totalAmount.toLocaleString()}원</span>
       </div>
 
       <h3 className={styles.sectionTitle}>좌석 정보</h3>
       <table className={styles.table}>
         <thead>
           <tr>
-            <th>좌석 등급</th>
-            <th>좌석 번호</th>
+            <th>예매 번호</th>
+            <th>등급</th>
+            <th>좌석</th>
             <th>가격</th>
           </tr>
         </thead>
         <tbody>
           {booking.seatDetails.map((seat: Seat, index: number) => (
             <tr key={index}>
+              <td>{seat.bookingNumber}</td>
               <td>{seat.grade}</td>
-              <td>{seat.seatNumber}</td>
+              <td>{seat.number}</td>
               <td>{seat.price.toLocaleString()}원</td>
             </tr>
           ))}
-        </tbody>
-      </table>
-
-      <h3 className={styles.sectionTitle}>결제 내역</h3>
-      <table className={styles.table}>
-        <tbody>
-          <tr>
-            <th>결제 방식</th>
-            <td>{booking.paymentMethod}</td>
-          </tr>
         </tbody>
       </table>
 
@@ -171,7 +158,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <button className={styles.primaryButton}>취소하기</button>
           </>
         )}
-        {isCancellable && isPastPerformance && (
+        {booking.status === "CONFIRMED" && isPastPerformance && (
           <div className={styles.reviewSection}>
             <div className={styles.starRatingWrapper}>
               <StarRating rating={rating} setRating={setRating} size="large" />
