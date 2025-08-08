@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import style from "../styles/Payment.module.css";
-import axiosInstance from "../api/axiosInstance";
+import apiClient from "../lib/axios";
 
 interface paymentResponseData {
     orderID: string
@@ -9,7 +9,7 @@ interface paymentResponseData {
     paymentStatus: string
 }
 export function PaymentSuccessPage() {
-  const axios = axiosInstance
+  const axios = apiClient
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [responseData, setResponseData] = useState<paymentResponseData | null>(null);
@@ -26,7 +26,7 @@ export function PaymentSuccessPage() {
         paymentKey: searchParams.get("paymentKey"),
       };
 
-      const response = await axios.post<paymentResponseData>("/payment/success", requestData);
+      const response = await axios.post<paymentResponseData>("/api/v1/payment/success", requestData);
       return response.data;
     }
 

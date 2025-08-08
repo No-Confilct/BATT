@@ -5,9 +5,10 @@ import ChoosingSeats from "../components/booking/ChoosingSeats/organism/Choosing
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { getSeats, holdSeats } from "../api/booking.ts";
+import { getSeats, holdSeats } from "../lib/api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
 import { isAxiosError } from "axios";
+import { getPerformanceDetail } from "../lib/api/performances.ts";
 
 // const seats: Seat[] = (seatData as any[]).map(seat => ({
 //   ...seat,
@@ -48,11 +49,13 @@ export default function BookingPage() {
   };
   const scheduleId = 4;
   useEffect(() => {
-    // const saved = sessionStorage.getItem("")
-    // if (saved) {
-    //   const parsed = JSON.parse(saved)
-    //   setInfo(parsed)
-    // }
+    const performanceId = Number(sessionStorage.getItem("performanceId"))
+    const scheduleId = Number(sessionStorage.getItem("scheduleId"));
+    if (!performanceId || !scheduleId) {
+      alert("공연 정보를 불러올 수 없습니다.");
+      navigate("/");
+      return;
+    }
 
     const getSeatData = async function () {
       try {
@@ -63,6 +66,28 @@ export default function BookingPage() {
       }
     };
     getSeatData();
+
+    const getPerformanceData = async function () {
+      try {
+        const performance = await getPerformanceDetail(performanceId)
+        setInfo((prev) => ({
+          ...prev,
+          performance: performance.title,
+          theater : performance.venueName,
+        }))
+      } catch (err) {
+        console.log(`공연 정보를 불러오는 데 실패했습니다: ${err}`);
+        
+      }
+    }
+    getPerformanceData();
+    // const getScheduleData = async function () {
+    //   try {
+        
+    //   } catch (error) {
+        
+    //   }
+    // }
   }, []);
   const [searchParams] = useSearchParams();
   const step = searchParams.get("step") || "seat";
@@ -93,7 +118,10 @@ export default function BookingPage() {
   };
   return (
     <div>
-      <Header />
+      <Header
+        title={info.performance}
+        venue={info.theater}
+      />
       <div>
         {step === "seat" && (
           <ChoosingSeats
