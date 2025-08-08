@@ -4,10 +4,11 @@ export interface BookingDetail {
   posterImageUrl: string;
   title: string;
   venueName: string;
-  bookingNumber: string;
+  orderId: string;
   bookingCreatedAt: string;
-  showDate: string;
-  cancellationDeadline: string | null;
+  performanceDate: string;
+  performanceTime: string;
+  cancellationDeadline: string;
   memberName: string;
   status: string;
   paymentMethod: string;

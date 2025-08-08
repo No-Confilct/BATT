@@ -10,6 +10,7 @@ import ssafy.batt.domain.payment.Payment;
 import ssafy.batt.domain.refund.Refund;
 import ssafy.batt.domain.refund.RefundRepository;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
@@ -43,7 +44,7 @@ public class RefundService {
     }
 
     private double calculateCancelFeeRate(Booking booking) {
-        LocalDateTime bookingTime = booking.getCreatedAt();
+        Instant bookingTime = booking.getCreatedAt();
         LocalDateTime now = LocalDateTime.now();
         
         long daysDifference = ChronoUnit.DAYS.between(bookingTime, now);

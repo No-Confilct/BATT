@@ -86,10 +86,10 @@ const MyBookingBox: React.FC = () => {
               className={styles.clickableRow}
             >
               <td>{page * pageSize + index + 1}</td>
-              <td>{booking.bookingCreatedAt}</td>
-              <td>{booking.bookingNumber}</td>
+              <td>{booking.bookingCreatedAt.split('T')[0]}</td>
+              <td>{booking.orderId}</td>
               <td>{booking.title}</td>
-              <td>{booking.showDate}</td>
+              <td>{booking.performanceDate}</td>
               <td>{booking.seatCount}매</td>
               <td>
                 <span
