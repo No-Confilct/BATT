@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet, useLocation } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import MainPage from "./pages/MainPage";
 import TransferPage from "./pages/TransferPage";
 import TransferPerformancePage from "./pages/TransferPerformancePage";
