@@ -1,4 +1,4 @@
-package com.a506.batticket
+package com.a506.batticket.presentation.ticket
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -7,10 +7,10 @@ import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.a506.batticket.databinding.ActivityLoginBinding
+import com.a506.batticket.R
 import com.a506.batticket.databinding.ActivityTicketListBinding
-import com.a506.batticket.retrofit.api.TicketViewModel
-import com.a506.batticket.retrofit.model.Booking
+import com.a506.batticket.presentation.ticket.TicketViewModel
+import com.a506.batticket.domain.model.Booking
 
 class TicketListActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTicketListBinding

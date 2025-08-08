@@ -1,6 +1,6 @@
-package com.a506.batticket.retrofit.model
+package com.a506.batticket.data.model
 
-import com.a506.batticket.Performance
+import com.a506.batticket.domain.model.Performance
 
 data class TicketResponseDto(
     val bookingCreatedAt: String,

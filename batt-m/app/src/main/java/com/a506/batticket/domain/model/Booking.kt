@@ -1,6 +1,4 @@
-package com.a506.batticket.retrofit.model
-
-import com.a506.batticket.Performance
+package com.a506.batticket.domain.model
 
 data class Booking(
     val bookingNumber: String,

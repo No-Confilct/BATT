@@ -1,15 +1,15 @@
-package com.a506.batticket.retrofit.api
+package com.a506.batticket.presentation.ticket
 
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.a506.batticket.Performance
-import com.a506.batticket.retrofit.RetrofitService
-import com.a506.batticket.retrofit.model.Booking
-import com.a506.batticket.retrofit.model.TicketModel
-import com.a506.batticket.retrofit.model.TicketListResponseDto
-import com.a506.batticket.retrofit.model.TicketResponseDto
+import com.a506.batticket.data.api.RetrofitService
+import com.a506.batticket.data.api.TicketApiService
+import com.a506.batticket.data.model.TicketListResponseDto
+import com.a506.batticket.data.model.TicketResponseDto
+import com.a506.batticket.domain.model.Booking
+import com.a506.batticket.domain.model.Performance
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -32,7 +32,7 @@ class TicketViewModel : ViewModel() {
                 Log.d("test", "${p0.request()}")
                 if (p1.isSuccessful) {
                     Log.d("test", "${p1.body()}")
-                    _ticketList.value = p1.body()?.bookings
+                    _ticketList.value = p1.body()?.bookings?.map { it.toModel() }
                 } else {
                     Log.e("test", "${p1.errorBody()?.string()}")
                 }
@@ -46,7 +46,8 @@ class TicketViewModel : ViewModel() {
     }
 
     fun getTicketDetail(memberId: Long, bookingId: Long) {
-        retrofitService.getTicket(memberId, bookingId).enqueue(object : Callback<TicketResponseDto> {
+        retrofitService.getTicket(memberId, bookingId).enqueue(object :
+            Callback<TicketResponseDto> {
             override fun onResponse(
                 p0: Call<TicketResponseDto?>,
                 p1: Response<TicketResponseDto?>

@@ -1,12 +1,10 @@
-package com.a506.batticket.retrofit.api
+package com.a506.batticket.data.api
 
-import com.a506.batticket.retrofit.model.TicketListResponseDto
-import com.a506.batticket.retrofit.model.TicketResponseDto
+import com.a506.batticket.data.model.TicketListResponseDto
+import com.a506.batticket.data.model.TicketResponseDto
 import retrofit2.Call
 import retrofit2.http.GET
-import retrofit2.http.Path
 import retrofit2.http.Query
-import java.lang.reflect.Member
 
 interface TicketApiService {
     @GET("/api/v1/bookings")

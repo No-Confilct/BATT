@@ -1,15 +1,14 @@
-package com.a506.batticket
+package com.a506.batticket.presentation.ticket
 
 import android.content.Context
 import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.a506.batticket.R
 import com.a506.batticket.databinding.ItemPerformanceBinding
-import com.a506.batticket.retrofit.model.Booking
+import com.a506.batticket.domain.model.Booking
 
 //class PerformanceAdapter(
 //    private val performances: List<Performance>,

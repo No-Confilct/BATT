@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/ticket_background"
-    tools:context=".TicketDetailActivity">
+    tools:context=".presentation.ticket.TicketDetailActivity">
 
     <!-- 상단 헤더 -->
     <LinearLayout

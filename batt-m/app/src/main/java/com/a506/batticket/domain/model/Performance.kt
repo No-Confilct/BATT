@@ -1,6 +1,6 @@
-package com.a506.batticket
+package com.a506.batticket.domain.model
 
-import com.a506.batticket.retrofit.model.TicketModel
+import com.a506.batticket.domain.model.TicketModel
 
 data class Performance(
     val id: Long,
@@ -14,8 +14,8 @@ data class Performance(
 ) {
     val ticketCount: Int get() = tickets.size
     val totalPrice: String get() {
-        val total = tickets.sumOf { 
-            it.price.replace(",", "").replace("원", "").toIntOrNull() ?: 0 
+        val total = tickets.sumOf {
+            it.price.replace(",", "").replace("원", "").toIntOrNull() ?: 0
         }
         return "${String.format("%,d", total)}원"
     }

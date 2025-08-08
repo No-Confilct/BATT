@@ -1,11 +1,12 @@
-package com.a506.batticket
+package com.a506.batticket.presentation.ticket
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.a506.batticket.retrofit.model.TicketModel
+import com.a506.batticket.R
+import com.a506.batticket.domain.model.TicketModel
 
 class TicketAdapter(private val tickets: List<TicketModel>) : RecyclerView.Adapter<TicketAdapter.TicketViewHolder>() {
 

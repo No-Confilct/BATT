@@ -1,4 +1,4 @@
-package com.a506.batticket.retrofit.model
+package com.a506.batticket.domain.model
 
 data class TicketModel(
     val bookingNumber: String,

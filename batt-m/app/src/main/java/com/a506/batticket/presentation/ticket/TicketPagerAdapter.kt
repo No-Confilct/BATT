@@ -1,15 +1,12 @@
-package com.a506.batticket
+package com.a506.batticket.presentation.ticket
 
 import android.graphics.Color
-import android.text.Layout
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.a506.batticket.databinding.ItemTicketQrBinding
-import com.a506.batticket.retrofit.model.TicketModel
+import com.a506.batticket.domain.model.TicketModel
 
 class TicketPagerAdapter(private val tickets: List<TicketModel>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private fun generateTempQRCode(data: String, imageView: ImageView) {

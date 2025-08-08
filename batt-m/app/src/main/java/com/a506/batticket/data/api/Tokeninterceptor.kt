@@ -1,7 +1,4 @@
-package com.a506.batticket.retrofit.api
-
-import okhttp3.Interceptor
-import okhttp3.Response
+package com.a506.batticket.data.api
 
 //class Tokeninterceptor constructor(
 //
