@@ -71,7 +71,7 @@ public class BookingDetailResponse {
                 seat.getPrice(),
                 seat.getSeat().getGrade(),
                 seat.getSeat().generateFormattingSeatNumber(),
-                seat.getPrice())
+                seat.getBookingNumber())
             ).toList()
     );
   }
