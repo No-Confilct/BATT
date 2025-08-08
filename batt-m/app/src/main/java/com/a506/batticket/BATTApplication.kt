@@ -11,7 +11,8 @@ class BATTApplication : Application() {
         super.onCreate()
 
         KakaoSdk.init(this, BuildConfig.NATIVE_APP_KEY)
-        NaverIdLoginSDK.init(this)
+//        NaverIdLoginSDK.init(this)
+        NaverIdLoginSDK.initialize(this, BuildConfig.NAVER_CLIENT_ID, BuildConfig.NAVER_CLIENT_SECRET_KEY, "BATT")
 //        var keyHash = Utility.getKeyHash(this)
 //        Log.d("key hash", keyHash )
     }

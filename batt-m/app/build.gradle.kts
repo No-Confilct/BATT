@@ -19,6 +19,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "NATIVE_APP_KEY", "\"${getLocalProperty("NATIVE_APP_KEY")}\"")
         manifestPlaceholders["NATIVE_APP_KEY"] = getLocalProperty("NATIVE_APP_KEY")
+        buildConfigField("String", "NAVER_CLIENT_ID", "\"${getLocalProperty("NAVER_CLIENT_ID")}\"")
+        buildConfigField("String", "NAVER_CLIENT_SECRET_KEY", "\"${getLocalProperty("NAVER_CLIENT_SECRET_KEY")}\"")
 
     }
 
@@ -74,4 +76,6 @@ dependencies {
 // OkHttp
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
+
+    implementation("androidx.datastore:datastore-preferences:1.1.7")
 }

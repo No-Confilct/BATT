@@ -7,17 +7,23 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import com.a506.batticket.databinding.ActivityLoginBinding
 import com.kakao.sdk.auth.model.OAuthToken
 import com.kakao.sdk.common.model.ClientError
 import com.kakao.sdk.common.model.ClientErrorCause
 import com.kakao.sdk.user.UserApiClient
+import com.navercorp.nid.NaverIdLoginSDK
 
 class LoginActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityLoginBinding
+    private lateinit var naverLoginLauncher: ActivityResultLauncher<Intent>
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        initActivity()
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -32,9 +38,33 @@ class LoginActivity : AppCompatActivity() {
         // 네이버 로그인 버튼 클릭 시
         binding.naverLoginButton.setOnClickListener {
             // (실제로는 네이버 SDK 로그인 로직 호출 후 성공 시 화면 전환)
-            openVerificationScreen()
+            naverLogin()
         }
     }
+    private fun initActivity() {
+        naverLoginLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            Log.d("naver", result.toString())
+            when (result.resultCode) {
+                RESULT_OK -> {
+                    val accessToken = NaverIdLoginSDK.getAccessToken()
+                    val refresshToken = NaverIdLoginSDK.getRefreshToken()
+                    val expiresAt = NaverIdLoginSDK.getExpiresAt()
+                    val tokenType= NaverIdLoginSDK.getTokenType()
+                    val state = NaverIdLoginSDK.getState()
+                    Log.d("naver login", "accessToken=$accessToken")
+                    openVerificationScreen()
+                }
+                RESULT_CANCELED -> {
+                    val errorCode = NaverIdLoginSDK.getLastErrorCode().code
+                    val errorDescription = NaverIdLoginSDK.getLastErrorDescription()
+                    Log.e("naver login", "errorCode: $errorCode, errorDesc:$errorDescription")
+                }
+            }
+        }
+    }
+
     private fun kakaoLogin(context: Context) {
         val callback: (OAuthToken?, Throwable?) -> Unit = { token, error ->
             if (error != null) {
@@ -68,9 +98,9 @@ class LoginActivity : AppCompatActivity() {
             UserApiClient.instance.loginWithKakaoAccount(context, callback = callback)
         }
     }
-//    private val naverLogin() {
-//
-//    }
+    private fun naverLogin() {
+        NaverIdLoginSDK.authenticate(this, naverLoginLauncher)
+    }
     // 다음 화면으로 넘어가는 함수
     private val openVerificationScreen = {
         // Intent: 다른 컴포넌트(액티비티)를 실행하기 위한 메시지 객체
