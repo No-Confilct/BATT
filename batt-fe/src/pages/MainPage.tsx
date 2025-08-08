@@ -28,35 +28,26 @@ type imageInfo = {
 const images: imageInfo[] = [
   {
     id: 1,
-    title: "disney",
-    src: "/mainCarousel/disney.gif",
-    alt: "메인 배너 디즈니",
+    title: "transferAdv",
+    src: "/mainCarousel/transferAdv.png",
+    alt: "메인 배너 양도 홍보",
   },
   {
     id: 2,
-    title: "mammamia",
-    src: "/mainCarousel/mammamia.gif",
-    alt: "메인 배너 맘마미아",
+    title: "mobileTicketAdv",
+    src: "/mainCarousel/mobileAdv.png",
+    alt: "모바일 티켓 홍보",
   },
   {
     id: 3,
-    title: "phantom",
-    src: "/mainCarousel/phantom.gif",
-    alt: "메인 배너 팬텀",
-  },
-  {
-    id: 4,
-    title: "summerswag",
-    src: "/mainCarousel/summerswag.gif",
-    alt: "메인 배너 흠뻑쇼",
-  },
-  {
-    id: 5,
-    title: "transferAdv",
-    src: "/mainCarousel/advs.png",
-    alt: "메인 배너 양도 홍보",
+    title: "pointAdv",
+    src: "/mainCarousel/pointAdv.png",
+    alt: "바티 포인트 홍보",
+
   },
 ];
+
+const pageLimit = 12;
 
 const MainPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
@@ -65,15 +56,13 @@ const MainPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
     useState<string>("rating_desc");
-  // const [carouselImages, setCarouselImages] = useState<CarouselImage[]>([])
-  const pageLimit = 12;
   const [logout, setLogout] = useState<string | null>(localStorage.getItem("logout") || "X");
   const [isLogoutProcessed, setIsLogoutProcessed] = useState(false);
 
   // 로그아웃 처리를 먼저 수행
   useEffect(() => {
     if (logout === "O") {
-      localStorage.removeItem("logout");
+      setLogout("X");
       DeleteToken();
       setIsLogoutProcessed(true);
     } else {
@@ -90,10 +79,6 @@ const MainPage = () => {
       try {
         const response = await apiClent.get(
           `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
-        );
-        console.log(
-          "공연 목록 불러오기 성공. 길이:",
-          response.data.performances.length,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);

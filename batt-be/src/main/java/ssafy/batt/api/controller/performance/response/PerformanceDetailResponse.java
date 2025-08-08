@@ -1,11 +1,10 @@
 package ssafy.batt.api.controller.performance.response;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import ssafy.batt.domain.performance.Genre;
-import ssafy.batt.domain.performance.Status;
-
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import ssafy.batt.domain.performance.Genre;
+import ssafy.batt.domain.performance.Status;
 
 public record PerformanceDetailResponse(
         Long id,
@@ -18,8 +17,7 @@ public record PerformanceDetailResponse(
         String posterImageUrl,
         String descriptionUrl,
         Status status,
-        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-        LocalDateTime createdAt,
+        Instant createdAt,
         String performanceStartDate,
         String performanceEndDate,
         PriceInfo prices
@@ -35,7 +33,7 @@ public record PerformanceDetailResponse(
             String posterImageUrl,
             String descriptionUrl,
             Status status,
-            LocalDateTime createdAt,
+            Instant createdAt,
             LocalDateTime performanceStartDate,
             LocalDateTime performanceEndDate,
             PriceInfo prices

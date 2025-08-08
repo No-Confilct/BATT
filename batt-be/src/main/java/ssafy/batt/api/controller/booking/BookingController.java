@@ -19,6 +19,7 @@ import ssafy.batt.api.service.booking.request.BookingTransferCreateServiceReques
 import ssafy.batt.api.controller.booking.response.BookingDetailResponse;
 import ssafy.batt.common.jwt.JwtTokenValidator;
 import ssafy.batt.common.snowflake.Snowflake;
+import ssafy.batt.common.snowflake.SnowflakeFormatter;
 import ssafy.batt.domain.member.Member;
 
 @Slf4j
@@ -30,6 +31,7 @@ public class BookingController {
   private final BookingService bookingService;
   private final JwtTokenValidator jwtTokenValidator;
   private final Snowflake snowflake;
+  private final SnowflakeFormatter snowflakeFormatter;
 
   @GetMapping(params = "memberId")
   public ResponseEntity<Object> getMyPageBookingInfo(
@@ -64,12 +66,7 @@ public class BookingController {
 
   @GetMapping("/snowflake/generate")
   public ResponseEntity<SnowflakeResponse> generateReservationId() {
-    String snowflakeId = formattingReservationId(snowflake.nextId());
+    String snowflakeId = snowflakeFormatter.formatId(snowflake.nextId());
     return ResponseEntity.ok().body(new SnowflakeResponse(snowflakeId));
-  }
-
-  private String formattingReservationId(long snowflakeId) {
-    String id = String.format("%016d", snowflakeId);
-    return id.replaceAll("(\\d{4})(?=\\d)", "$1-");
   }
 }

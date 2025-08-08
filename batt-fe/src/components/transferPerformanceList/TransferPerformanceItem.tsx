@@ -22,7 +22,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
       : `${formattedStartDate} - ${formattedEndDate}`;
 
   const handleClick = () => {
-    navigate(`/transfer-performance/${performanceInfo.id}`);
+    navigate(`/transfer-performance/${performanceInfo.performanceId}`);
   };
 
   return (
@@ -42,8 +42,10 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
       <Box
         sx={{
           height: "100%",
+          width: "112px",
           mr: "10px",
           p: 0,
+          bgcolor: "#FCFCFC",
           "& img": {
             height: "100%",
             borderRadius: "4px",
