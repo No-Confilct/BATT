@@ -8,6 +8,7 @@ import { useSearchParams } from "react-router-dom";
 import { Pagination } from "@mui/material";
 
 const pageLimit = 10;
+
 const sortTypeConvert = {
   rating_desc: "POPULAR",
   latest: "LATEST",
@@ -22,10 +23,11 @@ const TransferPerformancePage = () => {
   const [page, setPage] = useState<number>(
     parseInt(searchParams.get("page") || "1", 10),
   );
+  const [sortType, setSortType] = useState<string>(
+    searchParams.get("sort") || "rating_desc",
+  );
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedStandard, setSelectedStandard] =
-    useState<string>("rating_desc");
 
   useEffect(() => {
     const currentPage = parseInt(searchParams.get("page") || "1", 10);
@@ -34,14 +36,12 @@ const TransferPerformancePage = () => {
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const sort =
-          sortTypeConvert[selectedStandard as keyof typeof sortTypeConvert];
+        const sort = sortTypeConvert[sortType as keyof typeof sortTypeConvert];
         const response = await apiClent.get(
-          `/api/v1/transfers?sort=${sort}&page=${page - 1}&size=${pageLimit}`,
+          `/api/v1/transfers?sort=${sort}&page=${currentPage - 1}&size=${pageLimit}`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.transfers);
-        console.log(response.data)
       } catch (error) {
         console.error("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
@@ -49,16 +49,17 @@ const TransferPerformancePage = () => {
       }
     };
     fetchData();
-  }, [page, searchParams]);
+  }, [searchParams]);
 
   useEffect(() => {
-    searchParams.set("sort", selectedStandard);
-    searchParams.set("page", "1");
+    searchParams.set("sort", sortType);
+    searchParams.delete("page");
     setSearchParams(searchParams);
-  }, [selectedStandard]);
+  }, [sortType]);
 
   const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
     searchParams.set("page", value.toString());
+    // setPage(value);
     setSearchParams(searchParams);
   };
 
@@ -75,12 +76,9 @@ const TransferPerformancePage = () => {
         alignItems: "center",
       }}
     >
-      <SortSelector
-        setSelectedStandard={setSelectedStandard}
-        currentSelected={selectedStandard}
-      />
+      <SortSelector setSortType={setSortType} currentSort={sortType} />
 
-      {isLoading ? (
+      {isLoading && performances.length !== 0 ? (
         <p>공연 목록을 불러오는 중입니다</p>
       ) : (
         <TransferPerformanceList performances={performances} />

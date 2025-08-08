@@ -16,20 +16,17 @@ const sortStandards: standard[] = [
 ];
 
 interface Props {
-  setSelectedStandard: React.Dispatch<React.SetStateAction<string>>;
-  currentSelected: string;
+  setSortType: React.Dispatch<React.SetStateAction<string>>;
+  currentSort: string;
 }
 
-const SortSelector: React.FC<Props> = ({
-  setSelectedStandard,
-  currentSelected,
-}) => {
+const SortSelector: React.FC<Props> = ({ setSortType, currentSort }) => {
   const handleChange = (
     _: React.SyntheticEvent | null,
     newValue: string | null,
   ) => {
     if (newValue !== null) {
-      setSelectedStandard(newValue);
+      setSortType(newValue);
     }
   };
 
@@ -45,7 +42,7 @@ const SortSelector: React.FC<Props> = ({
     >
       <Select
         defaultValue={sortStandards[0].value}
-        value={currentSelected}
+        value={currentSort}
         onChange={handleChange}
         sx={{
           width: "130px",

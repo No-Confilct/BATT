@@ -56,12 +56,11 @@ const MainPage = () => {
   const [page, setPage] = useState<number>(
     parseInt(searchParams.get("page") || "1", 10),
   );
-
-  const [performances, setPerformances] = useState<Performance[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [selectedStandard, setSelectedStandard] = useState<string>(
+  const [sortType, setSortType] = useState<string>(
     searchParams.get("sort") || "rating_desc",
   );
+  const [performances, setPerformances] = useState<Performance[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [logout, setLogout] = useState<string | null>(
     localStorage.getItem("logout") || "X",
@@ -90,7 +89,7 @@ const MainPage = () => {
       setIsLoading(true);
       try {
         const response = await apiClent.get(
-          `/api/v1/performances?sort=${selectedStandard}&page=${page}&limit=${pageLimit}`,
+          `/api/v1/performances?sort=${sortType}&page=${currentPage}&limit=${pageLimit}`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
@@ -104,13 +103,14 @@ const MainPage = () => {
   }, [searchParams, isLogoutProcessed]);
 
   useEffect(() => {
-    searchParams.set("sort", selectedStandard);
-    searchParams.set("page", "1");
+    searchParams.set("sort", sortType);
+    searchParams.delete("page");
     setSearchParams(searchParams);
-  }, [selectedStandard]);
+  }, [sortType]);
 
   const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
     searchParams.set("page", value.toString());
+    setPage(value);
     setSearchParams(searchParams);
   };
 
@@ -147,10 +147,7 @@ const MainPage = () => {
           ))}
         </Slider>
       </Box>
-      <SortSelector
-        setSelectedStandard={setSelectedStandard}
-        currentSelected={selectedStandard}
-      />
+      <SortSelector setSortType={setSortType} currentSort={sortType} />
       {isLoading ? (
         <p>공연 목록을 불러오는 중입니다</p>
       ) : (
