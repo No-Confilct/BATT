@@ -90,7 +90,7 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
 
     private BooleanExpression searchCondition(String keyword) {
         return keyword != null && !keyword.trim().isEmpty()
-            ? performance.title.containsIgnoreCase(keyword).or(performance.venueName.containsIgnoreCase(keyword))
+            ? performance.title.containsIgnoreCase(keyword)
             : null;
     }
 
