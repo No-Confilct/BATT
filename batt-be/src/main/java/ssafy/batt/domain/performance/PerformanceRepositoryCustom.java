@@ -6,7 +6,7 @@ import ssafy.batt.api.controller.performance.response.PerformanceScheduleRespons
 import ssafy.batt.api.controller.performance.response.PerformanceDetailResponse;
 
 public interface PerformanceRepositoryCustom {
-    PerformanceServiceResponse findPerformancesWithSort(String sort, Status status, String search, Pageable pageable);
+    PerformanceServiceResponse findPerformancesWithSort(String sort, Status status, String keyword, Pageable pageable);
     PerformanceScheduleResponse findPerformanceScheduleById(Long performanceId);
     PerformanceDetailResponse findPerformanceDetailById(Long performanceId);
 }
