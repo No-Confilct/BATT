@@ -21,11 +21,11 @@ class TicketPagerAdapter(private val tickets: List<TicketModel>) : RecyclerView.
     inner class TicketViewHolder(val binding: ItemTicketQrBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(ticket: TicketModel) {
 
-            binding.reservationNumberText.text = ticket.reservationNumber
+            binding.reservationNumberText.text = ticket.bookingNumber
             binding.seatText.text = ticket.seat
             binding.priceText.text = ticket.price
             // 임시 QR 코드 표시 (회색 배경에 텍스트)
-            generateTempQRCode(ticket.reservationNumber, binding.qrCodeImageView)
+            generateTempQRCode(ticket.bookingNumber, binding.qrCodeImageView)
         }
 //        val qrCodeImageView: ImageView = itemView.findViewById(R.id.qrCodeImageView)
 //        val reservationNumberText: TextView = itemView.findViewById(R.id.reservationNumberText)

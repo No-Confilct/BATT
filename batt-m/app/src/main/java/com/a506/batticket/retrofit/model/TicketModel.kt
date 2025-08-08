@@ -1,7 +1,8 @@
 package com.a506.batticket.retrofit.model
 
 data class TicketModel(
-    val reservationNumber: String,
+    val bookingNumber: String,
+    val grade: String,
 //    val title: String,
 //    val date: String,
 //    val time: String,

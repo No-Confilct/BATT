@@ -68,6 +68,9 @@ class LoginActivity : AppCompatActivity() {
             UserApiClient.instance.loginWithKakaoAccount(context, callback = callback)
         }
     }
+//    private val naverLogin() {
+//
+//    }
     // 다음 화면으로 넘어가는 함수
     private val openVerificationScreen = {
         // Intent: 다른 컴포넌트(액티비티)를 실행하기 위한 메시지 객체
