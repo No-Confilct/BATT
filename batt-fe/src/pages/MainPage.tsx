@@ -54,7 +54,7 @@ const MainPage = () => {
 
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(
-    parseInt(searchParams.get("page") || "1", 10),
+    parseInt(searchParams.get("page") || "1"),
   );
   const [sortType, setSortType] = useState<string>(
     searchParams.get("sort") || "rating_desc",
@@ -82,7 +82,7 @@ const MainPage = () => {
   useEffect(() => {
     if (!isLogoutProcessed) return; // 로그아웃 처리가 완료될 때까지 대기
 
-    const currentPage = parseInt(searchParams.get("page") || "1", 10);
+    const currentPage = parseInt(searchParams.get("page") || "1");
     setPage(currentPage);
 
     const fetchData = async () => {
@@ -108,10 +108,13 @@ const MainPage = () => {
     setSearchParams(searchParams);
   }, [sortType]);
 
-  const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
-    searchParams.set("page", value.toString());
-    setPage(value);
+  useEffect(() => {
+    searchParams.set("page", page.toString());
     setSearchParams(searchParams);
+  }, [page]);
+
+  const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
+    setPage(value);
   };
 
   return (
