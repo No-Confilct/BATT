@@ -30,15 +30,15 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
     private final JPAQueryFactory queryFactory;
 
     @Override
-    public PerformanceServiceResponse findPerformancesWithSort(String sort, Status status, String search, Pageable pageable) {
-        List<PerformanceServiceResponse.PerformanceInfo> performances = fetchPerformances(sort, status, search, pageable);
-        long totalCount = countPerformances(status, search);
+    public PerformanceServiceResponse findPerformancesWithSort(String sort, Status status, String keyword, Pageable pageable) {
+        List<PerformanceServiceResponse.PerformanceInfo> performances = fetchPerformances(sort, status, keyword, pageable);
+        long totalCount = countPerformances(status, keyword);
         int totalPages = calculateTotalPages(totalCount, pageable.getPageSize());
 
         return new PerformanceServiceResponse(performances, totalCount, totalPages);
     }
 
-    private List<PerformanceServiceResponse.PerformanceInfo> fetchPerformances(String sort, Status status, String search, Pageable pageable) {
+    private List<PerformanceServiceResponse.PerformanceInfo> fetchPerformances(String sort, Status status, String keyword, Pageable pageable) {
         return queryFactory
                 .select(Projections.constructor(
                         PerformanceServiceResponse.PerformanceInfo.class,
@@ -55,7 +55,7 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
                 .from(performance)
                 .leftJoin(performanceSchedule).on(performance.id.eq(performanceSchedule.performance.id))
                 .leftJoin(review).on(performance.id.eq(review.performance.id))
-                .where(statusCondition(status), searchCondition(search))
+                .where(statusCondition(status), searchCondition(keyword))
                 .groupBy(getGroupByFields())
                 .orderBy(getOrderSpecifier(sort))
                 .offset(pageable.getOffset())
@@ -63,11 +63,11 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
                 .fetch();
     }
 
-    private long countPerformances(Status status, String search) {
+    private long countPerformances(Status status, String keyword) {
         return Optional.ofNullable(queryFactory
                 .select(performance.count())
                 .from(performance)
-                .where(statusCondition(status), searchCondition(search))
+                .where(statusCondition(status), searchCondition(keyword))
                 .fetchOne())
                 .orElse(0L);
     }
@@ -88,9 +88,9 @@ public class PerformanceRepositoryImpl implements PerformanceRepositoryCustom {
         return status != null ? performance.status.eq(status) : null;
     }
 
-    private BooleanExpression searchCondition(String search) {
-        return search != null && !search.trim().isEmpty() 
-            ? performance.title.containsIgnoreCase(search).or(performance.venueName.containsIgnoreCase(search))
+    private BooleanExpression searchCondition(String keyword) {
+        return keyword != null && !keyword.trim().isEmpty()
+            ? performance.title.containsIgnoreCase(keyword).or(performance.venueName.containsIgnoreCase(keyword))
             : null;
     }
 
