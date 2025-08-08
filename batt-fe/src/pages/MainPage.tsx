@@ -4,12 +4,12 @@ import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
 import apiClent from "../lib/axios";
 import type { Performance } from "../types/Performance";
-import PaginationComponent from "../components/PaginationComponent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { DeleteToken } from "../lib/api/auth";
-import { usePageStore } from "../stores/pageStore";
+import { Pagination } from "@mui/material";
+import { useSearchParams } from "react-router-dom";
 
 const settings = {
   dots: true,
@@ -52,14 +52,16 @@ const pageLimit = 12;
 
 const MainPage = () => {
 
-  const moving = usePageStore((state)=> state.moving);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [totalPages, setTotalPages] = useState<number>(4);
-  const [page, setPage] = useState<number>(usePageStore((state)=>state.pageNumber) || 1);
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const [page, setPage] = useState<number>(parseInt(searchParams.get("page") || "1", 10));
+
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
-    useState<string>(usePageStore.getState().sortType);
+    useState<string>(searchParams.get("sort") || "rating_desc");
+
   const [logout, setLogout] = useState<string | null>(localStorage.getItem("logout") || "X");
   const [isLogoutProcessed, setIsLogoutProcessed] = useState(false);
 
@@ -77,11 +79,9 @@ const MainPage = () => {
   // 로그아웃 처리가 완료된 후에 공연 목록 불러오기
   useEffect(() => {
     if (!isLogoutProcessed) return; // 로그아웃 처리가 완료될 때까지 대기
-    
-    if (moving === "o") {
-      usePageStore.getState().setMoving("x");
-      usePageStore.getState().setPageNumber(1);
-    };
+
+    const currentPage = parseInt(searchParams.get("page") || "1", 10);
+    setPage(currentPage);
 
     const fetchData = async () => {
       setIsLoading(true);
@@ -98,19 +98,18 @@ const MainPage = () => {
       }
     };
     fetchData();
-  }, [selectedStandard, page, isLogoutProcessed]);
-
-  // useEffect(()=>{
-  //   if (localStorage.getItem("moving")===) {}
-  // }, []);
+  }, [selectedStandard, isLogoutProcessed]);
 
   useEffect(() => {
-    usePageStore.getState().setPageNumber(page);
-  }, [page]);
+    searchParams.set("sort", selectedStandard);
+    setSearchParams(searchParams);
+  }, [selectedStandard])
 
-  useEffect(() => {
-    usePageStore.getState().setSortType(selectedStandard);
-  }, [selectedStandard]);
+  const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
+    searchParams.set("page", value.toString());
+    setSearchParams(searchParams);
+  };
+
 
   return (
     <Box
@@ -147,18 +146,17 @@ const MainPage = () => {
       </Box>
       <SortSelector
         setSelectedStandard={setSelectedStandard}
-        setPage={setPage}
         currentSelected={selectedStandard}
       />
       {isLoading ? (
-        <p>loading...</p>
+        <p>공연 목록을 불러오는 중입니다</p>
       ) : (
         <MainPerformanceList performances={performances} />
       )}
-      <PaginationComponent
-        totalPages={totalPages}
-        setPage={setPage}
-        currentPage={page}
+      <Pagination
+        count={totalPages}
+        page={page}
+        onChange={handleChange}
       />
     </Box>
   );

@@ -17,18 +17,18 @@ const sortStandards: standard[] = [
 
 interface Props {
   setSelectedStandard: React.Dispatch<React.SetStateAction<string>>;
-  setPage: React.Dispatch<React.SetStateAction<number>>;
   currentSelected: string;
 }
 
-const SortSelector: React.FC<Props> = ({ setSelectedStandard, setPage, currentSelected }) => {
+const SortSelector: React.FC<Props> = ({ setSelectedStandard, currentSelected }) => {
+  
   const handleChange = (
     _: React.SyntheticEvent | null,
     newValue: string | null,
   ) => {
     if (newValue !== null) {
       setSelectedStandard(newValue);
-      setPage(1);
+
     }
   };
 

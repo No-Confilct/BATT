@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import TransferPerformanceList from "../components/transferPerformanceList/TransferPerformanceList";
 import type { TransferPerformance } from "../types/Performance";
 import { Box } from "@mui/joy";
-import PaginationComponent from "../components/PaginationComponent";
 import SortSelector from "../components/SortSelector";
 import apiClent from "../lib/axios";
+import { useSearchParams } from "react-router-dom";
+import { Pagination } from "@mui/material";
 
 const pageLimit = 10;
 const sortTypeConvert = {
@@ -15,7 +16,10 @@ const sortTypeConvert = {
 } as const;
 
 const TransferPerformancePage = () => {
-  const [totalPages, setTotalPages] = useState<number>(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+
+  const [totalPages, setTotalPages] = useState<number>(4);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -23,6 +27,9 @@ const TransferPerformancePage = () => {
     useState<string>("rating_desc");
 
   useEffect(() => {
+    const currentPage = parseInt(searchParams.get("page") || "1", 10);
+    setPage(currentPage);
+
     const fetchData = async () => {
       setIsLoading(true);
       try {
@@ -40,7 +47,17 @@ const TransferPerformancePage = () => {
       }
     };
     fetchData();
-  }, [selectedStandard, page]);
+  }, [page, searchParams]);
+
+  useEffect(() => {
+    searchParams.set("sort", selectedStandard);
+    setSearchParams(searchParams);
+  }, [selectedStandard])
+
+  const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
+    searchParams.set("page", value.toString());
+    setSearchParams(searchParams);
+  };
 
   return (
     <Box
@@ -57,7 +74,7 @@ const TransferPerformancePage = () => {
     >
       <SortSelector
         setSelectedStandard={setSelectedStandard}
-        setPage={setPage}
+        currentSelected={selectedStandard}
       />
 
       {isLoading ? (
@@ -65,10 +82,10 @@ const TransferPerformancePage = () => {
       ) : (
         <TransferPerformanceList performances={performances} />
       )}
-      <PaginationComponent
-        totalPages={totalPages}
-        setPage={setPage}
-        currentPage={page}
+      <Pagination
+        count={totalPages}
+        page={page}
+        onChange={handleChange}
       />
     </Box>
   );
