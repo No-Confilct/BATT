@@ -1,6 +1,7 @@
 package ssafy.batt.api.service.transfer.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -28,6 +29,8 @@ public class TransferDetailResponse {
 
   private List<String> seatNumber;
 
+  private Instant transferEndDateTime;
+
   private Status status;
 
   private TransferDetailResponse(Transfer transfer, Booking booking) {
@@ -40,6 +43,7 @@ public class TransferDetailResponse {
         .stream()
         .map(bookingSeat -> bookingSeat.getSeat().generateFormattingSeatNumber())
         .toList();
+    this.transferEndDateTime = transfer.getTransferEndDateTime();
     this.status = transfer.getStatus();
   }
 

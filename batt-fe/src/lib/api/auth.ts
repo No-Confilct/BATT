@@ -1,6 +1,5 @@
 import apiClient from "../axios";
 import { useAuthStore } from "../../stores/authStore";
-import { useNavigate } from "react-router-dom";
 
 export const AccessTokenIssue = async () => {
   try {
@@ -23,10 +22,8 @@ export const AccessTokenIssue = async () => {
 
 export const DeleteToken = async () => {
   const response = await apiClient.post("/api/v1/members/logout");
-  const navigate = useNavigate();
   if (response.status === 200) {
     useAuthStore.getState().clearAccessToken();
     console.log("엑세스 토큰 삭제");
-    navigate("/");
   }
 };

@@ -15,7 +15,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
@@ -47,7 +47,7 @@ public class Transfer extends BaseEntity {
 
   private Integer currentHighestBid;
 
-  private LocalDateTime auctionEndDate;
+  private Instant transferEndDateTime;
 
   @Enumerated(STRING)
   private Status status = ACTIVE;
@@ -61,15 +61,15 @@ public class Transfer extends BaseEntity {
   @OneToOne(mappedBy = "transferAuction")
   private TransferResult transferResult;
 
-  private Transfer(Booking booking, Member member, int currentHighestBid, LocalDateTime auctionEndDate) {
+  private Transfer(Booking booking, Member member, int currentHighestBid, Instant transferEndDateTime) {
     this.booking = booking;
     this.seller = member;
     this.currentHighestBid = currentHighestBid;
-    this.auctionEndDate = auctionEndDate;
+    this.transferEndDateTime = transferEndDateTime;
   }
 
-  public static Transfer from(Member member, Booking booking, LocalDateTime auctionEndDate) {
-    return new Transfer(booking, member, 0, auctionEndDate);
+  public static Transfer from(Member member, Booking booking, Instant transferEndDateTime) {
+    return new Transfer(booking, member, 0, transferEndDateTime);
   }
 
   public void updateHighestBid(Integer newHighestBid) {

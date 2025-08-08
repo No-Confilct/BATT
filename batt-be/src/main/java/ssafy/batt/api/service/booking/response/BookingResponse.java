@@ -4,8 +4,8 @@ import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import lombok.Builder;
@@ -37,13 +37,12 @@ public class BookingResponse {
 
   private Status status;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime bookingCreatedAt;
+  private Instant bookingCreatedAt;
 
   @Builder
   private BookingResponse(Long bookingId, String title, List<String> bookingNumbers, String orderId,
       LocalDate performanceDate, LocalTime performanceTime, Integer seatCount, String venueName, Status status,
-      LocalDateTime bookingCreatedAt) {
+      Instant bookingCreatedAt) {
     this.bookingId = bookingId;
     this.title = title;
     this.bookingNumbers = bookingNumbers;
@@ -59,7 +58,7 @@ public class BookingResponse {
   public static BookingResponse of(
       Booking booking,
       List<String> bookingNumbers,
-      LocalDateTime bookingCreatedAt
+      Instant bookingCreatedAt
   ) {
     return BookingResponse.builder().
         bookingId(booking.getId())
