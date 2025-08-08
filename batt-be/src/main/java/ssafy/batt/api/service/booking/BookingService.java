@@ -75,7 +75,7 @@ public class BookingService {
 
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
     taskScheduler.schedule(() -> transferSchedulerService.processTransferCompletion(transfer.getId()),
-        transfer.getAuctionEndDate().atZone(systemDefault()).toInstant());
+        transfer.getTransferEndDateTime().atZone(systemDefault()).toInstant());
   }
 
   private static boolean isPagination(Optional<Integer> page, Optional<Integer> size) {

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import ssafy.batt.api.controller.booking.request.BookingTransferCreateRequest;
+import ssafy.batt.api.controller.transfer.request.BookingTransferCreateRequest;
 import ssafy.batt.api.controller.booking.response.SnowflakeResponse;
 import ssafy.batt.api.service.booking.BookingService;
 import ssafy.batt.api.service.booking.request.BookingTransferCreateServiceRequest;

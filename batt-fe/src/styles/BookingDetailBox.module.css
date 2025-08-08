@@ -43,6 +43,39 @@
   color: #888;
 }
 
+/* 결제 정보 섹션을 위한 별도 스타일 */
+.paymentGrid {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.paymentGrid span:nth-child(odd) {
+  background-color: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+}
+
+.paymentGrid span:nth-child(even) {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.paymentGrid span:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
 .sectionTitle {
   font-size: 20px;
   font-weight: 700;
@@ -69,13 +102,14 @@
 .table {
   width: 100%;
   border-collapse: collapse;
+  text-align: center;
 }
 
 .table th,
 .table td {
   padding: 12px 15px;
   border-bottom: 1px solid #e0e0e0;
-  text-align: left;
+  text-align: center;
 }
 
 .table th {
