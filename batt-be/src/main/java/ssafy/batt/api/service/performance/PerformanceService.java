@@ -21,9 +21,9 @@ public class PerformanceService {
 
     private final PerformanceRepository performanceRepository;
 
-    public PerformanceListResponse getPerformances(String sort, int limit, int page, Status status, String search) {
+    public PerformanceListResponse getPerformances(String sort, int limit, int page, Status status, String keyword) {
         Pageable pageable = createPageable(page, limit);
-        PerformanceServiceResponse serviceResponse = performanceRepository.findPerformancesWithSort(sort, status, search, pageable);
+        PerformanceServiceResponse serviceResponse = performanceRepository.findPerformancesWithSort(sort, status, keyword, pageable);
         
         return createPerformanceListResponse(serviceResponse, page, limit);
     }
