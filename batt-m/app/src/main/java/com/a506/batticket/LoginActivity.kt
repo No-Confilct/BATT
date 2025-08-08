@@ -1,10 +1,17 @@
 package com.a506.batticket
 
+import android.content.ContentValues.TAG
+import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import com.a506.batticket.databinding.ActivityLoginBinding
+import com.kakao.sdk.auth.model.OAuthToken
+import com.kakao.sdk.common.model.ClientError
+import com.kakao.sdk.common.model.ClientErrorCause
+import com.kakao.sdk.user.UserApiClient
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -13,18 +20,13 @@ class LoginActivity : AppCompatActivity() {
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        // 다음 화면으로 넘어가는 함수
-        val openVerificationScreen = {
-            // Intent: 다른 컴포넌트(액티비티)를 실행하기 위한 메시지 객체
-            val intent = Intent(this, VerificationActivity::class.java)
-            startActivity(intent)
-        }
+
 
         // 카카오 로그인 버튼 클릭 시
         binding.kakaoLoginButton.setOnClickListener {
             // (실제로는 카카오 SDK 로그인 로직 호출 후 성공 시 화면 전환)
+            kakaoLogin(this)
 
-            openVerificationScreen()
         }
 
         // 네이버 로그인 버튼 클릭 시
@@ -33,6 +35,44 @@ class LoginActivity : AppCompatActivity() {
             openVerificationScreen()
         }
     }
+    private fun kakaoLogin(context: Context) {
+        val callback: (OAuthToken?, Throwable?) -> Unit = { token, error ->
+            if (error != null) {
+                Log.e("kakao", "로그인 실패", error)
+            }
+            else if (token != null) {
+                Log.i("kakao", "로그인 성공 ${token.accessToken}")
+                openVerificationScreen()
+            }
 
+        }
+        if (UserApiClient.instance.isKakaoTalkLoginAvailable(context)) {
+            UserApiClient.instance.loginWithKakaoTalk(context) { token, error ->
+                if (error != null) {
+                    Log.e(TAG, "카카오톡으로 로그인 실패", error)
+
+                    // 사용자가 카카오톡 설치 후 디바이스 권한 요청 화면에서 로그인을 취소한 경우,
+                    // 의도적인 로그인 취소로 보고 카카오계정으로 로그인 시도 없이 로그인 취소로 처리 (예: 뒤로 가기)
+                    if (error is ClientError && error.reason == ClientErrorCause.Cancelled) {
+                        return@loginWithKakaoTalk
+                    }
+
+                    // 카카오톡에 연결된 카카오계정이 없는 경우, 카카오계정으로 로그인 시도
+                    UserApiClient.instance.loginWithKakaoAccount(context, callback = callback)
+                } else if (token != null) {
+                    Log.i(TAG, "카카오톡으로 로그인 성공 ${token.accessToken}")
+                    openVerificationScreen()
+                }
+            }
+        } else {
+            UserApiClient.instance.loginWithKakaoAccount(context, callback = callback)
+        }
+    }
+    // 다음 화면으로 넘어가는 함수
+    private val openVerificationScreen = {
+        // Intent: 다른 컴포넌트(액티비티)를 실행하기 위한 메시지 객체
+        val intent = Intent(this, VerificationActivity::class.java)
+        startActivity(intent)
+    }
 
 }

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.konan.properties.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -15,6 +17,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "NATIVE_APP_KEY", "\"${getLocalProperty("NATIVE_APP_KEY")}\"")
+        manifestPlaceholders["NATIVE_APP_KEY"] = getLocalProperty("NATIVE_APP_KEY")
+
     }
 
     buildTypes {
@@ -35,7 +40,14 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
+}
+
+fun getLocalProperty(key: String) :String {
+    val properties = Properties()
+    properties.load(File(rootDir, "local.properties").inputStream())
+    return properties.getProperty(key)
 }
 
 dependencies {
