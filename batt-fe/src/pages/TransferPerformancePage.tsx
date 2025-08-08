@@ -19,7 +19,9 @@ const TransferPerformancePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [page, setPage] = useState<number>(1);
+  const [page, setPage] = useState<number>(
+    parseInt(searchParams.get("page") || "1", 10),
+  );
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedStandard, setSelectedStandard] =
@@ -39,6 +41,7 @@ const TransferPerformancePage = () => {
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.transfers);
+        console.log(response.data)
       } catch (error) {
         console.error("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
@@ -50,6 +53,7 @@ const TransferPerformancePage = () => {
 
   useEffect(() => {
     searchParams.set("sort", selectedStandard);
+    searchParams.set("page", "1");
     setSearchParams(searchParams);
   }, [selectedStandard]);
 
@@ -77,7 +81,7 @@ const TransferPerformancePage = () => {
       />
 
       {isLoading ? (
-        <p>loading...</p>
+        <p>공연 목록을 불러오는 중입니다</p>
       ) : (
         <TransferPerformanceList performances={performances} />
       )}

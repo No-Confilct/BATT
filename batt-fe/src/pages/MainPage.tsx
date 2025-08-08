@@ -101,10 +101,11 @@ const MainPage = () => {
       }
     };
     fetchData();
-  }, [selectedStandard, isLogoutProcessed]);
+  }, [searchParams, isLogoutProcessed]);
 
   useEffect(() => {
     searchParams.set("sort", selectedStandard);
+    searchParams.set("page", "1");
     setSearchParams(searchParams);
   }, [selectedStandard]);
 

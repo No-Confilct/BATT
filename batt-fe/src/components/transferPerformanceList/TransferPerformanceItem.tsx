@@ -74,8 +74,8 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
             whiteSpace: "normal",
             textOverflow: "ellipsis",
             display: "-webkit-box",
-            "-webkit-line-clamp": "2",
-            "-webkitBoxOrient": "vertical",
+            "WebkitLineClamp": "2",
+            "WebkitBoxOrient": "vertical",
             wordBreak: "break-word",
           }}
           level="h4"

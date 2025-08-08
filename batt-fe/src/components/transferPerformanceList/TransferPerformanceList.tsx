@@ -35,7 +35,7 @@ const TransferPerformanceList = ({ performances }: Props) => {
         >
           {performances.map((performance) => (
             <TransferPerformanceItem
-              key={performance.id}
+              key={performance.performanceId}
               performanceInfo={performance}
             />
           ))}
