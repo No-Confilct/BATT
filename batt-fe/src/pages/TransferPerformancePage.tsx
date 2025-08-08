@@ -18,7 +18,7 @@ const sortTypeConvert = {
 const TransferPerformancePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [totalPages, setTotalPages] = useState<number>(4);
+  const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
