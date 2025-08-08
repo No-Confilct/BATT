@@ -2,7 +2,8 @@ package ssafy.batt.domain.booking;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
-import static ssafy.batt.domain.booking.Status.PENDING;
+import static java.time.Instant.now;
+import static ssafy.batt.domain.booking.Status.CONFIRMED;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,7 +15,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
@@ -36,21 +37,21 @@ public class Booking extends BaseEntity {
   private Long id;
 
   @Column(unique = true, nullable = false)
-  private String bookingNumber;
+  private String orderId;
 
   private Integer seatCount;
 
   private Integer totalAmount;
 
   @Enumerated(STRING)
-  private Status status = PENDING;
+  private Status status = CONFIRMED;
 
   @Enumerated(STRING)
   private PaymentMethod paymentMethod;
 
   private String paymentKey;
 
-  private LocalDateTime cancelledDate;
+  private Instant cancelledDate;
 
   private Integer cancellationFee;
 
@@ -74,4 +75,27 @@ public class Booking extends BaseEntity {
   @OneToMany(mappedBy = "booking")
   private final List<Review> reviews = new ArrayList<>();
 
+  protected Booking() {
+  }
+
+  public Booking(String orderId, Integer seatCount, Integer totalAmount,
+      PaymentMethod paymentMethod, String paymentKey, Member member,
+      PerformanceSchedule performanceSchedule) {
+    this.orderId = orderId;
+    this.seatCount = seatCount;
+    this.totalAmount = totalAmount;
+    this.paymentMethod = paymentMethod;
+    this.paymentKey = paymentKey;
+    this.member = member;
+    this.performanceSchedule = performanceSchedule;
+  }
+
+  public void confirmBooking() {
+    this.status = Status.CONFIRMED;
+  }
+
+  public void cancelBooking() {
+    this.status = Status.CANCELLED;
+    this.cancelledDate = now();
+  }
 }

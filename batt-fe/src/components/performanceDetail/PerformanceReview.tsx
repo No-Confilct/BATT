@@ -1,88 +1,54 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import styles from "@styles/PerformanceReview.module.css";
 import ReviewModal from "./ReviewModal";
-import Star from "@mui/icons-material/Star";
-import StarBorder from "@mui/icons-material/StarBorder";
-import StarHalf from "@mui/icons-material/StarHalf";
+import StarRating from "../common/StarRating";
+import { fetchReviewsByPerformance } from "../../lib/api/reviews";
+import type { PerformanceReviewPage } from "../../types/ReviewPage";
 
-interface Review {
-  id: number;
-  author: string;
-  rating: number;
-  date: string;
-  title: string;
-  content: string;
+interface PerformanceReviewProps {
+  performanceId: number;
 }
 
-const StarRating = ({ rating }: { rating: number }) => {
-  const fullStars = Math.floor(rating);
-  const halfStar = rating % 1 >= 0.5 ? 1 : 0;
-  const emptyStars = 5 - fullStars - halfStar;
-  return (
-    <>
-      {[...Array(fullStars)].map((_, i) => (
-        <Star key={`full-${i}`} />
-      ))}
-      {halfStar === 1 && <StarHalf key="half" />}
-      {[...Array(emptyStars)].map((_, i) => (
-        <StarBorder key={`empty-${i}`} />
-      ))}
-    </>
-  );
-};
-
-const PerformanceReview = () => {
-  const [allReviews, setAllReviews] = useState<Review[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
+const PerformanceReview: React.FC<PerformanceReviewProps> = ({
+  performanceId,
+}) => {
+  const [currentPage, setCurrentPage] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const reviewsPerPage = 20;
+  const reviewsPerPage = 10;
 
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        setIsLoading(true);
-        const response = await fetch("/data/reviews.json");
-        const data: Review[] = await response.json();
-        setAllReviews(data.sort((a, b) => b.id - a.id));
-      } catch (error) {
-        console.error("Failed to fetch reviews:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  const {
+    data: reviewData,
+    isLoading,
+    isError,
+  } = useQuery<PerformanceReviewPage, Error>({
+    queryKey: ["performanceReviews", performanceId, currentPage],
+    queryFn: () =>
+      fetchReviewsByPerformance({
+        performanceId,
+        page: currentPage,
+        size: reviewsPerPage,
+      }),
+    enabled: !!performanceId,
+    placeholderData: (previousData) => previousData,
+  });
 
-    fetchReviews();
-  }, []);
-
-  const totalPages = Math.ceil(allReviews.length / reviewsPerPage);
-  const currentReviews = allReviews.slice(
-    (currentPage - 1) * reviewsPerPage,
-    currentPage * reviewsPerPage,
-  );
-
-  const averageRating =
-    allReviews.length > 0
-      ? (
-          allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length
-        ).toFixed(1)
-      : "0.0";
+  const averageRating = reviewData?.averageRating ?? 0;
+  const totalReviews = reviewData?.pageInfo.totalElements ?? 0;
+  const reviews = reviewData?.reviews ?? [];
 
   const renderPageNumbers = () => {
+    if (!reviewData) return null;
     const pageNumbers = [];
-    const maxPagesToShow = 10;
-    const startPage =
-      Math.floor((currentPage - 1) / maxPagesToShow) * maxPagesToShow + 1;
-    const endPage = Math.min(startPage + maxPagesToShow - 1, totalPages);
-
-    for (let i = startPage; i <= endPage; i++) {
+    const totalPages = reviewData.pageInfo.totalPages;
+    for (let i = 0; i < totalPages; i++) {
       pageNumbers.push(
         <button
           key={i}
           onClick={() => setCurrentPage(i)}
           className={currentPage === i ? styles.activePage : ""}
         >
-          {i}
+          {i + 1}
         </button>,
       );
     }
@@ -91,6 +57,12 @@ const PerformanceReview = () => {
 
   if (isLoading) {
     return <div className={styles.container}>리뷰를 불러오는 중...</div>;
+  }
+
+  if (isError) {
+    return (
+      <div className={styles.container}>리뷰를 불러오는 데 실패했습니다.</div>
+    );
   }
 
   return (
@@ -117,57 +89,77 @@ const PerformanceReview = () => {
       <div className={styles.ratingSection}>
         <h3>관람 평점</h3>
         <div className={styles.stars}>
-          <StarRating rating={parseFloat(averageRating)} />
+          <StarRating rating={averageRating} readOnly={true} size="large" />
         </div>
-        <span className={styles.ratingValue}>{averageRating}</span>
-        <p>총 {allReviews.length} 개</p>
+        <span className={styles.ratingValue}>
+          {averageRating.toFixed(1)} / 10
+        </span>
+        <p>총 {totalReviews} 개</p>
       </div>
 
       <hr className={styles.divider} />
 
       <div className={styles.reviewList}>
-        {currentReviews.map((review) => (
-          <div key={review.id} className={styles.reviewCard}>
-            <div className={styles.reviewCardHeader}>
-              <div className={styles.reviewRating}>
-                <StarRating rating={review.rating} />
+        {reviews.length > 0 ? (
+          reviews.map((review) => (
+            <div key={review.id} className={styles.reviewCard}>
+              <div className={styles.reviewCardHeader}>
+                <div className={styles.reviewRating}>
+                  <StarRating rating={review.rating} readOnly={true} />
+                </div>
+                <div className={styles.reviewMeta}>
+                  <span>{review.email}</span> | <span>예매자</span> |{" "}
+                  <span>{review.createdAt}</span>
+                </div>
               </div>
-              <div className={styles.reviewMeta}>
-                <span>{review.author}</span> | <span>예매자</span> |{" "}
-                <span>{review.date}</span>
-              </div>
+              <p className={styles.reviewContent}>{review.content}</p>
             </div>
-            <h4 className={styles.reviewTitle}>{review.title}</h4>
-            <p className={styles.reviewContent}>{review.content}</p>
-            <button className={styles.readMore}>더보기 ▼</button>
-          </div>
-        ))}
+          ))
+        ) : (
+          <div className={styles.emptyReview}>아직 등록된 리뷰가 없습니다!</div>
+        )}
       </div>
 
-      <div className={styles.pagination}>
-        <button onClick={() => setCurrentPage(1)} disabled={currentPage === 1}>
-          &lt;&lt;
-        </button>
-        <button
-          onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-          disabled={currentPage === 1}
-        >
-          &lt;
-        </button>
-        {renderPageNumbers()}
-        <button
-          onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-          disabled={currentPage === totalPages}
-        >
-          &gt;
-        </button>
-        <button
-          onClick={() => setCurrentPage(totalPages)}
-          disabled={currentPage === totalPages}
-        >
-          &gt;&gt;
-        </button>
-      </div>
+      {totalReviews > 0 && (
+        <div className={styles.pagination}>
+          <button
+            onClick={() => setCurrentPage(0)}
+            disabled={currentPage === 0}
+          >
+            &lt;&lt;
+          </button>
+          <button
+            onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
+            disabled={currentPage === 0}
+          >
+            &lt;
+          </button>
+          {renderPageNumbers()}
+          <button
+            onClick={() =>
+              setCurrentPage((p) => {
+                const totalPages = reviewData?.pageInfo.totalPages ?? 1;
+                return Math.min(totalPages - 1, p + 1);
+              })
+            }
+            disabled={
+              !reviewData || currentPage === reviewData.pageInfo.totalPages - 1
+            }
+          >
+            &gt;
+          </button>
+          <button
+            onClick={() =>
+              setCurrentPage((reviewData?.pageInfo.totalPages ?? 1) - 1)
+            }
+            disabled={
+              !reviewData || currentPage === reviewData.pageInfo.totalPages - 1
+            }
+          >
+            &gt;&gt;
+          </button>
+        </div>
+      )}
 
       {/* 운영규정 모달 */}
       <ReviewModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>

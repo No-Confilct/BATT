@@ -4,11 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import styles from "../../styles/MyBookingBox.module.css";
 import type { BookingListPage } from "../../types/BookingListPage";
 import { fetchBookings } from "../../lib/api/bookings";
+import { useAuthStore } from "../../stores/authStore";
 
 const MyBookingBox: React.FC = () => {
   const [page, setPage] = useState(0);
   const navigate = useNavigate();
-  const memberId = 1;
+  const { memberId } = useAuthStore();
   const pageSize = 10;
 
   const {
@@ -18,7 +19,11 @@ const MyBookingBox: React.FC = () => {
     error,
   } = useQuery<BookingListPage, Error>({
     queryKey: ["bookings", memberId, page],
-    queryFn: () => fetchBookings({ memberId, page, size: pageSize }),
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchBookings({ memberId, page, size: pageSize });
+    },
+    enabled: !!memberId,
     placeholderData: (previousData) => previousData,
   });
 
@@ -47,6 +52,18 @@ const MyBookingBox: React.FC = () => {
   if (isError) return <div>에러: {error.message}</div>;
   if (!bookingData) return <div>예매 내역을 불러올 수 없습니다.</div>;
 
+  // 예매 내역이 비어있는 경우
+  if (bookingData.bookings.length === 0) {
+    return (
+      <div className={styles.box}>
+        <div className={styles.emptyState}>
+          <p>아직 예매 내역이 없습니다!</p>
+          <p>첫 공연을 예매해보세요 🎭</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.box}>
       <table className={styles.table}>
@@ -69,10 +86,10 @@ const MyBookingBox: React.FC = () => {
               className={styles.clickableRow}
             >
               <td>{page * pageSize + index + 1}</td>
-              <td>{booking.bookingCreatedAt}</td>
-              <td>{booking.bookingNumber}</td>
+              <td>{booking.bookingCreatedAt.split('T')[0]}</td>
+              <td>{booking.orderId}</td>
               <td>{booking.title}</td>
-              <td>{booking.showDate}</td>
+              <td>{booking.performanceDate}</td>
               <td>{booking.seatCount}매</td>
               <td>
                 <span

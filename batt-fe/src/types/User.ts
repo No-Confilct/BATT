@@ -5,5 +5,5 @@ export interface User {
   birth: string;
   phoneNumber: string;
   email: string;
-  provider: string;
+  providerType: string;
 }

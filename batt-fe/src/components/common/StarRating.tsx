@@ -14,6 +14,8 @@ const StarRating: React.FC<StarRatingProps> = ({
   readOnly = false,
   size = "medium",
 }) => {
+  const valueIn5Scale = readOnly ? Math.round(rating) / 2 : rating / 2;
+
   const handleChange = (
     _event: React.SyntheticEvent,
     newValue: number | null,
@@ -25,17 +27,17 @@ const StarRating: React.FC<StarRatingProps> = ({
 
   const sxProps: SxProps<Theme> = {
     "& .MuiRating-iconFilled": {
-      color: "#ffc107",
+      color: "#FFD700",
     },
     "& .MuiRating-iconHover": {
-      color: "#ffb300",
+      color: "#FFC700",
     },
   };
 
   return (
     <Rating
-      name="star-rating"
-      value={rating / 2}
+      name="customized-star-rating"
+      value={valueIn5Scale}
       onChange={handleChange}
       precision={0.5}
       max={5}

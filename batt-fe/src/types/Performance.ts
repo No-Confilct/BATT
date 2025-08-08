@@ -11,6 +11,7 @@ export type Performance = {
 
 export type TransferPerformance = Performance & {
   transferTicketCount: number;
+  performanceId: number;
 };
 
 // 미정.

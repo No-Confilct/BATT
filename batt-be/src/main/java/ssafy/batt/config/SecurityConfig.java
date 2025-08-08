@@ -1,19 +1,22 @@
 package ssafy.batt.config;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
 import org.springframework.security.config.annotation.web.configurers.FormLoginConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HttpBasicConfigurer;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import ssafy.batt.api.service.auth.CustomOAuth2UserService;
 import ssafy.batt.api.service.auth.CustomOidcUserService;
+import ssafy.batt.common.filter.JwtAuthenticationFilter;
 import ssafy.batt.common.handler.OAuth2AuthenticationFailureHandler;
 import ssafy.batt.common.handler.OAuth2AuthenticationSuccessHandler;
 
@@ -24,23 +27,22 @@ public class SecurityConfig {
 
   private final CustomOidcUserService customOidcUserService;
   private final CustomOAuth2UserService customOAuth2UserService;
+  private final JwtAuthenticationFilter jwtAuthenticationFilter;
   private final OAuth2AuthenticationSuccessHandler oAuth2AuthenticationSuccessHandler;
   private final OAuth2AuthenticationFailureHandler oAuth2AuthenticationFailureHandler;
 
   @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  public SecurityFilterChain securityFilterChain(HttpSecurity http)
+      throws Exception {
 
     http
         .csrf(CsrfConfigurer::disable)
         .httpBasic(HttpBasicConfigurer::disable)
         .formLogin(FormLoginConfigurer::disable)
-        .logout(LogoutConfigurer::disable)
-        .authorizeHttpRequests(auth -> auth
-            .anyRequest().permitAll()
-        );
+        .logout(LogoutConfigurer::disable);
 
     http
-        .oauth2Client(Customizer.withDefaults())
+        .oauth2Client(withDefaults())
         .oauth2Login(oauth2 -> oauth2
             .userInfoEndpoint(userInfo -> userInfo
                 .oidcUserService(customOidcUserService)
@@ -50,8 +52,14 @@ public class SecurityConfig {
             .failureHandler(oAuth2AuthenticationFailureHandler)
         );
 
+    http
+        .authorizeHttpRequests(auth -> auth
+            .anyRequest().permitAll()
+        )
+        .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
     http.sessionManagement(
-        session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+        session -> session.sessionCreationPolicy(STATELESS)
     );
 
     return http.build();

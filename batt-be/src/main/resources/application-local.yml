@@ -74,11 +74,11 @@ spring:
               - email               # 네이버계정(이메일)
 
 jwt:
-    secret: ${JWT.SECRET}
+  secret: ${JWT.SECRET}
 
 host:
-  backend: ${HOST.LOCAL.BACKEND_HOST}
-  frontend: ${HOST.LOCAL.FRONTEND_HOST}
+  allowed-origins: ${HOST.ALLOWED-ORIGINS}
+  frontend: ${HOST.FRONTEND}
 
 # Logging config
 logging:

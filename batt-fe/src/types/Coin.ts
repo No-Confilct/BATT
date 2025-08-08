@@ -3,6 +3,6 @@ export interface Coin {
   amount: number;
   description: string;
   status: "EARNED" | "SPENT";
-  remainingCoin: number;
+  remainCoin: number;
   logCreatedAt: string;
 }

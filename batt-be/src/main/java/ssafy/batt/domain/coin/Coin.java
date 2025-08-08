@@ -30,7 +30,7 @@ public class Coin extends BaseEntity {
 
   private Long amount;
 
-  private Long remainingCoin;
+  private Long remainCoin;
 
   @Enumerated(STRING)
   private TransactionType transactionType;
