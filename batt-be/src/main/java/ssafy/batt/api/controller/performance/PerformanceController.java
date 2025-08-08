@@ -25,9 +25,9 @@ public class PerformanceController {
             @RequestParam(defaultValue = "12") int limit,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(required = false) Status status,
-            @RequestParam(required = false) String search
+            @RequestParam(required = false) String keyword
     ) {
-        return performanceService.getPerformances(sort, limit, page, status, search);
+        return performanceService.getPerformances(sort, limit, page, status, keyword);
     }
 
     @GetMapping("/{id}")
