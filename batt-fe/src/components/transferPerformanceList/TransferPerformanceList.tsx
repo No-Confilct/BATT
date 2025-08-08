@@ -19,11 +19,9 @@ const TransferPerformanceList = ({ performances }: Props) => {
         my: "20px",
       }}
     >
-      {performances.length === 0 ?
-        <Typography level={"body-lg"}>
-          공연 정보가 없습니다.
-        </Typography>
-        :
+      {performances.length === 0 ? (
+        <Typography level={"body-lg"}>공연 정보가 없습니다.</Typography>
+      ) : (
         <Box
           sx={{
             width: "100%",
@@ -33,7 +31,8 @@ const TransferPerformanceList = ({ performances }: Props) => {
             justifyContent: "center",
             gap: 0,
             p: 0,
-          }}>
+          }}
+        >
           {performances.map((performance) => (
             <TransferPerformanceItem
               key={performance.id}
@@ -41,7 +40,7 @@ const TransferPerformanceList = ({ performances }: Props) => {
             />
           ))}
         </Box>
-      }
+      )}
     </Box>
   );
 };

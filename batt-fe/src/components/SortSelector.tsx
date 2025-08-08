@@ -20,15 +20,16 @@ interface Props {
   currentSelected: string;
 }
 
-const SortSelector: React.FC<Props> = ({ setSelectedStandard, currentSelected }) => {
-  
+const SortSelector: React.FC<Props> = ({
+  setSelectedStandard,
+  currentSelected,
+}) => {
   const handleChange = (
     _: React.SyntheticEvent | null,
     newValue: string | null,
   ) => {
     if (newValue !== null) {
       setSelectedStandard(newValue);
-
     }
   };
 

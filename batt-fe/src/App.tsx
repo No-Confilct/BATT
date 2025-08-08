@@ -26,8 +26,6 @@ const LayoutWithHeader = () => {
   );
 };
 
-
-
 function App() {
   return (
     <>
@@ -94,7 +92,6 @@ function App() {
         />
         <Route path="/login/callback" element={<LoginRedirectPage />} />
       </Routes>
-
     </>
   );
 }

@@ -44,25 +44,28 @@ const images: imageInfo[] = [
     title: "pointAdv",
     src: "/mainCarousel/pointAdv.png",
     alt: "바티 포인트 홍보",
-
   },
 ];
 
 const pageLimit = 12;
 
 const MainPage = () => {
-
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [page, setPage] = useState<number>(parseInt(searchParams.get("page") || "1", 10));
+  const [page, setPage] = useState<number>(
+    parseInt(searchParams.get("page") || "1", 10),
+  );
 
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedStandard, setSelectedStandard] =
-    useState<string>(searchParams.get("sort") || "rating_desc");
+  const [selectedStandard, setSelectedStandard] = useState<string>(
+    searchParams.get("sort") || "rating_desc",
+  );
 
-  const [logout, setLogout] = useState<string | null>(localStorage.getItem("logout") || "X");
+  const [logout, setLogout] = useState<string | null>(
+    localStorage.getItem("logout") || "X",
+  );
   const [isLogoutProcessed, setIsLogoutProcessed] = useState(false);
 
   // 로그아웃 처리를 먼저 수행
@@ -103,13 +106,12 @@ const MainPage = () => {
   useEffect(() => {
     searchParams.set("sort", selectedStandard);
     setSearchParams(searchParams);
-  }, [selectedStandard])
+  }, [selectedStandard]);
 
   const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
     searchParams.set("page", value.toString());
     setSearchParams(searchParams);
   };
-
 
   return (
     <Box
@@ -153,11 +155,7 @@ const MainPage = () => {
       ) : (
         <MainPerformanceList performances={performances} />
       )}
-      <Pagination
-        count={totalPages}
-        page={page}
-        onChange={handleChange}
-      />
+      <Pagination count={totalPages} page={page} onChange={handleChange} />
     </Box>
   );
 };

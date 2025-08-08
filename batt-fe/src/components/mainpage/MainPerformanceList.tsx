@@ -21,30 +21,29 @@ const MainPerformanceList: React.FC<OwnProp> = ({ performances }) => {
         mx: "auto",
         my: "20px",
       }}
-    >{performances.length === 0 ?
-      <Typography level={"body-lg"}>
-        공연 정보가 없습니다.
-      </Typography>
-      :
-      <Box
-        sx={{
-          width: "100%",
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "flex-start",
-          flexWrap: "wrap",
-          gap: "37.3px",
-          mx: "auto",
-        }}
-      >
-        {performances.map((performance) => (
-          <MainPerformanceCard
-            key={performance.id}
-            performanceInfo={performance}
-          />
-        ))}
-      </Box>
-      }
+    >
+      {performances.length === 0 ? (
+        <Typography level={"body-lg"}>공연 정보가 없습니다.</Typography>
+      ) : (
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "flex-start",
+            flexWrap: "wrap",
+            gap: "37.3px",
+            mx: "auto",
+          }}
+        >
+          {performances.map((performance) => (
+            <MainPerformanceCard
+              key={performance.id}
+              performanceInfo={performance}
+            />
+          ))}
+        </Box>
+      )}
     </Box>
   );
 };

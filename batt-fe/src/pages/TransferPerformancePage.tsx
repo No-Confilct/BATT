@@ -18,7 +18,6 @@ const sortTypeConvert = {
 const TransferPerformancePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-
   const [totalPages, setTotalPages] = useState<number>(4);
   const [page, setPage] = useState<number>(1);
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
@@ -52,7 +51,7 @@ const TransferPerformancePage = () => {
   useEffect(() => {
     searchParams.set("sort", selectedStandard);
     setSearchParams(searchParams);
-  }, [selectedStandard])
+  }, [selectedStandard]);
 
   const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
     searchParams.set("page", value.toString());
@@ -82,11 +81,7 @@ const TransferPerformancePage = () => {
       ) : (
         <TransferPerformanceList performances={performances} />
       )}
-      <Pagination
-        count={totalPages}
-        page={page}
-        onChange={handleChange}
-      />
+      <Pagination count={totalPages} page={page} onChange={handleChange} />
     </Box>
   );
 };
