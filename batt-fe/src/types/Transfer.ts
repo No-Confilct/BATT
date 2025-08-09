@@ -1,10 +1,10 @@
 export interface Transfer {
-  id: number;
-  ramainTime: string;
-  currrentHighestBid: number;
+  transferId: number;
+  status: "ACTIVE" | "ENDED" ;
+  currentHighestBid: number;
   price: number;
-  showTime: string;
-  showDate: string;
-  seatNumber: string;
-  status: "SCHEDULED" | "OPENED" | "ENDED";
+  seatNumber: string[];
+  performanceDate?: string;
+  performanceTime?: string;
+  transferEndDateTime: number;
 }
