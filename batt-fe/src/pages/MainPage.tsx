@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Box from "@mui/joy/Box";
 import MainPerformanceList from "../components/mainpage/MainPerformanceList";
 import SortSelector from "../components/SortSelector";
-import apiClent from "../lib/axios";
+import apiClient from "../lib/axios";
 import type { Performance } from "../types/Performance";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -51,14 +51,10 @@ const pageLimit = 12;
 
 const MainPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const page = parseInt(searchParams.get("page") || "1", 10);
+  const sortType = searchParams.get("sort") || "rating_desc";
 
   const [totalPages, setTotalPages] = useState<number>(0);
-  const [page, setPage] = useState<number>(
-    parseInt(searchParams.get("page") || "1"),
-  );
-  const [sortType, setSortType] = useState<string>(
-    searchParams.get("sort") || "rating_desc",
-  );
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -83,12 +79,11 @@ const MainPage = () => {
     if (!isLogoutProcessed) return; // 로그아웃 처리가 완료될 때까지 대기
 
     const currentPage = parseInt(searchParams.get("page") || "1");
-    setPage(currentPage);
 
     const fetchData = async () => {
       setIsLoading(true);
       try {
-        const response = await apiClent.get(
+        const response = await apiClient.get(
           `/api/v1/performances?sort=${sortType}&page=${currentPage}&limit=${pageLimit}`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
@@ -100,21 +95,14 @@ const MainPage = () => {
       }
     };
     fetchData();
-  }, [searchParams, isLogoutProcessed]);
+  }, [sortType, page, isLogoutProcessed]);
 
-  useEffect(() => {
-    searchParams.set("sort", sortType);
-    searchParams.delete("page");
-    setSearchParams(searchParams);
-  }, [sortType]);
+  const handleSortChange = (newSort: string) => {
+    setSearchParams({ sort: newSort, page: "1" });
+  };
 
-  useEffect(() => {
-    searchParams.set("page", page.toString());
-    setSearchParams(searchParams);
-  }, [page]);
-
-  const handleChange = (_: React.ChangeEvent<unknown>, value: number) => {
-    setPage(value);
+  const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
+    setSearchParams({ sort: sortType, page: value.toString() });
   };
 
   return (
@@ -150,13 +138,13 @@ const MainPage = () => {
           ))}
         </Slider>
       </Box>
-      <SortSelector setSortType={setSortType} currentSort={sortType} />
+      <SortSelector setSortType={handleSortChange} currentSort={sortType} />
       {isLoading ? (
         <p>공연 목록을 불러오는 중입니다</p>
       ) : (
         <MainPerformanceList performances={performances} />
       )}
-      <Pagination count={totalPages} page={page} onChange={handleChange} />
+      <Pagination count={totalPages} page={page} onChange={handlePageChange} />
     </Box>
   );
 };

@@ -33,7 +33,7 @@ const Header = () => {
     if (searchInput.trim()) {
       const keyword = searchInput.trim();
       setSearchInput("");
-      navigate(`/search?query=${encodeURIComponent(keyword)}`);
+      navigate(`/search?keyword=${encodeURIComponent(keyword)}`);
     }
   };
 
