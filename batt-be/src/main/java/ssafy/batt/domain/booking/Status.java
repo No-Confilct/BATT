@@ -1,5 +1,5 @@
 package ssafy.batt.domain.booking;
 
 public enum Status {
-  CONFIRMED, CANCELLED, TRANSFERRED
+  PENDING, CONFIRMED, CANCELLED, TRANSFERRED
 }
