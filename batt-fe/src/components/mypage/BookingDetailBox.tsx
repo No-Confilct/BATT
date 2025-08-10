@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/BookingDetailBox.module.css";
 import type { BookingDetail } from "../../types/BookingDetail";
 import type { Seat } from "../../types/Seat";
-import { fetchBookingDetail } from "../../lib/api/bookings";
+import { fetchBookingDetail, cancelBooking, createTransfer } from "../../lib/api/bookings";
 import { createReview } from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
+import TransferModal from "../common/TransferModal";
+import CancelModal from "../common/CancelModal";
 import { useAuthStore } from "../../stores/authStore";
 
 interface BookingDetailBoxProps {
@@ -15,7 +17,10 @@ interface BookingDetailBoxProps {
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
+  const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const { memberId } = useAuthStore();
+  const queryClient = useQueryClient();
 
   const {
     data: booking,
@@ -50,6 +55,38 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
   });
 
+  const cancelBookingMutation = useMutation({
+    mutationFn: (cancelReason: string) => 
+      cancelBooking(bookingId, cancelReason, booking?.totalAmount || 0),
+    onSuccess: () => {
+      alert("예매가 취소되었습니다.");
+      setIsCancelModalOpen(false);
+      // 예매 목록을 새로고침
+      queryClient.invalidateQueries({ queryKey: ["bookingDetail", memberId, bookingId] });
+      queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+    },
+    onError: (error) => {
+      console.error("예매 취소 실패:", error);
+      alert("예매 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
+  const createTransferMutation = useMutation({
+    mutationFn: (transferEndDateTime: string) =>
+      createTransfer(bookingId, { transferEndDateTime }),
+    onSuccess: () => {
+      alert("양도 신청이 완료되었습니다.");
+      setIsTransferModalOpen(false);
+      // 예매 상태를 새로고침
+      queryClient.invalidateQueries({ queryKey: ["bookingDetail", memberId, bookingId] });
+      queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+    },
+    onError: (error) => {
+      console.error("양도 신청 실패:", error);
+      alert("양도 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
   if (isLoading) {
     return <div>로딩 중...</div>;
   }
@@ -73,6 +110,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         return "예매 완료";
       case "TRANSFERRED":
         return "양도";
+      case "TRANSFER_SUCCESS":
+        return "양도 성공";
       default:
         return status;
     }
@@ -154,9 +193,29 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       <div className={styles.actions}>
         {isCancellable && !isPastPerformance && (
           <>
-            <button className={styles.secondaryButton}>양도하기</button>
-            <button className={styles.primaryButton}>취소하기</button>
+            <button 
+              className={styles.secondaryButton}
+              onClick={() => setIsTransferModalOpen(true)}
+            >
+              양도하기
+            </button>
+            <button 
+              className={styles.primaryButton}
+              onClick={() => setIsCancelModalOpen(true)}
+            >
+              취소하기
+            </button>
           </>
+        )}
+        {booking.status === "TRANSFER_SUCCESS" && (
+          <button 
+            className={styles.primaryButton}
+            onClick={() => {
+              alert("결제 기능은 추후 구현 예정입니다.");
+            }}
+          >
+            결제하기
+          </button>
         )}
         {booking.status === "CONFIRMED" && isPastPerformance && (
           <div className={styles.reviewSection}>
@@ -179,6 +238,28 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           </div>
         )}
       </div>
+
+      <TransferModal
+        isOpen={isTransferModalOpen}
+        onClose={() => setIsTransferModalOpen(false)}
+        onConfirm={(transferEndDateTime) => createTransferMutation.mutate(transferEndDateTime)}
+        performanceDate={booking.performanceDate}
+        isLoading={createTransferMutation.isPending}
+      />
+
+      <CancelModal
+        isOpen={isCancelModalOpen}
+        onClose={() => setIsCancelModalOpen(false)}
+        onConfirm={(cancelReason: string) => cancelBookingMutation.mutate(cancelReason)}
+        bookingInfo={{
+          title: booking.title,
+          performanceDate: booking.performanceDate,
+          performanceTime: booking.performanceTime,
+          totalAmount: booking.totalAmount,
+          seatCount: booking.seatCount,
+        }}
+        isLoading={cancelBookingMutation.isPending}
+      />
     </div>
   );
 };
