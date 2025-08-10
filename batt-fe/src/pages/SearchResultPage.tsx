@@ -2,57 +2,98 @@ import { Box, Typography } from "@mui/joy";
 import ResultList from "../components/search/ResultList";
 import type { Performance } from "../types/Performance";
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import apiClient from "../lib/axios";
+import SortSelector from "../components/SortSelector";
+import { Pagination } from "@mui/material";
 
-const useQuery = () => new URLSearchParams(useLocation().search);
+const pageLimit = 12;
+
 
 const SearchResultPage = () => {
-  const query = useQuery().get("query") || "";
 
-  const [dummyData, setDummyData] = useState<Performance[]>([]);
-  const [filteredData, setFilteredDta] = useState<Performance[]>([]);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const keyword = searchParams.get("keyword") || "";
+  const page = parseInt(searchParams.get("page") || "1", 10);
+  const sortType = searchParams.get("sort") || "rating_desc";
+
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const [performances, setPerformances] = useState<Performance[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+
 
   useEffect(() => {
-    const fetchPerformances = async () => {
-      const response = await fetch("/data/rating_desc.json");
-      const data = await response.json();
-      setDummyData(data.data);
+    const currentPage = parseInt(searchParams.get("page") || "1");
+
+    const fetchData = async () => {
+      setIsLoading(true);
+      try {
+        const response = await apiClient.get(
+          `/api/v1/performances?keyword=${keyword}&sort=${sortType}&page=${currentPage}&limit=${pageLimit}`,
+        );
+        setTotalPages(response.data.pageInfo.totalPages);
+        setPerformances(response.data.performances);
+      } catch (error) {
+        console.log("공연 정보를 불러오는 데 실패했습니다.", error);
+      } finally {
+        setIsLoading(false);
+      }
     };
-    fetchPerformances();
-  }, []);
+    fetchData();
+  }, [keyword, sortType, page]);
 
-  useEffect(() => {
-    const lower = query.toLowerCase();
-    const filteredResult = dummyData.filter((p) =>
-      p.title.toLowerCase().includes(lower),
-    );
-    setFilteredDta(filteredResult);
-  }, [dummyData, query]);
+
+  const handleSortChange = (newSort: string) => {
+    setSearchParams({ keyword, sort: newSort, page: "1" });
+  };
+
+  const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
+    setSearchParams({ keyword, sort: sortType, page: value.toString() });
+  };
 
   return (
     <Box
       sx={{
-        width: "90%",
-        maxWidth: "1152px",
+        width: "100%",
+        maxWidth: "1440px",
         mx: "auto",
         mt: "50px",
         p: 0,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
+        alignItems: "center",
       }}
     >
-      <Typography
-        level="h3"
+      <Box
         sx={{
-          borderBottom: "1px solid #c1c1c1ff",
-          pb: "20px",
-          mb: "20px",
+          width: "80%",
+          mx: "auto",
+          p: 0,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
         }}
       >
-        "<span style={{ color: "#4A4A8C" }}>{query}</span>" 검색결과
-      </Typography>
-      <ResultList performances={filteredData} />
+        <Typography
+          level="h3"
+          sx={{
+            borderBottom: "1px solid #c1c1c1ff",
+            pb: "20px",
+            mb: "20px",
+          }}
+        >
+          "<span style={{ color: "#4A4A8C" }}>{keyword}</span>" 검색결과
+        </Typography>
+        <SortSelector setSortType={handleSortChange} currentSort={sortType} />
+        {isLoading ? (
+          <p>공연 목록을 불러오는 중입니다</p>
+        ) : (
+          <ResultList performances={performances} />
+        )}
+      </Box>
+      <Pagination count={totalPages} page={page} onChange={handlePageChange} />
     </Box>
   );
 };

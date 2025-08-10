@@ -16,7 +16,7 @@ const sortStandards: standard[] = [
 ];
 
 interface Props {
-  setSortType: React.Dispatch<React.SetStateAction<string>>;
+  setSortType: (newSort: string) => void;
   currentSort: string;
 }
 
