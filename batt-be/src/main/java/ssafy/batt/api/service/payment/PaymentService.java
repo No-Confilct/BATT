@@ -23,6 +23,7 @@ import ssafy.batt.domain.payment.PaymentRepository;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import ssafy.batt.domain.schedule.PerformanceScheduleRepository;
 import ssafy.batt.common.exception.PaymentException;
+import ssafy.batt.domain.payment.Status;
 
 @Slf4j
 @Service
@@ -55,7 +56,7 @@ public class PaymentService {
           existingBooking.getId(),
           existingBooking.getOrderId(),
           existingBookingNumbers,
-          "COMPLETED"
+          Status.COMPLETED
       );
     }
 
@@ -95,7 +96,7 @@ public class PaymentService {
         booking.getId(),
         request.orderId(),
         bookingNumbers,
-        "COMPLETED"
+        Status.COMPLETED
     );
   }
   

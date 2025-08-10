@@ -4,6 +4,7 @@ import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import ssafy.batt.domain.payment.Status;
 
 @Getter
 @NoArgsConstructor
@@ -16,5 +17,5 @@ public class PaymentSuccessResponse {
   
   private List<String> bookingNumbers;
   
-  private String paymentStatus;
+  private Status Status;
 }
