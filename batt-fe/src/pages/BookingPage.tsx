@@ -9,16 +9,20 @@ import { getSeats, holdSeats } from "../lib/api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
 import { isAxiosError } from "axios";
 import { getPerformanceDetail } from "../lib/api/performances.ts";
+import { useQuery } from "@tanstack/react-query";
+import { useAuthStore } from "../stores/authStore.ts";
+import { fetchUserInfo } from "../lib/api/members.ts";
+import type { User } from "../types/User.ts";
 
 // const seats: Seat[] = (seatData as any[]).map(seat => ({
 //   ...seat,
 //   seatGrade: seat.seatGrade as Seat['seatGrade'],
 // }))
-const memberId = 1;
 
 export default function BookingPage() {
   const navigate = useNavigate();
-  // const [selectedSeats, setSelectedSeats] = useState<Seat[]>([]);
+  const scheduleId = Number(sessionStorage.getItem("scheduleId"));
+  const performanceId = Number(sessionStorage.getItem("performanceId"));
   const bookingInfo: BookingInfo = {
     selectedSeats: [],
     date: "2023-10-01",
@@ -26,31 +30,40 @@ export default function BookingPage() {
     price: 0,
     performance: "뮤지컬 멤피스",
     theater: "예술의 전당",
+    scheduleId: scheduleId,
   };
   const [info, setInfo] = useState<BookingInfo>(bookingInfo);
   const [seats, setSeats] = useState<SeatCoordinate[]>([]);
-  // const [userInfo, setUserInfo] = useState<User>({
-  //   id: 1,
-  //   name: "홍길동",
-  //   birth: "1990-01-01",
-  //   phoneNumber: "",
-  //   email: "aa@naver.com",
-  //   sex: "M",
-  //   provider: "",
-  // });
-  const userInfo = {
-    id: 1,
-    name: "홍길동",
-    birth: "1990-01-01",
-    phoneNumber: "",
-    email: "aa@naver.com",
-    sex: "M",
-    providerType: "",
-  };
-  const scheduleId = 4;
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const { memberId } = useAuthStore();
+  const {
+    data: userInfo,
+    isLoading,
+    isError,
+  } = useQuery<User, Error>({
+    queryKey: ["userInfo", memberId],
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchUserInfo(memberId);
+    },
+    enabled: !!memberId,
+  });
   useEffect(() => {
-    const performanceId = Number(sessionStorage.getItem("performanceId"))
-    const scheduleId = Number(sessionStorage.getItem("scheduleId"));
+    if (isError) {
+      console.error("사용자 정보를 불러오는 데 실패했습니다.");
+      alert("사용자 정보를 불러오는 데 실패했습니다. 다시 시도해주세요.");
+      navigate("/");
+    }
+  }, [isError, navigate]);
+  useEffect(() => {
+    if (userInfo) {
+      setUser(userInfo);
+    }
+    setLoading(isLoading);
+  }, [userInfo, isLoading]);
+
+  useEffect(() => {
     if (!performanceId || !scheduleId) {
       alert("공연 정보를 불러올 수 없습니다.");
       navigate("/");
@@ -65,37 +78,27 @@ export default function BookingPage() {
         console.log(`실패:${err}`);
       }
     };
-    getSeatData();
 
     const getPerformanceData = async function () {
       try {
-        const performance = await getPerformanceDetail(performanceId)
+        const performance = await getPerformanceDetail(performanceId);
         setInfo((prev) => ({
           ...prev,
           performance: performance.title,
-          theater : performance.venueName,
-        }))
+          theater: performance.venueName,
+        }));
       } catch (err) {
         console.log(`공연 정보를 불러오는 데 실패했습니다: ${err}`);
-        
       }
-    }
+    };
     getPerformanceData();
-    // const getScheduleData = async function () {
-    //   try {
-        
-    //   } catch (error) {
-        
-    //   }
-    // }
-  }, []);
-  const [searchParams] = useSearchParams();
-  const step = searchParams.get("step") || "seat";
+    getSeatData();
+  }, [performanceId, scheduleId, navigate]);
   const handleHoldSeats = async () => {
     try {
       const result = await holdSeats(
         scheduleId,
-        memberId,
+        user?.id!,
         info.selectedSeats.map((s) => s.seatId),
       );
       if (result.failedSeatIds.length === 0) {
@@ -114,14 +117,22 @@ export default function BookingPage() {
     }
   };
   const goToPayment = function () {
-    navigate("/payment", { state: { bookingData: info, userInfo } });
+    if (!user) {
+      alert("로그인이 필요합니다.");
+      navigate("/login");
+      return;
+    }
+    navigate("/payment", { state: { bookingData: info, userInfo: user } });
   };
+  const [searchParams] = useSearchParams();
+  const step = searchParams.get("step") || "seat";
+
+  if (loading) {
+    return <div>로딩 중.....</div>;
+  }
   return (
     <div>
-      <Header
-        title={info.performance}
-        venue={info.theater}
-      />
+      <Header title={info.performance} venue={info.theater} />
       <div>
         {step === "seat" && (
           <ChoosingSeats
@@ -131,11 +142,11 @@ export default function BookingPage() {
             onClick={handleHoldSeats}
           />
         )}
-        {step === "confirm" && (
+        {step === "confirm" && user && (
           <Confirmation
             bookingInfo={info}
             handleNext={goToPayment}
-            user={userInfo}
+            user={user}
           />
         )}
       </div>

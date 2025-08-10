@@ -63,7 +63,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   }
 
   const isPastPerformance = new Date(booking.performanceDate) < new Date();
-  const isCancellable = booking.status === "CONFIRMED" && new Date(booking.performanceDate) > new Date();
+  const isCancellable =
+    booking.status === "CONFIRMED" &&
+    new Date(booking.performanceDate) > new Date();
 
   const getStatusText = (status: string) => {
     switch (status) {
@@ -106,13 +108,21 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <span>공연장</span>
             <span>{booking.venueName}</span>
             <span>예매 일시</span>
-            <span>{booking.bookingCreatedAt.split('T')[0]} {booking.bookingCreatedAt.split('T')[1].split(':')[0]}:{booking.bookingCreatedAt.split('T')[1].split(':')[1]}</span>
+            <span>
+              {booking.bookingCreatedAt.split("T")[0]}{" "}
+              {booking.bookingCreatedAt.split("T")[1].split(":")[0]}:
+              {booking.bookingCreatedAt.split("T")[1].split(":")[1]}
+            </span>
             <span>예매자</span>
             <span>{booking.memberName}</span>
             <span>관람 일시</span>
-            <span>{booking.performanceDate} {booking.performanceTime}</span>
+            <span>
+              {booking.performanceDate} {booking.performanceTime}
+            </span>
             <span>취소 가능</span>
-            <span>{isCancellable ? `${booking.performanceDate} 까지` : '불가능'}</span>
+            <span>
+              {isCancellable ? `${booking.performanceDate} 까지` : "불가능"}
+            </span>
             <span>매수</span>
             <span>{booking.seatCount}매</span>
             <span>상태</span>

@@ -58,7 +58,6 @@ const MyReviewBox: React.FC = () => {
     );
   }
 
-
   return (
     <div className={styles.box}>
       <div className={styles.header}>
@@ -69,11 +68,15 @@ const MyReviewBox: React.FC = () => {
         <div key={review.id} className={styles.reviewItem}>
           <div className={styles.reviewHeader}>
             <span className={styles.performanceTitle}>
-              {review.performanceTitle} {" "} 
+              {review.performanceTitle}{" "}
               <StarRating rating={review.rating} readOnly={true} size="small" />
             </span>
             <div className={styles.reviewMeta}>
-              <span className={styles.createdAt}>{review.createdAt.split('T')[0]} {review.createdAt.split('T')[1].split(':')[0]}:{review.createdAt.split('T')[1].split(':')[1]}</span>
+              <span className={styles.createdAt}>
+                {review.createdAt.split("T")[0]}{" "}
+                {review.createdAt.split("T")[1].split(":")[0]}:
+                {review.createdAt.split("T")[1].split(":")[1]}
+              </span>
             </div>
           </div>
           <p className={styles.reviewContent}>{review.content}</p>

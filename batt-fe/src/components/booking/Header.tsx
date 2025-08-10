@@ -3,14 +3,9 @@ import { Button } from "@mui/joy";
 
 interface Props {
   title: string;
-  venue: string
+  venue: string;
 }
-export default function Header(
-  {
-    title,
-    venue,
-  } : Props
-) {
+export default function Header({ title, venue }: Props) {
   return (
     <Box
       sx={{

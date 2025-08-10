@@ -56,7 +56,9 @@ const MyPageHome = () => {
 
   if (isError || !userInfo) {
     return (
-      <div className={styles.container}>사용자 정보를 불러올 수 없습니다ㅜㅜ.</div>
+      <div className={styles.container}>
+        사용자 정보를 불러올 수 없습니다ㅜㅜ.
+      </div>
     );
   }
 

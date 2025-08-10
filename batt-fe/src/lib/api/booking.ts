@@ -26,7 +26,7 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
       seatNumber: apiRes.number,
       grade: apiRes.grade as "VIP" | "R" | "S" | "A" | "B",
       price: apiRes.price,
-      bookingNumber: ""
+      bookingNumber: "",
     },
     x: apiRes.x,
     y: apiRes.y,
@@ -54,9 +54,8 @@ export async function holdSeats(
 }
 
 export async function createOrderId() {
-  const res = await axios.get<{reservationId: string}>(
-    '/api/v1/bookings/snowflake/generate',
+  const res = await axios.get<{ reservationId: string }>(
+    "/api/v1/bookings/snowflake/generate",
   );
   return res.data.reservationId;
-
 }

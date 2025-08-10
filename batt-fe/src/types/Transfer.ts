@@ -1,6 +1,6 @@
 export interface Transfer {
   transferId: number;
-  status: "ACTIVE" | "ENDED" ;
+  status: "ACTIVE" | "ENDED";
   currentHighestBid: number;
   price: number;
   seatNumber: string[];

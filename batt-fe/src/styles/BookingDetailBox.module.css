@@ -72,7 +72,7 @@
   font-weight: 500;
 }
 
-.paymentGrid span:nth-last-child(-n+2) {
+.paymentGrid span:nth-last-child(-n + 2) {
   border-bottom: none;
 }
 

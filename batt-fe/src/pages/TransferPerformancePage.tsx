@@ -29,13 +29,12 @@ const TransferPerformancePage = () => {
   const [performances, setPerformances] = useState<TransferPerformance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-
   useEffect(() => {
     const currentPage = parseInt(searchParams.get("page") || "1");
     setPage(currentPage);
 
-    console.log(page)
-    console.log(sortType)
+    console.log(page);
+    console.log(sortType);
 
     const fetchData = async () => {
       setIsLoading(true);
@@ -61,7 +60,7 @@ const TransferPerformancePage = () => {
     setSearchParams(searchParams);
   }, [sortType]);
 
-  useEffect(() => { 
+  useEffect(() => {
     searchParams.set("page", page.toString());
     setSearchParams(searchParams);
   }, [page]);

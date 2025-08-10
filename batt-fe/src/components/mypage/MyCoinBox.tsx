@@ -99,8 +99,7 @@ const MyCoinBox = () => {
                   {isEarned ? "+" : "−"} {amount.toLocaleString()} C
                 </td>
                 <td>
-                  {item.remainCoin !== null &&
-                  item.remainCoin !== undefined
+                  {item.remainCoin !== null && item.remainCoin !== undefined
                     ? `${item.remainCoin.toLocaleString()} C`
                     : "-"}
                 </td>

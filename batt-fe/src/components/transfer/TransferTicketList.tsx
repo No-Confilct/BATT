@@ -3,7 +3,10 @@ import styles from "@styles/TransferList.module.css";
 import TransferModal from "./TransferModal";
 import type { Transfer } from "../../types/Transfer";
 import { useParams, useSearchParams } from "react-router-dom";
-import { fetchTransfersByPerformance, openTransfersSSE } from "../../lib/api/transfers";
+import {
+  fetchTransfersByPerformance,
+  openTransfersSSE,
+} from "../../lib/api/transfers";
 import { useAuthStore } from "../../stores/authStore";
 
 const TransferItem: React.FC<{
@@ -61,7 +64,9 @@ const TransferItem: React.FC<{
 
   const ticketDetails = useMemo(() => {
     const datePart = formatDate(transfer.performanceDate);
-    const timePart = transfer.performanceTime ? ` ${transfer.performanceTime}` : "";
+    const timePart = transfer.performanceTime
+      ? ` ${transfer.performanceTime}`
+      : "";
     const seats = Array.isArray(transfer.seatNumber)
       ? transfer.seatNumber.join(", ")
       : String(transfer.seatNumber ?? "");
@@ -75,7 +80,11 @@ const TransferItem: React.FC<{
       <div className={styles.leftSection}>
         <div className={styles.deadline}>
           {isClosed ? (
-            transfer.status === "ENDED" ? "마감" : "진행중"
+            transfer.status === "ENDED" ? (
+              "마감"
+            ) : (
+              "진행중"
+            )
           ) : (
             <>
               남은시간 <span className={styles.timer}>{remainingLabel}</span>
@@ -85,11 +94,14 @@ const TransferItem: React.FC<{
       </div>
       <div className={styles.centerSection}>
         <span className={styles.details}>{ticketDetails}</span>
-        <span className={styles.price}>{transfer.price.toLocaleString()}원</span>
+        <span className={styles.price}>
+          {transfer.price.toLocaleString()}원
+        </span>
       </div>
       <div className={styles.rightSection}>
         <span className={styles.participants}>
-          {isClosed ? "최종" : "현재"}: {transfer.currentHighestBid.toLocaleString()} 코인
+          {isClosed ? "최종" : "현재"}:{" "}
+          {transfer.currentHighestBid.toLocaleString()} 코인
         </span>
         <button
           className={styles.actionButton}
@@ -106,13 +118,16 @@ const TransferItem: React.FC<{
 const TransferList: React.FC = () => {
   const params = useParams();
   const [searchParams] = useSearchParams();
-  const performanceId = params.performanceId || searchParams.get("performanceId") || undefined;
+  const performanceId =
+    params.performanceId || searchParams.get("performanceId") || undefined;
 
   const [transfers, setTransfers] = useState<Transfer[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadedOnce, setIsLoadedOnce] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedTransfer, setSelectedTransfer] = useState<Transfer | null>(null);
+  const [selectedTransfer, setSelectedTransfer] = useState<Transfer | null>(
+    null,
+  );
   const [page, setPage] = useState<number>(0);
   const [totalPages, setTotalPages] = useState<number>(0);
   const eventSourceRef = useRef<EventSource | null>(null);
@@ -152,7 +167,9 @@ const TransferList: React.FC = () => {
     const es = openTransfersSSE(performanceId, {
       onUpdate: (updated) => {
         setTransfers((prev) => {
-          const idx = prev.findIndex((t) => t.transferId === updated.transferId);
+          const idx = prev.findIndex(
+            (t) => t.transferId === updated.transferId,
+          );
           if (idx === -1) return prev.concat(updated);
           const next = prev.slice();
           next[idx] = { ...next[idx], ...updated };
@@ -182,7 +199,9 @@ const TransferList: React.FC = () => {
   };
 
   if (!performanceId) {
-    return <div>공연 ID가 필요합니다. URL에 performanceId를 포함해 주세요.</div>;
+    return (
+      <div>공연 ID가 필요합니다. URL에 performanceId를 포함해 주세요.</div>
+    );
   }
 
   if (isLoading) {
@@ -202,7 +221,10 @@ const TransferList: React.FC = () => {
         ))}
         {totalPages > 1 && (
           <div className={styles.pagination}>
-            <button onClick={() => setPage((p) => Math.max(p - 1, 0))} disabled={page === 0}>
+            <button
+              onClick={() => setPage((p) => Math.max(p - 1, 0))}
+              disabled={page === 0}
+            >
               이전
             </button>
             <span>
