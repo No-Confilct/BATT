@@ -7,7 +7,6 @@ import type { Performance } from "../types/Performance";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { DeleteToken } from "../lib/api/auth";
 import { Pagination } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 
@@ -58,26 +57,7 @@ const MainPage = () => {
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const [logout, setLogout] = useState<string | null>(
-    localStorage.getItem("logout") || "X",
-  );
-  const [isLogoutProcessed, setIsLogoutProcessed] = useState(false);
-
-  // 로그아웃 처리를 먼저 수행
   useEffect(() => {
-    if (logout === "O") {
-      setLogout("X");
-      DeleteToken();
-      setIsLogoutProcessed(true);
-    } else {
-      setIsLogoutProcessed(true);
-    }
-  }, [logout]);
-
-  // 로그아웃 처리가 완료된 후에 공연 목록 불러오기
-  useEffect(() => {
-    if (!isLogoutProcessed) return; // 로그아웃 처리가 완료될 때까지 대기
-
     const currentPage = parseInt(searchParams.get("page") || "1");
 
     const fetchData = async () => {
@@ -95,7 +75,7 @@ const MainPage = () => {
       }
     };
     fetchData();
-  }, [sortType, page, isLogoutProcessed]);
+  }, [sortType, searchParams]);
 
   const handleSortChange = (newSort: string) => {
     setSearchParams({ sort: newSort, page: "1" });

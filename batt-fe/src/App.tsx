@@ -16,6 +16,10 @@ import "./app/globals.css";
 import SearchResultPage from "./pages/SearchResultPage";
 import LoginRedirectPage from "./pages/LoginRedirectPage";
 import ProtectRoute from "./lib/auth/ProtectRoute";
+import { getAccessToken } from "./lib/api/auth";
+import ReverseProtectRoute from "./lib/auth/ReverseProtectRouter";
+
+const isAuthenticated = getAccessToken();
 
 const LayoutWithHeader = () => {
   return (
@@ -47,7 +51,7 @@ function App() {
         <Route
           path="/booking"
           element={
-            <ProtectRoute>
+            <ProtectRoute isAuthenticated={isAuthenticated}>
               <BookingPage />
             </ProtectRoute>
           }
@@ -55,7 +59,7 @@ function App() {
         <Route
           path="/payment"
           element={
-            <ProtectRoute>
+            <ProtectRoute isAuthenticated={isAuthenticated}>
               <PaymentPage />
             </ProtectRoute>
           }
@@ -63,7 +67,7 @@ function App() {
         <Route
           path="/success"
           element={
-            <ProtectRoute>
+            <ProtectRoute isAuthenticated={isAuthenticated}>
               <PaymentSuccessPage />
             </ProtectRoute>
           }
@@ -71,7 +75,7 @@ function App() {
         <Route
           path="/fail"
           element={
-            <ProtectRoute>
+            <ProtectRoute isAuthenticated={isAuthenticated}>
               <FailPage />
             </ProtectRoute>
           }
@@ -79,16 +83,21 @@ function App() {
         <Route
           path="/mypage/*"
           element={
-            <ProtectRoute>
+            <ProtectRoute isAuthenticated={isAuthenticated}>
               <MypageLayout />
             </ProtectRoute>
           }
         />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={
+          <ReverseProtectRoute isAuthenticated={isAuthenticated}>
+            <LoginPage />
+          </ReverseProtectRoute>
+
+        } />
         <Route
           path="/logout"
           element={
-            <ProtectRoute>
+            <ProtectRoute isAuthenticated={isAuthenticated}>
               <LogoutPage />
             </ProtectRoute>
           }
