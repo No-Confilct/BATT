@@ -26,29 +26,17 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const { memberId } = useAuthStore();
   const queryClient = useQueryClient();
 
-  const formatDateTime = (
-    dateValue: string | Date | number | null | undefined,
-  ): string => {
-    if (!dateValue) return "-";
+  const formatDateTime = (timestamp: number | null | undefined): string => {
+    if (!timestamp) return "-";
 
     try {
-      let date: Date;
+      let timestampMs = timestamp;
+      if (timestamp < 10000000000) {
+        timestampMs = timestamp * 1000;
+      }
 
-      if (typeof dateValue === "number") {
-        let timestampMs = dateValue;
-        if (dateValue < 10000000000) {
-          timestampMs = dateValue * 1000;
-        }
-
-        date = new Date(timestampMs);
-        if (isNaN(date.getTime())) {
-          return "-";
-        }
-      } else if (typeof dateValue === "string") {
-        date = new Date(dateValue);
-      } else if (dateValue instanceof Date) {
-        date = dateValue;
-      } else {
+      const date = new Date(timestampMs);
+      if (isNaN(date.getTime())) {
         return "-";
       }
 

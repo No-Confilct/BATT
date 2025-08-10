@@ -12,38 +12,21 @@ const MyBookingBox: React.FC = () => {
   const { memberId } = useAuthStore();
   const pageSize = 10;
 
-  const formatDate = (
-    dateValue: string | Date | number | null | undefined,
-  ): string => {
-    if (!dateValue) return "-";
+  const formatDate = (timestamp: number | null | undefined): string => {
+    if (!timestamp) return "-";
 
     try {
-      if (typeof dateValue === "number") {
-        let timestampMs = dateValue;
-        if (dateValue < 10000000000) {
-          timestampMs = dateValue * 1000;
-        }
-
-        const date = new Date(timestampMs);
-        if (isNaN(date.getTime())) {
-          return "-";
-        }
-
-        return date.toISOString().split("T")[0];
+      let timestampMs = timestamp;
+      if (timestamp < 10000000000) {
+        timestampMs = timestamp * 1000;
       }
 
-      if (typeof dateValue === "string") {
-        if (dateValue.includes("T")) {
-          return dateValue.split("T")[0];
-        }
-        return dateValue;
+      const date = new Date(timestampMs);
+      if (isNaN(date.getTime())) {
+        return "-";
       }
 
-      if (dateValue instanceof Date) {
-        return dateValue.toISOString().split("T")[0];
-      }
-
-      return "-";
+      return date.toISOString().split("T")[0];
     } catch {
       return "-";
     }

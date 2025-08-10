@@ -4,5 +4,5 @@ export interface Coin {
   description: string;
   status: "EARNED" | "SPENT";
   remainCoin: number;
-  logCreatedAt: string | number; // timestamp도 지원
+  logCreatedAt: number;
 }

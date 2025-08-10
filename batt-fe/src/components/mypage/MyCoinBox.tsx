@@ -43,25 +43,13 @@ const MyCoinBox = () => {
     return pageNumbers;
   };
 
-  const formatDate = (dateValue: string | number) => {
-    let date: Date;
-
-    if (typeof dateValue === "number") {
-      let timestampMs = dateValue;
-      if (dateValue < 10000000000) {
-        timestampMs = dateValue * 1000;
-      }
-
-      date = new Date(timestampMs);
-      if (isNaN(date.getTime())) {
-        return "-";
-      }
-    } else if (typeof dateValue === "string") {
-      date = new Date(dateValue);
-    } else {
-      return "-";
+  const formatDate = (timestamp: number) => {
+    let timestampMs = timestamp;
+    if (timestamp < 10000000000) {
+      timestampMs = timestamp * 1000;
     }
 
+    const date = new Date(timestampMs);
     if (isNaN(date.getTime())) {
       return "-";
     }
