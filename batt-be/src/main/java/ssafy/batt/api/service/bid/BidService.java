@@ -1,13 +1,12 @@
 package ssafy.batt.api.service.bid;
 
-import static ssafy.batt.common.exception.transfer.TransferErrorCode.TRANSFER_ALREADY_CLOSED;
 import static ssafy.batt.common.exception.transfer.TransferErrorCode.TRANSFER_NOT_FOUND;
 import static ssafy.batt.common.validate.bid.BidValidator.validateBidAlreadyExists;
 import static ssafy.batt.common.validate.bid.BidValidator.validateBidPrice;
 import static ssafy.batt.common.validate.bid.BidValidator.validateBidderIsNotTransferOwner;
+import static ssafy.batt.common.validate.transfer.TransferValidator.validateTransferStatus;
 import static ssafy.batt.domain.coin.TransactionType.BID_FAIL;
 import static ssafy.batt.domain.coin.TransactionType.BID_SUCCESS;
-import static ssafy.batt.domain.transfer.Status.ACTIVE;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -42,10 +41,7 @@ public class BidService {
         () -> new TransferException(TRANSFER_NOT_FOUND)
     );
 
-    if (transfer.getStatus() != ACTIVE) {
-      throw new TransferException(TRANSFER_ALREADY_CLOSED);
-    }
-
+    validateTransferStatus(transfer.getStatus());
     validateBidPrice(request.coin(), transfer.getCurrentHighestBid());
 
     bidRepository

@@ -7,6 +7,7 @@ import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.review.QReview.review;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 import static ssafy.batt.domain.transfer.QTransfer.transfer;
+import static ssafy.batt.domain.transfer.Status.*;
 
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.Projections;
@@ -77,7 +78,10 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
         .innerJoin(booking.performanceSchedule, performanceSchedule)
         .innerJoin(performanceSchedule.performance, performance)
         .where(performance.id.eq(performanceId))
-        .orderBy(performance.performanceStartDate.desc())
+        .orderBy(
+            transfer.status.eq(ACTIVE).desc(),
+            transfer.transferEndDateTime.asc()
+        )
         .offset(pageable.getOffset())
         .limit(pageable.getPageSize())
         .fetch();

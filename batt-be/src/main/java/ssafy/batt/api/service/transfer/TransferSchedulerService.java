@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.service.booking.BookingService;
 import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
+import ssafy.batt.common.exception.transfer.TransferErrorCode;
 import ssafy.batt.common.exception.transfer.TransferException;
 import ssafy.batt.domain.transfer.Transfer;
 import ssafy.batt.domain.transfer.TransferRepository;
@@ -25,8 +26,6 @@ public class TransferSchedulerService {
 
   @Transactional
   public void processTransferCompletion(Long transferId) {
-    log.info("경매 마감 로직 시작 -> transferId: {}", transferId);
-
     Transfer transfer = transferRepository.findById(transferId).orElseThrow(
         () -> new TransferException(TRANSFER_NOT_FOUND)
     );
@@ -34,10 +33,7 @@ public class TransferSchedulerService {
     try {
       transfer.closeTransfer();
       transferRepository.save(transfer);
-      log.info("양도 상태 ENDED로 변경 완료: transferId={}", transferId);
-
       TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking());
-
       bookingService.updateBookingDetailsAfterTransfer(transfer);
 
       Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
@@ -47,7 +43,7 @@ public class TransferSchedulerService {
 
     } catch (Exception e) {
       log.error("양도 마감 처리 중 오류 발생: transferId={}", transferId, e);
-      throw e;
+      throw new TransferException(TransferErrorCode.TRANSFER_COMPLETION_ERROR);
     }
   }
 }
