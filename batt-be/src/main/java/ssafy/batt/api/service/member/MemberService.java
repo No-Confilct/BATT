@@ -5,6 +5,8 @@ import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 import static ssafy.batt.common.constant.ConstantUtil.BEARER_PREFIX;
 import static ssafy.batt.common.constant.ConstantUtil.BLACKLIST_KEY_PREFIX;
 import static ssafy.batt.common.constant.ConstantUtil.COOKIE_NAME;
+import static ssafy.batt.common.constant.ConstantUtil.SIGN_UP_POINT;
+ import static ssafy.batt.domain.coin.TransactionType.SIGN_UP;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,6 +15,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.service.auth.info.SocialUserInfo;
+import ssafy.batt.api.service.coin.CoinService;
 import ssafy.batt.common.cookie.CookieUtil;
 import ssafy.batt.common.jwt.JwtTokenValidator;
 import ssafy.batt.domain.member.Member;
@@ -27,6 +30,7 @@ public class MemberService {
   private final CookieUtil cookieUtil;
   private final JwtTokenValidator jwtTokenValidator;
   private final RedisTemplate<String, Object> redisTemplate;
+  private final CoinService coinService;
   private final MemberRepository memberRepository;
   private final RefreshTokenRepository refreshTokenRepository;
 
@@ -35,7 +39,9 @@ public class MemberService {
     if (memberRepository.existsMemberByEmail(userInfo.getEmail())) {
       return memberRepository.findByEmail(userInfo.getEmail());
     }
-    return memberRepository.save(Member.from(userInfo));
+    Member savedMember = memberRepository.save(Member.from(userInfo));
+    coinService.updateCoinTransaction(savedMember, SIGN_UP_POINT, SIGN_UP);
+    return savedMember;
   }
 
   public void logout(HttpServletRequest request, HttpServletResponse response, Member member) {
