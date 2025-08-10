@@ -22,7 +22,7 @@ public class RefundService {
   private final RefundRepository refundRepository;
 
   @Transactional
-  public void processRefund(Payment payment, Integer cancelAmount, String cancelReason) {
+  public int processRefund(Payment payment, Integer cancelAmount) {
     double feeRate = calculateCancelFeeRate(payment.getBooking());
 
     if (!cancelAmount.equals(payment.getAmount())) {
@@ -32,7 +32,7 @@ public class RefundService {
     int feeAmount = (int) (cancelAmount * feeRate);
     int actualRefundAmount = cancelAmount - feeAmount;
 
-    Refund refund = new Refund(payment, actualRefundAmount, feeAmount, cancelReason);
+    Refund refund = new Refund(payment, actualRefundAmount, feeAmount);
     refund.completeRefund();
 
     refundRepository.save(refund);
@@ -40,6 +40,8 @@ public class RefundService {
     log.info("환불 처리 완료 - paymentId: {}, 원금: {}원, 수수료: {}원 ({}%), 실제환불: {}원",
         payment.getId(), cancelAmount,
         feeAmount, (int) (feeRate * 100), actualRefundAmount);
+    
+    return feeAmount;
   }
 
   private double calculateCancelFeeRate(Booking booking) {
