@@ -44,14 +44,14 @@ interface CancelPaymentRequest {
 export const cancelBooking = async (
   bookingId: number,
   cancelReason: string,
-  cancelAmount: number
+  cancelAmount: number,
 ): Promise<void> => {
   const requestData: CancelPaymentRequest = {
     bookingId,
     cancelReason,
     cancelAmount,
   };
-  await apiClient.post('/api/v1/payment/cancel', requestData);
+  await apiClient.post("/api/v1/payment/cancel", requestData);
 };
 
 interface CreateTransferRequest {

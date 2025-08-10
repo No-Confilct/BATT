@@ -3,7 +3,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/BookingDetailBox.module.css";
 import type { BookingDetail } from "../../types/BookingDetail";
 import type { Seat } from "../../types/Seat";
-import { fetchBookingDetail, cancelBooking, createTransfer } from "../../lib/api/bookings";
+import {
+  fetchBookingDetail,
+  cancelBooking,
+  createTransfer,
+} from "../../lib/api/bookings";
 import { createReview } from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
 import TransferModal from "../common/TransferModal";
@@ -21,6 +25,42 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const { memberId } = useAuthStore();
   const queryClient = useQueryClient();
+
+  const formatDateTime = (
+    dateValue: string | Date | number | null | undefined,
+  ): string => {
+    if (!dateValue) return "-";
+
+    try {
+      let date: Date;
+
+      if (typeof dateValue === "number") {
+        let timestampMs = dateValue;
+        if (dateValue < 10000000000) {
+          timestampMs = dateValue * 1000;
+        }
+
+        date = new Date(timestampMs);
+        if (isNaN(date.getTime())) {
+          return "-";
+        }
+      } else if (typeof dateValue === "string") {
+        date = new Date(dateValue);
+      } else if (dateValue instanceof Date) {
+        date = dateValue;
+      } else {
+        return "-";
+      }
+
+      const dateStr = date.toISOString().split("T")[0];
+      const timeStr = date.toTimeString().split(" ")[0];
+      const [hours, minutes] = timeStr.split(":");
+
+      return `${dateStr} ${hours}:${minutes}`;
+    } catch {
+      return "-";
+    }
+  };
 
   const {
     data: booking,
@@ -56,13 +96,15 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   });
 
   const cancelBookingMutation = useMutation({
-    mutationFn: (cancelReason: string) => 
+    mutationFn: (cancelReason: string) =>
       cancelBooking(bookingId, cancelReason, booking?.totalAmount || 0),
     onSuccess: () => {
       alert("예매가 취소되었습니다.");
       setIsCancelModalOpen(false);
       // 예매 목록을 새로고침
-      queryClient.invalidateQueries({ queryKey: ["bookingDetail", memberId, bookingId] });
+      queryClient.invalidateQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
       queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
     },
     onError: (error) => {
@@ -78,7 +120,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       alert("양도 신청이 완료되었습니다.");
       setIsTransferModalOpen(false);
       // 예매 상태를 새로고침
-      queryClient.invalidateQueries({ queryKey: ["bookingDetail", memberId, bookingId] });
+      queryClient.invalidateQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
       queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
     },
     onError: (error) => {
@@ -147,11 +191,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <span>공연장</span>
             <span>{booking.venueName}</span>
             <span>예매 일시</span>
-            <span>
-              {booking.bookingCreatedAt.split("T")[0]}{" "}
-              {booking.bookingCreatedAt.split("T")[1].split(":")[0]}:
-              {booking.bookingCreatedAt.split("T")[1].split(":")[1]}
-            </span>
+            <span>{formatDateTime(booking.bookingCreatedAt)}</span>
             <span>예매자</span>
             <span>{booking.memberName}</span>
             <span>관람 일시</span>
@@ -203,13 +243,13 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       <div className={styles.actions}>
         {isCancellable && !isPastPerformance && (
           <>
-            <button 
+            <button
               className={styles.secondaryButton}
               onClick={() => setIsTransferModalOpen(true)}
             >
               양도하기
             </button>
-            <button 
+            <button
               className={styles.primaryButton}
               onClick={() => setIsCancelModalOpen(true)}
             >
@@ -218,7 +258,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           </>
         )}
         {booking.status === "TRANSFER_SUCCESS" && (
-          <button 
+          <button
             className={styles.primaryButton}
             onClick={() => {
               alert("결제 기능은 추후 구현 예정입니다.");
@@ -252,7 +292,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       <TransferModal
         isOpen={isTransferModalOpen}
         onClose={() => setIsTransferModalOpen(false)}
-        onConfirm={(transferEndDateTime) => createTransferMutation.mutate(transferEndDateTime)}
+        onConfirm={(transferEndDateTime) =>
+          createTransferMutation.mutate(transferEndDateTime)
+        }
         performanceDate={booking.performanceDate}
         isLoading={createTransferMutation.isPending}
       />
@@ -260,7 +302,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       <CancelModal
         isOpen={isCancelModalOpen}
         onClose={() => setIsCancelModalOpen(false)}
-        onConfirm={(cancelReason: string) => cancelBookingMutation.mutate(cancelReason)}
+        onConfirm={(cancelReason: string) =>
+          cancelBookingMutation.mutate(cancelReason)
+        }
         bookingInfo={{
           title: booking.title,
           performanceDate: booking.performanceDate,
