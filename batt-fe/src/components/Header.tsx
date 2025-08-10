@@ -39,7 +39,7 @@ const Header = () => {
 
   const handleLogout = () => {
     DeleteToken();
-    navigate("/");
+    navigate("/", { replace: true });
   };
 
   return (
@@ -123,7 +123,7 @@ const Header = () => {
                 color="neutral"
                 level="title-sm"
                 onClick={() =>
-                  localStorage.setItem("redirectPath", location.pathname)
+                  localStorage.setItem("redirectPath", window.location.pathname + window.location.search)
                 }
                 href="/login"
               >
