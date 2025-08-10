@@ -1,7 +1,11 @@
 import { Box } from "@mui/material";
 import { Button } from "@mui/joy";
 
-export default function Header() {
+interface Props {
+  title: string;
+  venue: string;
+}
+export default function Header({ title, venue }: Props) {
   return (
     <Box
       sx={{
@@ -56,7 +60,7 @@ export default function Header() {
           zIndex: 3,
         }}
       >
-        <h1>뮤지컬 멤피스</h1>
+        <h1>{title}</h1>
         <div
           style={{
             display: "flex",
@@ -67,7 +71,7 @@ export default function Header() {
         >
           <p>
             2025.07.21 14:30 <br />
-            충무아트센터 대극장홀
+            {venue}
           </p>
           <Button
             color="warning"

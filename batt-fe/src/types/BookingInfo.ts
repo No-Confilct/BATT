@@ -7,4 +7,5 @@ export interface BookingInfo {
   theater: string;
   selectedSeats: Seat[];
   price: number;
+  scheduleId: number;
 }

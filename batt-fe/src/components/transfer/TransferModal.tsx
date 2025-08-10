@@ -73,19 +73,21 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const handlePayment = async () => {
     if (isSubmitting) return;
-    
+
     setIsSubmitting(true);
     try {
       await createBid(transfer.transferId, {
-        coin: parseInt(transferAmount, 10)
+        coin: parseInt(transferAmount, 10),
       });
-      
+
       alert("입찰이 성공적으로 등록되었습니다!");
       onClose();
     } catch (error: any) {
       console.error("입찰 등록 실패:", error);
       if (error.response?.status === 400) {
-        alert("입찰 금액이 유효하지 않습니다. 현재 최고가보다 높은 금액을 입력해주세요.");
+        alert(
+          "입찰 금액이 유효하지 않습니다. 현재 최고가보다 높은 금액을 입력해주세요.",
+        );
       } else if (error.response?.status === 401) {
         alert("로그인이 필요합니다.");
       } else if (error.response?.status === 403) {
@@ -111,7 +113,9 @@ const TransferModal: React.FC<TransferModalProps> = ({
               <div className={styles.infoLabel}>공연 일시</div>
               <div className={styles.infoValue}>
                 {formatDate(transfer.performanceDate)}
-                {transfer.performanceTime ? ` - ${transfer.performanceTime}` : ""}
+                {transfer.performanceTime
+                  ? ` - ${transfer.performanceTime}`
+                  : ""}
               </div>
 
               <div className={styles.infoLabel}>좌석 번호 - 가격</div>
@@ -125,7 +129,9 @@ const TransferModal: React.FC<TransferModalProps> = ({
               </div>
 
               <div className={styles.infoLabel}>사용 가능 코인</div>
-              <div className={styles.infoValue}>{userCoins.toLocaleString()} coin</div>
+              <div className={styles.infoValue}>
+                {userCoins.toLocaleString()} coin
+              </div>
 
               <div className={styles.infoLabel}>코인 사용</div>
               <div className={styles.inputWrapper}>
@@ -155,20 +161,24 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 <strong>티켓 양도 거래 주의사항</strong>
               </p>
               <p>
-                - 티켓 양도 및 구매는 신중하게 결정해주세요. 거래가 시작된 이후에는 취소가 불가능합니다.
+                - 티켓 양도 및 구매는 신중하게 결정해주세요. 거래가 시작된
+                이후에는 취소가 불가능합니다.
               </p>
               <p>
-                - 개인정보(실명, 연락처 등)는 거래 상대방에게 공개될 수 있습니다.
+                - 개인정보(실명, 연락처 등)는 거래 상대방에게 공개될 수
+                있습니다.
               </p>
               <p>
-                - 모든 거래는 본 사이트의 규정을 따르며, 규정 위반 시 서비스 이용에 제한을 받을 수 있습니다.
+                - 모든 거래는 본 사이트의 규정을 따르며, 규정 위반 시 서비스
+                이용에 제한을 받을 수 있습니다.
               </p>
               <p>
-                - 최종 결제 금액은 제한 시간내에 결제되어야 하며, 티켓은 환불되지 않습니다.
+                - 최종 결제 금액은 제한 시간내에 결제되어야 하며, 티켓은
+                환불되지 않습니다.
               </p>
             </div>
-            <button 
-              className={styles.submitButton} 
+            <button
+              className={styles.submitButton}
               onClick={handlePayment}
               disabled={isSubmitting}
             >

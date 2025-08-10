@@ -8,7 +8,8 @@ import type { PerformanceData } from "../types/PerformanceData";
 
 const TransferPage = () => {
   const { performanceId } = useParams();
-  const [performanceData, setPerformanceData] = useState<PerformanceData | null>(null);
+  const [performanceData, setPerformanceData] =
+    useState<PerformanceData | null>(null);
 
   useEffect(() => {
     const fetchDetail = async () => {

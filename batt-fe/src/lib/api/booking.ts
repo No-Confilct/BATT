@@ -1,7 +1,7 @@
-import axiosInstance from "./axiosInstance";
-import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
+import type { SeatCoordinate } from "../../types/SeatCoordinate.ts";
+import apiClient from "../axios.ts";
 
-const axios = axiosInstance;
+const axios = apiClient;
 
 interface SeatApiResponse {
   seatId: number;
@@ -26,7 +26,7 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
       seatNumber: apiRes.number,
       grade: apiRes.grade as "VIP" | "R" | "S" | "A" | "B",
       price: apiRes.price,
-      bookingNumber: ""
+      bookingNumber: "",
     },
     x: apiRes.x,
     y: apiRes.y,
@@ -36,7 +36,7 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
 
 export async function getSeats(scheduleId: number) {
   const res = await axios.get<SeatApiResponse[]>(
-    `/performance-schedules/${scheduleId}/seats`,
+    `/api/v1/performance-schedules/${scheduleId}/seats`,
   );
   return res.data.map(resToSeat);
 }
@@ -47,8 +47,15 @@ export async function holdSeats(
   seats: number[],
 ) {
   const res = await axios.post<SeatHoldApiResponse>(
-    `performance-schedules/${scheduleId}/seats/hold/${memberId}`,
+    `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
     { seatIds: seats },
   );
   return res.data;
+}
+
+export async function createOrderId() {
+  const res = await axios.get<{ reservationId: string }>(
+    "/api/v1/bookings/snowflake/generate",
+  );
+  return res.data.reservationId;
 }
