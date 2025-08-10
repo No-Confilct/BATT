@@ -138,13 +138,13 @@ public class PaymentService {
       throw new PaymentException("이미 취소된 결제입니다.");
     }
 
-    refundService.processRefund(payment, request.getCancelAmount(), request.getCancelReason());
+    int cancellationFee = refundService.processRefund(payment, request.getCancelAmount());
 
     payment.cancelPayment();
 
     seatReservationService.releaseSeats(booking);
 
-    booking.cancelBooking();
+    booking.cancelBooking(cancellationFee);
 
     log.info("결제 취소 처리 완료 - bookingId: {}", request.getBookingId());
 
