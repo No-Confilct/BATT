@@ -33,21 +33,21 @@ const TransferModal: React.FC<TransferModalProps> = ({
   const getFeePercentage = () => {
     const daysUntil = getDaysUntilPerformance();
     if (daysUntil >= 49) return 10; // 7주일 전 (49일)
-    if (daysUntil >= 5) return 20;  // 5일 전
+    if (daysUntil >= 5) return 20; // 5일 전
     return 30; // 3일 전부터
   };
 
   // 최소/최대 날짜 설정
   const getMinDate = () => {
     const today = new Date();
-    return today.toISOString().split('T')[0];
+    return today.toISOString().split("T")[0];
   };
 
   const getMaxDate = () => {
     const performance = new Date(performanceDate);
     // 공연일 하루 전까지
     performance.setDate(performance.getDate() - 1);
-    return performance.toISOString().split('T')[0];
+    return performance.toISOString().split("T")[0];
   };
 
   const handleSubmit = () => {
@@ -70,22 +70,33 @@ const TransferModal: React.FC<TransferModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className={styles.modalContent}>
         <h2 className={styles.modalTitle}>티켓 양도 신청</h2>
-        
+
         <div className={styles.infoSection}>
           <h3>수수료 안내</h3>
           <div className={styles.feeInfo}>
-            <p>• 공연 7주일 전까지: <strong>10%</strong> 수수료</p>
-            <p>• 공연 5일 전까지: <strong>20%</strong> 수수료</p>
-            <p>• 공연 3일 전부터: <strong>30%</strong> 수수료</p>
+            <p>
+              • 공연 7주일 전까지: <strong>10%</strong> 수수료
+            </p>
+            <p>
+              • 공연 5일 전까지: <strong>20%</strong> 수수료
+            </p>
+            <p>
+              • 공연 3일 전부터: <strong>30%</strong> 수수료
+            </p>
           </div>
           <div className={styles.currentFee}>
-            현재 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)
+            현재 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}
+            일)
           </div>
         </div>
 
         <div className={styles.warningSection}>
           <p className={styles.warningText}>
-            ⚠️ <strong>양도받을 사람이 없을 시에는 양도 마감일 기준으로 수수료 제외 후 환불됩니다.</strong>
+            ⚠️{" "}
+            <strong>
+              양도받을 사람이 없을 시에는 양도 마감일 기준으로 수수료 제외 후
+              환불됩니다.
+            </strong>
           </p>
         </div>
 
@@ -116,7 +127,9 @@ const TransferModal: React.FC<TransferModalProps> = ({
             </div>
           </div>
           <p className={styles.timeZoneInfo}>
-            * 시간은 현재 사용 중인 시간대({Intl.DateTimeFormat().resolvedOptions().timeZone})를 기준으로 입력해주세요.
+            * 시간은 현재 사용 중인 시간대(
+            {Intl.DateTimeFormat().resolvedOptions().timeZone})를 기준으로
+            입력해주세요.
           </p>
         </div>
 
@@ -142,4 +155,3 @@ const TransferModal: React.FC<TransferModalProps> = ({
 };
 
 export default TransferModal;
-

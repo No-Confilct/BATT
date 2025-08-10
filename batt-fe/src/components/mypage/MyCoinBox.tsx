@@ -43,8 +43,29 @@ const MyCoinBox = () => {
     return pageNumbers;
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+  const formatDate = (dateValue: string | number) => {
+    let date: Date;
+
+    if (typeof dateValue === "number") {
+      let timestampMs = dateValue;
+      if (dateValue < 10000000000) {
+        timestampMs = dateValue * 1000;
+      }
+
+      date = new Date(timestampMs);
+      if (isNaN(date.getTime())) {
+        return "-";
+      }
+    } else if (typeof dateValue === "string") {
+      date = new Date(dateValue);
+    } else {
+      return "-";
+    }
+
+    if (isNaN(date.getTime())) {
+      return "-";
+    }
+
     return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
   };
 
@@ -80,7 +101,8 @@ const MyCoinBox = () => {
         <tbody>
           {coinData.coins.map((item, index) => {
             const isEarned = item.status === "EARNED";
-            const amount = isEarned ? item.amount : Math.abs(item.amount);
+            const amount = Math.abs(item.amount);
+
             return (
               <tr key={item.id}>
                 <td>{page * ITEMS_PER_PAGE + index + 1}</td>

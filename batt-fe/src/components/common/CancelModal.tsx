@@ -28,14 +28,16 @@ const CancelModal: React.FC<CancelModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className={styles.modalContent}>
         <h2 className={styles.modalTitle}>예매 취소</h2>
-        
+
         <div className={styles.bookingInfo}>
           <h3>취소할 예매 정보</h3>
           <div className={styles.infoGrid}>
             <span>공연명</span>
             <span>{bookingInfo.title}</span>
             <span>공연일시</span>
-            <span>{bookingInfo.performanceDate} {bookingInfo.performanceTime}</span>
+            <span>
+              {bookingInfo.performanceDate} {bookingInfo.performanceTime}
+            </span>
             <span>매수</span>
             <span>{bookingInfo.seatCount}매</span>
             <span>결제금액</span>
@@ -64,9 +66,7 @@ const CancelModal: React.FC<CancelModalProps> = ({
         </div>
 
         <div className={styles.confirmSection}>
-          <p className={styles.confirmText}>
-            정말로 예매를 취소하시겠습니까?
-          </p>
+          <p className={styles.confirmText}>정말로 예매를 취소하시겠습니까?</p>
         </div>
 
         <div className={styles.modalActions}>
@@ -97,4 +97,3 @@ const CancelModal: React.FC<CancelModalProps> = ({
 };
 
 export default CancelModal;
-
