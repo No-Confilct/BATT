@@ -13,7 +13,7 @@ interface CancelModalProps {
     totalAmount: number;
     seatCount: number;
   };
-  bookingCreatedAt?: number; // 예매 생성 시간 추가
+  bookingCreatedAt?: number;
   isLoading?: boolean;
 }
 
@@ -27,7 +27,6 @@ const CancelModal: React.FC<CancelModalProps> = ({
 }) => {
   const [cancelReason, setCancelReason] = useState("");
 
-  // 공연일까지 남은 일수 계산
   const getDaysUntilPerformance = () => {
     const today = new Date();
     const performance = new Date(bookingInfo.performanceDate);
@@ -36,7 +35,6 @@ const CancelModal: React.FC<CancelModalProps> = ({
     return diffDays;
   };
 
-  // 예매 당일 여부 확인
   const isBookingToday = () => {
     if (!bookingCreatedAt) return false;
     const today = new Date();
@@ -44,16 +42,16 @@ const CancelModal: React.FC<CancelModalProps> = ({
     return today.toDateString() === bookingDate.toDateString();
   };
 
-  // 취소 수수료 계산
+
   const getCancellationFee = () => {
-    if (isBookingToday()) return 0; // 예매 당일 0%
+    if (isBookingToday()) return 0; 
     
     const daysUntil = getDaysUntilPerformance();
-    if (daysUntil >= 8) return 0; // 8일 전까지 0%
-    if (daysUntil >= 6) return 10; // 7-6일 전 10%
-    if (daysUntil >= 4) return 20; // 5-4일 전 20%
-    if (daysUntil >= 1) return 30; // 3-1일 전 30%
-    return -1; // 당일은 취소 불가
+    if (daysUntil >= 8) return 0; 
+    if (daysUntil >= 6) return 10;
+    if (daysUntil >= 4) return 20; 
+    if (daysUntil >= 1) return 30;
+    return -1;
   };
 
   const feePercentage = getCancellationFee();

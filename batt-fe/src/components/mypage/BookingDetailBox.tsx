@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/BookingDetailBox.module.css";
 import type { BookingDetail } from "../../types/BookingDetail";
@@ -8,7 +8,7 @@ import {
   cancelBooking,
   createTransfer,
 } from "../../lib/api/bookings";
-import { createReview } from "../../lib/api/reviews";
+import { createReview, fetchReviewInfo, updateReview, type ReviewInfo } from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
 import TransferModal from "../common/TransferModal";
 import CancelModal from "../common/CancelModal";
@@ -21,6 +21,7 @@ interface BookingDetailBoxProps {
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
+  const [reviewInfo, setReviewInfo] = useState<ReviewInfo | null>(null);
   const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const { memberId } = useAuthStore();
@@ -64,6 +65,25 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     enabled: !!memberId,
   });
 
+  // 리뷰 정보 조회 (booking 데이터가 로드된 후에 실행)
+  const { data: reviewData } = useQuery({
+    queryKey: ["reviewInfo", memberId, bookingId],
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchReviewInfo(memberId, bookingId);
+    },
+    enabled: !!memberId && !!booking && booking.status === "CONFIRMED" && new Date(booking.performanceDate) < new Date(),
+  });
+
+  // 리뷰 데이터가 로드되면 상태 업데이트
+  useEffect(() => {
+    if (reviewData?.reviewInfo.hasReviewed) {
+      setReviewInfo(reviewData.reviewInfo);
+      setReviewContent(reviewData.reviewInfo.content);
+      setRating(reviewData.reviewInfo.rating);
+    }
+  }, [reviewData]);
+
   const createReviewMutation = useMutation({
     mutationFn: () => {
       if (!memberId) throw new Error("사용자 정보가 없습니다.");
@@ -74,8 +94,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onSuccess: () => {
       alert("리뷰가 작성되었습니다.");
-      setReviewContent("");
-      setRating(0);
+      // 리뷰 정보 새로고침
+      queryClient.invalidateQueries({ queryKey: ["reviewInfo", memberId, bookingId] });
     },
     onError: (error) => {
       console.error("리뷰 작성 실패:", error);
@@ -83,17 +103,40 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
   });
 
+  const updateReviewMutation = useMutation({
+    mutationFn: () => {
+      if (!reviewInfo) throw new Error("리뷰 정보가 없습니다.");
+      return updateReview(reviewInfo.reviewId, {
+        rating: rating,
+        content: reviewContent,
+      });
+    },
+    onSuccess: () => {
+      alert("리뷰가 수정되었습니다.");
+      // 리뷰 정보 새로고침
+      queryClient.invalidateQueries({ queryKey: ["reviewInfo", memberId, bookingId] });
+    },
+    onError: (error) => {
+      console.error("리뷰 수정 실패:", error);
+      alert("리뷰 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
   const cancelBookingMutation = useMutation({
     mutationFn: (cancelReason: string) =>
       cancelBooking(bookingId, cancelReason, booking?.totalAmount || 0),
-    onSuccess: () => {
+    onSuccess: async () => {
       alert("예매가 취소되었습니다.");
       setIsCancelModalOpen(false);
-      // 예매 목록을 새로고침
-      queryClient.invalidateQueries({
+
+      await queryClient.invalidateQueries({
         queryKey: ["bookingDetail", memberId, bookingId],
       });
-      queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+      await queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+
+      await queryClient.refetchQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
     },
     onError: (error) => {
       console.error("예매 취소 실패:", error);
@@ -102,16 +145,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   });
 
   const createTransferMutation = useMutation({
-    mutationFn: (transferEndDateTime: string) =>
+    mutationFn: (transferEndDateTime: number) =>
       createTransfer(bookingId, { transferEndDateTime }),
-    onSuccess: () => {
+    onSuccess: async () => {
       alert("양도 신청이 완료되었습니다.");
       setIsTransferModalOpen(false);
-      // 양도 신청 후 즉시 새로고침하여 API 재호출
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: ["bookingDetail", memberId, bookingId],
       });
-      queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+      await queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+      await queryClient.refetchQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
     },
     onError: (error) => {
       console.error("양도 신청 실패:", error);
@@ -133,7 +178,6 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
 
   const isPastPerformance = new Date(booking.performanceDate) < new Date();
   
-  // 취소 가능 여부 - 공연 전날 23:59까지
   const isCancellable = () => {
     if (booking.status !== "CONFIRMED") return false;
     
@@ -176,7 +220,12 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       alert("별점을 선택해주세요.");
       return;
     }
-    createReviewMutation.mutate();
+    
+    if (reviewInfo && reviewInfo.hasReviewed) {
+      updateReviewMutation.mutate();
+    } else {
+      createReviewMutation.mutate();
+    }
   };
 
   return (
@@ -280,14 +329,22 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
               className={styles.reviewTextarea}
               value={reviewContent}
               onChange={(e) => setReviewContent(e.target.value)}
-              placeholder="리뷰를 작성해주세요."
+              placeholder={
+                reviewData?.reviewInfo.hasReviewed 
+                  ? "리뷰를 수정해주세요." 
+                  : "리뷰를 작성해주세요."
+              }
             />
             <button
               onClick={handleReviewSubmit}
               className={styles.primaryButton}
-              disabled={createReviewMutation.isPending}
+              disabled={createReviewMutation.isPending || updateReviewMutation.isPending}
             >
-              리뷰 작성하기
+              {createReviewMutation.isPending || updateReviewMutation.isPending
+                ? "처리 중..."
+                : reviewData?.reviewInfo.hasReviewed
+                ? "리뷰 수정하기"
+                : "리뷰 작성하기"}
             </button>
           </div>
         )}

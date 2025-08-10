@@ -5,7 +5,7 @@ import Modal from "./Modal";
 interface TransferModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: (transferEndDateTime: string) => void;
+  onConfirm: (transferEndDateTime: number) => void;
   performanceDate: string;
   isLoading?: boolean;
 }
@@ -20,7 +20,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
 
-  // 공연일까지 남은 일수 계산
+
   const getDaysUntilPerformance = () => {
     const today = new Date();
     const performance = new Date(performanceDate);
@@ -29,17 +29,16 @@ const TransferModal: React.FC<TransferModalProps> = ({
     return diffDays;
   };
 
-  // 수수료 계산 (새로운 정책에 따라)
   const getFeePercentage = () => {
     const daysUntil = getDaysUntilPerformance();
-    if (daysUntil >= 8) return 0; // 8일 전까지 무료
-    if (daysUntil >= 6) return 10; // 7-6일 전 10%
-    if (daysUntil >= 4) return 20; // 5-4일 전 20%
-    if (daysUntil >= 1) return 30; // 3-1일 전 30%
-    return -1; // 당일은 불가능
+    if (daysUntil >= 8) return 0; 
+    if (daysUntil >= 6) return 10; 
+    if (daysUntil >= 4) return 20; 
+    if (daysUntil >= 1) return 30; 
+    return -1; 
   };
 
-  // 최소/최대 날짜 설정
+
   const getMinDate = () => {
     const today = new Date();
     return today.toISOString().split("T")[0];
@@ -47,7 +46,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const getMaxDate = () => {
     const performance = new Date(performanceDate);
-    // 공연일 하루 전까지
+
     performance.setDate(performance.getDate() - 1);
     return performance.toISOString().split("T")[0];
   };
@@ -58,11 +57,11 @@ const TransferModal: React.FC<TransferModalProps> = ({
       return;
     }
 
-    // 사용자가 선택한 로컬 시간을 UTC로 변환
-    const localDateTime = new Date(`${selectedDate}T${selectedTime}`);
-    const utcDateTime = localDateTime.toISOString();
 
-    onConfirm(utcDateTime);
+    const localDateTime = new Date(`${selectedDate}T${selectedTime}`);
+    const timestamp = Math.floor(localDateTime.getTime() / 1000); // 초 단위 타임스탬프
+
+    onConfirm(timestamp);
   };
 
   const feePercentage = getFeePercentage();
