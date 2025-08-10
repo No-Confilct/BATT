@@ -52,6 +52,7 @@ public class PaymentService {
           .toList();
       
       return new PaymentSuccessResponse(
+          existingBooking.getId(),
           existingBooking.getOrderId(),
           existingBookingNumbers,
           "COMPLETED"
@@ -91,6 +92,7 @@ public class PaymentService {
     log.info("결제 성공 처리 완료 - orderId: {}, bookingNumbers: {}", request.orderId(), bookingNumbers);
     
     return new PaymentSuccessResponse(
+        booking.getId(),
         request.orderId(),
         bookingNumbers,
         "COMPLETED"

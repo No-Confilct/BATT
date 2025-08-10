@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class PaymentSuccessResponse {
 
+  private Long bookingId;
+
   private String orderId;
   
   private List<String> bookingNumbers;
