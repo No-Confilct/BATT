@@ -47,7 +47,6 @@ const MyReviewBox: React.FC = () => {
   if (isError) return <div>에러: {error.message}</div>;
   if (!reviewData) return <div>리뷰 데이터를 불러올 수 없습니다.</div>;
 
-  // 리뷰 내역이 비어있는 경우
   if (reviewData.reviews.length === 0) {
     return (
       <div className={styles.box}>
@@ -69,12 +68,15 @@ const MyReviewBox: React.FC = () => {
         <div key={review.id} className={styles.reviewItem}>
           <div className={styles.reviewHeader}>
             <span className={styles.performanceTitle}>
-              {review.performanceTitle}
+              {review.performanceTitle}{" "}
+              <StarRating rating={review.rating} readOnly={true} size="small" />
             </span>
             <div className={styles.reviewMeta}>
-              <StarRating rating={review.rating} readOnly={true} size="small" />
-              <span className={styles.author}>{review.email}</span>
-              <span className={styles.createdAt}>{review.createdAt}</span>
+              <span className={styles.createdAt}>
+                {review.createdAt.split("T")[0]}{" "}
+                {review.createdAt.split("T")[1].split(":")[0]}:
+                {review.createdAt.split("T")[1].split(":")[1]}
+              </span>
             </div>
           </div>
           <p className={styles.reviewContent}>{review.content}</p>

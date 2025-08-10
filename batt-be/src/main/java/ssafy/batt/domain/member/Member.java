@@ -4,6 +4,8 @@ import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
 import static java.time.Instant.*;
 import static lombok.AccessLevel.PROTECTED;
+import static ssafy.batt.common.constant.ConstantUtil.SIGN_UP_POINT;
+import static ssafy.batt.common.exception.coin.CoinErrorCode.COIN_INSUFFICIENT;
 import static ssafy.batt.domain.member.Role.USER;
 
 import jakarta.persistence.Column;
@@ -20,11 +22,11 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import ssafy.batt.api.service.auth.info.SocialUserInfo;
+import ssafy.batt.common.exception.coin.CoinException;
 import ssafy.batt.domain.BaseEntity;
 import ssafy.batt.domain.bid.Bid;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.coin.Coin;
-import ssafy.batt.domain.deposit.Deposit;
 import ssafy.batt.domain.review.Review;
 import ssafy.batt.domain.transfer.Transfer;
 
@@ -78,9 +80,6 @@ public class Member extends BaseEntity {
   private final List<Bid> bids = new ArrayList<>();
 
   @OneToMany(mappedBy = "member")
-  private final List<Deposit> deposits = new ArrayList<>();
-
-  @OneToMany(mappedBy = "member")
   private final List<Coin> coinTransactions = new ArrayList<>();
 
   @OneToMany(mappedBy = "member")
@@ -88,7 +87,7 @@ public class Member extends BaseEntity {
 
   @Builder
   private Member(String email, String name, Sex sex, String birth, String phoneNumber,
-      ProviderType providerType, String providerId) {
+      ProviderType providerType, String providerId, Integer coinBalance) {
     this.email = email;
     this.name = name;
     this.sex = sex;
@@ -96,6 +95,7 @@ public class Member extends BaseEntity {
     this.phoneNumber = phoneNumber;
     this.providerType = providerType;
     this.providerId = providerId;
+    this.coinBalance = 0;
   }
 
   public static Member from(SocialUserInfo userInfo) {
@@ -107,7 +107,15 @@ public class Member extends BaseEntity {
         .phoneNumber(userInfo.getPhoneNumber())
         .providerType(userInfo.getProviderType())
         .providerId(userInfo.getProviderId())
+        .coinBalance(SIGN_UP_POINT)
         .build();
+  }
+
+  public void increaseCoinBalance(int amount) {
+    if (amount < 0) {
+      throw new CoinException(COIN_INSUFFICIENT);
+    }
+    this.coinBalance += amount;
   }
 
   public void softDelete() {

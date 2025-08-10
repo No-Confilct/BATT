@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 interface AuthState {
   accessToken: string;
   memberId: number;
-  coin:number;
+  coin: number;
   setAccessToken: (token: string) => void;
   setMemberId: (memberId: number) => void;
   setCoin: (coin: number) => void;

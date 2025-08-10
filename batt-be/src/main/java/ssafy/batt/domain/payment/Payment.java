@@ -2,6 +2,7 @@ package ssafy.batt.domain.payment;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static lombok.AccessLevel.*;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -10,12 +11,10 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import java.util.ArrayList;
-import java.util.List;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import ssafy.batt.domain.BaseEntity;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.refund.Refund;
@@ -23,15 +22,12 @@ import ssafy.batt.domain.refund.Refund;
 @Entity
 @Getter
 @Table(name = "payment")
+@NoArgsConstructor(access = PROTECTED)
 public class Payment extends BaseEntity {
 
   @Id
   @GeneratedValue(strategy = IDENTITY)
   private Long id;
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "booking_id", nullable = false)
-  private Booking booking;
 
   @Column(unique = true, nullable = false)
   private String paymentKey;
@@ -44,10 +40,12 @@ public class Payment extends BaseEntity {
   @Enumerated(STRING)
   private Status status = Status.PENDING;
 
-  @OneToMany(mappedBy = "payment")
-  private final List<Refund> refunds = new ArrayList<>();
+  @OneToOne(mappedBy = "payment")
+  private Refund refund;
 
-  protected Payment() {}
+  @OneToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "booking_id", nullable = false)
+  private Booking booking;
 
   public Payment(Booking booking, String paymentKey, Integer amount, Method method) {
     this.booking = booking;

@@ -2,9 +2,8 @@ package ssafy.batt.api.controller.review.response;
 
 import static com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,12 +31,11 @@ public class ReviewResponse {
 
   private boolean hasReviewed;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime createdAt;
+  private Instant createdAt;
 
   @Builder
   public ReviewResponse(Long reviewId, Long memberId, Long bookingId, Long performanceId, String performanceTitle,
-      String email, Double rating, String content, LocalDateTime createdAt) {
+      String email, Double rating, String content, Instant createdAt) {
     this.reviewId = reviewId;
     this.memberId = memberId;
     this.bookingId = bookingId;

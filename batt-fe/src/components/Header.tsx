@@ -33,7 +33,7 @@ const Header = () => {
     if (searchInput.trim()) {
       const keyword = searchInput.trim();
       setSearchInput("");
-      navigate(`/search?query=${encodeURIComponent(keyword)}`);
+      navigate(`/search?keyword=${encodeURIComponent(keyword)}`);
     }
   };
 
@@ -108,13 +108,25 @@ const Header = () => {
               <Link color="neutral" level="title-sm" href="/mypage">
                 마이 페이지
               </Link>
-              <Link color="neutral" level="title-sm" onClick={handleLogout} style={{ cursor: 'pointer' }}>
+              <Link
+                color="neutral"
+                level="title-sm"
+                onClick={handleLogout}
+                style={{ cursor: "pointer" }}
+              >
                 로그아웃
               </Link>
             </Breadcrumbs>
           ) : (
             <Breadcrumbs>
-              <Link color="neutral" level="title-sm" onClick={() => localStorage.setItem("redirectPath", location.pathname)} href="/login">
+              <Link
+                color="neutral"
+                level="title-sm"
+                onClick={() =>
+                  localStorage.setItem("redirectPath", location.pathname)
+                }
+                href="/login"
+              >
                 로그인
               </Link>
             </Breadcrumbs>

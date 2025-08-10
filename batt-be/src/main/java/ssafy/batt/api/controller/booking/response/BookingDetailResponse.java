@@ -9,7 +9,6 @@ import java.time.LocalTime;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.booking.PaymentMethod;
 import ssafy.batt.domain.booking.Status;
@@ -71,7 +70,7 @@ public class BookingDetailResponse {
                 seat.getPrice(),
                 seat.getSeat().getGrade(),
                 seat.getSeat().generateFormattingSeatNumber(),
-                seat.getPrice())
+                seat.getBookingNumber())
             ).toList()
     );
   }

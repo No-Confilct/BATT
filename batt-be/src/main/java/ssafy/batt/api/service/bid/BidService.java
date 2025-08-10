@@ -1,15 +1,23 @@
 package ssafy.batt.api.service.bid;
 
+import static ssafy.batt.common.exception.bid.BidErrorCode.BID_ALREADY_EXISTS;
+import static ssafy.batt.common.exception.bid.BidErrorCode.BID_PRICE_TOO_LOW;
+import static ssafy.batt.common.exception.transfer.TransferErrorCode.TRANSFER_ALREADY_CLOSED;
+import static ssafy.batt.common.exception.transfer.TransferErrorCode.TRANSFER_NOT_FOUND;
+import static ssafy.batt.domain.coin.TransactionType.BID_FAIL;
+import static ssafy.batt.domain.coin.TransactionType.BID_SUCCESS;
 import static ssafy.batt.domain.transfer.Status.ACTIVE;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.service.bid.request.BidCreateServiceRequest;
+import ssafy.batt.api.service.coin.CoinService;
 import ssafy.batt.api.service.transfer.TransferSseService;
 import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
-import ssafy.batt.common.jwt.JwtTokenValidator;
+import ssafy.batt.common.exception.bid.BidException;
+import ssafy.batt.common.exception.transfer.TransferException;
 import ssafy.batt.domain.bid.Bid;
 import ssafy.batt.domain.bid.BidRepository;
 import ssafy.batt.domain.member.Member;
@@ -22,42 +30,44 @@ import ssafy.batt.domain.transfer.TransferRepository;
 @Transactional(readOnly = true)
 public class BidService {
 
+  private final CoinService coinService;
   private final BidRepository bidRepository;
   private final MemberRepository memberRepository;
   private final TransferRepository transferRepository;
-  private final JwtTokenValidator jwtTokenValidator;
   private final TransferSseService transferSseService;
-  private final ApplicationEventPublisher eventPublisher;
 
   @Transactional
   public void createBid(BidCreateServiceRequest request, Member bidder, Long transferId) {
 
-    Transfer transfer = transferRepository.findById(transferId)
-        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 양도 입니다."));
+    Transfer transfer = transferRepository.findById(transferId).orElseThrow(
+        () -> new TransferException(TRANSFER_NOT_FOUND)
+    );
 
-    // 3. 입찰 가능 여부 및 유효성 검증
     if (transfer.getStatus() != ACTIVE) {
-      throw new IllegalArgumentException("입찰이 불가능한 상태입니다.");
+      throw new TransferException(TRANSFER_ALREADY_CLOSED);
     }
 
-    // 새 입찰가가 현재 최고 입찰가보다 높은지 확인
-    if (request.coin().compareTo(transfer.getCurrentHighestBid()) <= 0) {
-      throw new IllegalArgumentException("입찰가는 현재 최고 입찰가보다 높아야 합니다.");
+    if (request.coin() <= transfer.getCurrentHighestBid()) {
+      throw new BidException(BID_PRICE_TOO_LOW);
     }
 
-    // 4. 새로운 입찰 생성 및 저장
+    bidRepository
+        .findFirstByTransferIdOrderByBidAmountDesc(transferId).ifPresent(
+            currentHighestBid -> {
+              Member currentHighestBidder = memberRepository.findByEmail(currentHighestBid.getBidder().getEmail());
+              if (StringUtils.equals(currentHighestBidder.getEmail(), bidder.getEmail())) {
+                throw new BidException(BID_ALREADY_EXISTS);
+              }
+              coinService.updateCoinTransaction(currentHighestBidder, currentHighestBid.getBidAmount(), BID_FAIL);
+            }
+        );
+
     bidRepository.save(Bid.of(transfer, bidder, request.coin()));
-
-    // 5. Transfer 엔티티의 최고 입찰가 갱신
+    coinService.updateCoinTransaction(bidder, request.coin(), BID_SUCCESS);
     transfer.updateHighestBid(request.coin());
 
-    // 6. ⭐️ SSE를 통해 실시간 업데이트 전송
     Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
-
-    // 업데이트된 Transfer 정보를 담은 DTO 생성
     TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking());
-
-    // 해당 공연을 구독 중인 모든 클라이언트에게 변경된 데이터 전송x
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
   }
 }

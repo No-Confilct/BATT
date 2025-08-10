@@ -1,6 +1,7 @@
 export interface Seat {
-  seatId: number;
+  bookingNumber: string;
   seatNumber: string;
   grade: "VIP" | "R" | "S" | "A" | "B";
   price: number;
+  seatId: number;
 }
