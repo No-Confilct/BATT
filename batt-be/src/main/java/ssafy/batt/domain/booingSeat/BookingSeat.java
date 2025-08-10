@@ -1,6 +1,7 @@
 package ssafy.batt.domain.booingSeat;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
+import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -44,5 +45,9 @@ public class BookingSeat extends BaseEntity {
     this.seat = seat;
     this.bookingNumber = bookingNumber;
     this.price = price;
+  }
+
+  public static BookingSeat of(Booking booking, Seat seat, Integer price) {
+    return new BookingSeat(booking, seat, formattingReservationId(), price);
   }
 }

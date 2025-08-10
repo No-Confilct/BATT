@@ -9,7 +9,6 @@ import java.time.LocalTime;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.booking.PaymentMethod;
 import ssafy.batt.domain.booking.Status;
