@@ -51,7 +51,6 @@ public class BookingSeat extends BaseEntity {
     this.seat = seat;
     this.bookingNumber = bookingNumber;
     this.price = price;
-    this.status = RESERVED;
   }
 
   public void cancel() {
