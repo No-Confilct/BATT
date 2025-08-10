@@ -31,4 +31,8 @@ public class ConstantUtil {
   // BlackList Key Prefix
   public static final String BLACKLIST_KEY_PREFIX = "blacklist:";
 
+  // Coin Transaction Points
+  public static final int SIGN_UP_POINT = 10;
+  public static final int REVIEW_POINT = 50;
+
 }
