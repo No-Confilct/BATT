@@ -1,10 +1,13 @@
 package ssafy.batt.domain.booingSeat;
 
+import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
 import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
+import static ssafy.batt.domain.booingSeat.BookingSeatStatus.RESERVED;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -40,11 +43,19 @@ public class BookingSeat extends BaseEntity {
 
   private Integer price;
 
+  @Enumerated(STRING)
+  private BookingSeatStatus status = RESERVED;
+
   public BookingSeat(Booking booking, Seat seat, String bookingNumber, Integer price) {
     this.booking = booking;
     this.seat = seat;
     this.bookingNumber = bookingNumber;
     this.price = price;
+    this.status = RESERVED;
+  }
+
+  public void cancel() {
+    this.status = BookingSeatStatus.CANCELLED;
   }
 
   public static BookingSeat of(Booking booking, Seat seat, Integer price) {
