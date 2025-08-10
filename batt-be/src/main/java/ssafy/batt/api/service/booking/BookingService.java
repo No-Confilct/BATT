@@ -1,39 +1,44 @@
 package ssafy.batt.api.service.booking;
 
-import static java.time.ZoneId.systemDefault;
+import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
+import static ssafy.batt.domain.coin.Coin.calculateTransferRewardPoint;
+import static ssafy.batt.domain.coin.TransactionType.TRANSFER_FAIL;
+import static ssafy.batt.domain.coin.TransactionType.TRANSFER_SUCCESS;
 
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.scheduling.TaskScheduler;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.booking.response.BookingDetailResponse;
 import ssafy.batt.api.controller.booking.response.BookingListResponse;
 import ssafy.batt.api.controller.booking.response.BookingPageResponse;
-import ssafy.batt.api.service.booking.request.BookingTransferCreateServiceRequest;
-import ssafy.batt.api.service.transfer.TransferSchedulerService;
-import ssafy.batt.api.service.transfer.TransferSseService;
-import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
+import ssafy.batt.api.service.coin.CoinService;
+import ssafy.batt.api.service.payment.RefundService;
+import ssafy.batt.common.exception.booking.BookingException;
+import ssafy.batt.domain.bid.Bid;
+import ssafy.batt.domain.bid.BidRepository;
+import ssafy.batt.domain.booingSeat.BookingSeat;
+import ssafy.batt.domain.booingSeat.BookingSeatRepository;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.booking.BookingRepository;
 import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.member.MemberRepository;
 import ssafy.batt.domain.transfer.Transfer;
-import ssafy.batt.domain.transfer.TransferRepository;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class BookingService {
 
-  private final TaskScheduler taskScheduler;
+  private final CoinService coinService;
+  private final RefundService refundService;
+  private final BidRepository bidRepository;
   private final MemberRepository memberRepository;
   private final BookingRepository bookingRepository;
-  private final TransferRepository transferRepository;
-  private final TransferSseService transferSseService;
-  private final TransferSchedulerService transferSchedulerService;
+  private final BookingSeatRepository bookingSeatRepository;
 
   public Object getMyPageBookingInfo(
       Optional<Integer> page,
@@ -56,26 +61,48 @@ public class BookingService {
             () -> new IllegalArgumentException("존재하지 않는 회원입니다.")
         );
 
-    Booking booking = bookingRepository.findById(bookingId)
-        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 예매입니다."));
+    Booking booking = bookingRepository.findByIdAndMemberId(bookingId, memberId).orElseThrow(
+        () -> new IllegalArgumentException("존재하지 않는 예매입니다.")
+    );
 
     return BookingDetailResponse.of(findMember, booking);
   }
 
   @Transactional
-  public void createTransfer(Member member, BookingTransferCreateServiceRequest request, Long bookingId) {
+  public void updateBookingDetailsAfterTransfer(Transfer transfer) {
 
-    Booking booking = bookingRepository.findById(bookingId).orElseThrow(
-        () -> new IllegalArgumentException("존재하지 않는 예매입니다.")
-    );
+    boolean hasBidInfo = bidRepository.existsByTransfer(transfer);
 
-    Transfer transfer = transferRepository.save(Transfer.from(member, booking, request.transferEndDateTime()));
-    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking);
-    Long performanceId = booking.getPerformanceSchedule().getPerformance().getId();
+    if (hasBidInfo) {
+      Booking booking = bookingRepository.findById(transfer.getBooking().getId()).orElseThrow(
+          () -> new BookingException(BOOKING_NOT_FOUND)
+      );
 
-    transferSseService.sendUpdate(performanceId, transferDetailResponse);
-    taskScheduler.schedule(() -> transferSchedulerService.processTransferCompletion(transfer.getId()),
-        transfer.getTransferEndDateTime().atZone(systemDefault()).toInstant());
+      booking.transferredBooking();
+      Bid highestBid = bidRepository.findFirstByTransferIdOrderByBidAmountDesc(transfer.getBooking().getId())
+          .orElseThrow(() -> new BookingException(BOOKING_NOT_FOUND));
+
+      Member seller = memberRepository.findByEmail(transfer.getSeller().getEmail());
+      Member highestBidder = memberRepository.findByEmail(highestBid.getBidder().getEmail());
+      Booking savedBooking = bookingRepository.save(Booking.createBookingFromTransfer(booking, highestBidder));
+      List<BookingSeat> bookingSeats = savedBooking.getBookingSeats()
+          .stream()
+          .map(bookingSeat -> BookingSeat.of(
+              savedBooking,
+              bookingSeat.getSeat(),
+              bookingSeat.getPrice())
+          )
+          .toList();
+
+      coinService.updateCoinTransaction(seller, calculateTransferRewardPoint(highestBid.getBidAmount()), TRANSFER_SUCCESS);
+      bookingSeatRepository.saveAll(bookingSeats);
+    } else {
+      refundService.processRefund(
+          transfer.getBooking().getPayment(),
+          transfer.getBooking().getTotalAmount(),
+          TRANSFER_FAIL.getDescription()
+      );
+    }
   }
 
   private static boolean isPagination(Optional<Integer> page, Optional<Integer> size) {

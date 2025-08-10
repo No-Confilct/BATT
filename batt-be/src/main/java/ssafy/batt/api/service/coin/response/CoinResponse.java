@@ -1,7 +1,6 @@
 package ssafy.batt.api.service.coin.response;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,7 +21,6 @@ public class CoinResponse {
 
   private Long remainCoin;
 
-  @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-  private LocalDateTime logCreatedAt;
+  private Instant logCreatedAt;
 
 }

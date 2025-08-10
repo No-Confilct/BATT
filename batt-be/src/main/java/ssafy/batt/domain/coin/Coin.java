@@ -28,13 +28,28 @@ public class Coin extends BaseEntity {
   @JoinColumn(name = "user_id", nullable = false)
   private Member member;
 
-  private Long amount;
+  private Integer amount;
 
-  private Long remainCoin;
+  private Integer remainCoin;
 
   @Enumerated(STRING)
   private TransactionType transactionType;
 
   private String description;
 
+  private Coin(Member member, Integer amount, Integer remainCoin, TransactionType transactionType, String description) {
+    this.member = member;
+    this.amount = amount;
+    this.remainCoin = remainCoin;
+    this.transactionType = transactionType;
+    this.description = description;
+  }
+
+  public static Coin of(Member member, Integer amount, TransactionType transactionType, String description) {
+    return new Coin(member, amount, member.getCoinBalance() - amount, transactionType, description);
+  }
+
+  public static int calculateTransferRewardPoint(int highestBidPoint) {
+    return highestBidPoint * 30 / 100;
+  }
 }
