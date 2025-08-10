@@ -13,6 +13,7 @@ interface CancelModalProps {
     totalAmount: number;
     seatCount: number;
   };
+  bookingCreatedAt?: number; // 예매 생성 시간 추가
   isLoading?: boolean;
 }
 
@@ -21,9 +22,44 @@ const CancelModal: React.FC<CancelModalProps> = ({
   onClose,
   onConfirm,
   bookingInfo,
+  bookingCreatedAt,
   isLoading = false,
 }) => {
   const [cancelReason, setCancelReason] = useState("");
+
+  // 공연일까지 남은 일수 계산
+  const getDaysUntilPerformance = () => {
+    const today = new Date();
+    const performance = new Date(bookingInfo.performanceDate);
+    const diffTime = performance.getTime() - today.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  };
+
+  // 예매 당일 여부 확인
+  const isBookingToday = () => {
+    if (!bookingCreatedAt) return false;
+    const today = new Date();
+    const bookingDate = new Date(bookingCreatedAt);
+    return today.toDateString() === bookingDate.toDateString();
+  };
+
+  // 취소 수수료 계산
+  const getCancellationFee = () => {
+    if (isBookingToday()) return 0; // 예매 당일 0%
+    
+    const daysUntil = getDaysUntilPerformance();
+    if (daysUntil >= 8) return 0; // 8일 전까지 0%
+    if (daysUntil >= 6) return 10; // 7-6일 전 10%
+    if (daysUntil >= 4) return 20; // 5-4일 전 20%
+    if (daysUntil >= 1) return 30; // 3-1일 전 30%
+    return -1; // 당일은 취소 불가
+  };
+
+  const feePercentage = getCancellationFee();
+  const feeAmount = feePercentage > 0 ? Math.floor(bookingInfo.totalAmount * (feePercentage / 100)) : 0;
+  const refundAmount = bookingInfo.totalAmount - feeAmount;
+  const daysUntil = getDaysUntilPerformance();
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className={styles.modalContent}>
@@ -46,9 +82,28 @@ const CancelModal: React.FC<CancelModalProps> = ({
         </div>
 
         <div className={styles.warningSection}>
-          <h3>취소 안내사항</h3>
+          <h3>취소 수수료 안내</h3>
+          <div className={styles.feeInfo}>
+            <p>• 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료</p>
+            <p>• 공연 7-6일 전: <strong>10%</strong> 수수료</p>
+            <p>• 공연 5-4일 전: <strong>20%</strong> 수수료</p>
+            <p>• 공연 3-1일 전: <strong>30%</strong> 수수료</p>
+            <p>• 공연 당일: <strong>취소 불가</strong></p>
+          </div>
+          
+          {feePercentage === -1 ? (
+            <div className={styles.currentFee} style={{ color: 'red' }}>
+              공연 당일로 취소가 불가합니다.
+            </div>
+          ) : (
+            <div className={styles.currentFee}>
+              <p>현재 취소 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)</p>
+              <p>수수료: {feeAmount.toLocaleString()}원</p>
+              <p><strong>환불 예정 금액: {refundAmount.toLocaleString()}원</strong></p>
+            </div>
+          )}
+          
           <ul className={styles.warningList}>
-            <li>예매 취소 시 전액 환불됩니다.</li>
             <li>취소된 예매는 복구할 수 없습니다.</li>
             <li>환불은 영업일 기준 3-5일 소요됩니다.</li>
           </ul>
@@ -79,6 +134,10 @@ const CancelModal: React.FC<CancelModalProps> = ({
           </button>
           <button
             onClick={() => {
+              if (feePercentage === -1) {
+                alert("공연 당일에는 취소가 불가합니다.");
+                return;
+              }
               if (!cancelReason.trim()) {
                 alert("취소 사유를 입력해주세요.");
                 return;
@@ -86,7 +145,7 @@ const CancelModal: React.FC<CancelModalProps> = ({
               onConfirm(cancelReason);
             }}
             className={styles.confirmButton}
-            disabled={isLoading}
+            disabled={isLoading || feePercentage === -1}
           >
             {isLoading ? "처리 중..." : "네, 취소합니다"}
           </button>

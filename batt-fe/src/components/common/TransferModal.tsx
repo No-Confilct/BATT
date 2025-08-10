@@ -29,12 +29,14 @@ const TransferModal: React.FC<TransferModalProps> = ({
     return diffDays;
   };
 
-  // 수수료 계산
+  // 수수료 계산 (새로운 정책에 따라)
   const getFeePercentage = () => {
     const daysUntil = getDaysUntilPerformance();
-    if (daysUntil >= 49) return 10; // 7주일 전 (49일)
-    if (daysUntil >= 5) return 20; // 5일 전
-    return 30; // 3일 전부터
+    if (daysUntil >= 8) return 0; // 8일 전까지 무료
+    if (daysUntil >= 6) return 10; // 7-6일 전 10%
+    if (daysUntil >= 4) return 20; // 5-4일 전 20%
+    if (daysUntil >= 1) return 30; // 3-1일 전 30%
+    return -1; // 당일은 불가능
   };
 
   // 최소/최대 날짜 설정
@@ -75,18 +77,27 @@ const TransferModal: React.FC<TransferModalProps> = ({
           <h3>수수료 안내</h3>
           <div className={styles.feeInfo}>
             <p>
-              • 공연 7주일 전까지: <strong>10%</strong> 수수료
+              • 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료
             </p>
             <p>
-              • 공연 5일 전까지: <strong>20%</strong> 수수료
+              • 공연 7-6일 전: <strong>10%</strong> 수수료
             </p>
             <p>
-              • 공연 3일 전부터: <strong>30%</strong> 수수료
+              • 공연 5-4일 전: <strong>20%</strong> 수수료
+            </p>
+            <p>
+              • 공연 3-1일 전: <strong>30%</strong> 수수료
+            </p>
+            <p>
+              • 공연 당일: <strong>양도 불가</strong>
             </p>
           </div>
           <div className={styles.currentFee}>
-            현재 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}
-            일)
+            {feePercentage === -1 ? (
+              <span style={{ color: 'red' }}>현재 양도 불가 (공연 당일)</span>
+            ) : (
+              <>현재 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)</>
+            )}
           </div>
         </div>
 
@@ -144,7 +155,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
           <button
             onClick={handleSubmit}
             className={styles.confirmButton}
-            disabled={isLoading}
+            disabled={isLoading || feePercentage === -1}
           >
             {isLoading ? "처리 중..." : "양도 신청"}
           </button>

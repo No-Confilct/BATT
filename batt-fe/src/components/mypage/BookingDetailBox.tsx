@@ -107,7 +107,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     onSuccess: () => {
       alert("양도 신청이 완료되었습니다.");
       setIsTransferModalOpen(false);
-      // 예매 상태를 새로고침
+      // 양도 신청 후 즉시 새로고침하여 API 재호출
       queryClient.invalidateQueries({
         queryKey: ["bookingDetail", memberId, bookingId],
       });
@@ -132,9 +132,25 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   }
 
   const isPastPerformance = new Date(booking.performanceDate) < new Date();
-  const isCancellable =
-    booking.status === "CONFIRMED" &&
-    new Date(booking.performanceDate) > new Date();
+  
+  // 취소 가능 여부 - 공연 전날 23:59까지
+  const isCancellable = () => {
+    if (booking.status !== "CONFIRMED") return false;
+    
+    const performanceDate = new Date(booking.performanceDate);
+    const dayBeforePerformance = new Date(performanceDate);
+    dayBeforePerformance.setDate(performanceDate.getDate() - 1);
+    dayBeforePerformance.setHours(23, 59, 59, 999);
+    
+    return new Date() <= dayBeforePerformance;
+  };
+  
+  const cancellableUntil = () => {
+    const performanceDate = new Date(booking.performanceDate);
+    const dayBefore = new Date(performanceDate);
+    dayBefore.setDate(performanceDate.getDate() - 1);
+    return dayBefore.toISOString().split('T')[0] + ' 23:59';
+  };
 
   const getStatusText = (status: string) => {
     switch (status) {
@@ -188,7 +204,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             </span>
             <span>취소 가능</span>
             <span>
-              {isCancellable ? `${booking.performanceDate} 까지` : "불가능"}
+              {isCancellable() ? `${cancellableUntil()} 까지` : "불가능"}
             </span>
             <span>매수</span>
             <span>{booking.seatCount}매</span>
@@ -229,7 +245,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       </table>
 
       <div className={styles.actions}>
-        {isCancellable && !isPastPerformance && (
+        {isCancellable() && !isPastPerformance && (
           <>
             <button
               className={styles.secondaryButton}
@@ -300,6 +316,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           totalAmount: booking.totalAmount,
           seatCount: booking.seatCount,
         }}
+        bookingCreatedAt={booking.bookingCreatedAt}
         isLoading={cancelBookingMutation.isPending}
       />
     </div>
