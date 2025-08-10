@@ -27,8 +27,8 @@ public class Bid extends BaseEntity {
   private Long id;
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "transfer_auction_id", nullable = false)
-  private Transfer transferAuction;
+  @JoinColumn(name = "transfer_id", nullable = false)
+  private Transfer transfer;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "bidder_id", nullable = false)
@@ -36,8 +36,8 @@ public class Bid extends BaseEntity {
 
   private Integer bidAmount;
 
-  private Bid(Transfer transferAuction, Member bidder, Integer bidAmount) {
-    this.transferAuction = transferAuction;
+  private Bid(Transfer transfer, Member bidder, Integer bidAmount) {
+    this.transfer = transfer;
     this.bidder = bidder;
     this.bidAmount = bidAmount;
   }
