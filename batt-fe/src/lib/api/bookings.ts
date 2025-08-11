@@ -55,7 +55,7 @@ export const cancelBooking = async (
 };
 
 interface CreateTransferRequest {
-  transferEndDateTime: string;
+  transferEndDateTime: number;
 }
 
 export const createTransfer = async (
