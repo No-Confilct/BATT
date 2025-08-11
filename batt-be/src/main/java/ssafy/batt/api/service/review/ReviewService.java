@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.api.controller.review.response.MemberReviewPageResponse;
 import ssafy.batt.api.controller.review.response.PerformanceReviewPageResponse;
 import ssafy.batt.api.controller.review.response.ReviewResponse;
@@ -46,7 +47,7 @@ public class ReviewService {
   }
 
   @Transactional
-  public void createReview(ReviewCreateServiceRequest request, Long memberId, Long bookingId) {
+  public RemainCoinResponse createReview(ReviewCreateServiceRequest request, Long memberId, Long bookingId) {
     Member member = memberRepository.findById(memberId)
         .orElseThrow(() -> new MemberException(MEMBER_NOT_FOUND));
 
@@ -61,6 +62,8 @@ public class ReviewService {
         .rating(request.rating())
         .content(request.content())
         .build());
+
+    return new RemainCoinResponse(member.getCoinBalance());
   }
 
   @Transactional

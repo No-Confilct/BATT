@@ -3,6 +3,7 @@ package ssafy.batt.api.controller.mypage;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,6 +17,7 @@ import ssafy.batt.api.service.mypage.MyPageService;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/members")
+@PreAuthorize("hasRole('USER')")
 public class MyPageController {
 
   private final MyPageService myPageService;

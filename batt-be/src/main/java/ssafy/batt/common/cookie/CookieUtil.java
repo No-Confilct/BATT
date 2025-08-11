@@ -28,6 +28,7 @@ public class CookieUtil {
         .path("/")
         .domain("localhost")
         .sameSite("Lax")
+        .secure(true)
         .httpOnly(false)
         .maxAge(maxAge)
         .build();

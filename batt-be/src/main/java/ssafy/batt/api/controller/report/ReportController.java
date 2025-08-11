@@ -5,6 +5,7 @@ import static org.springframework.http.HttpStatus.OK;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,6 +21,7 @@ public class ReportController {
   private final ReportService reportService;
 
   @PostMapping("/api/v1/reviews/{reviewId}/members/{memberId}/reports")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<HttpStatus> reportReview(
       @PathVariable Long reviewId,
       @PathVariable Long memberId,
