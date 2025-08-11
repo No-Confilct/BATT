@@ -75,8 +75,8 @@ jwt:
   secret: ${JWT.SECRET}
 
 host:
-  backend: ${HOST.DOCKER.BACKEND_HOST}
-  frontend: ${HOST.DOCKER.FRONTEND_HOST}
+  allowed-origins: ${HOST.ALLOWED-ORIGINS}
+  frontend: ${HOST.FRONTEND}
 
 # 헬스체크용 actuator
 management:
