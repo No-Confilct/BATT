@@ -9,21 +9,17 @@ interface Props {
   user: User;
   bookingInfo: BookingInfo;
   handleNext: () => void;
+  leftTime: number;
 }
 
-export default function Confirmation({ bookingInfo, handleNext }: Props) {
-  console.log(bookingInfo);
-  const sampleUser: User = {
-    id: 1,
-    name: "홍길동",
-    birth: "1990-01-01",
-    phoneNumber: "",
-    email: "aa@naver.com",
-    sex: "M",
-    providerType: "",
-  };
+export default function Confirmation({
+  user,
+  bookingInfo,
+  handleNext,
+  leftTime,
+}: Props) {
   const [userInfo, setUserInfo] = useState({
-    user: sampleUser,
+    user: user,
     agreed: false,
   });
 
@@ -33,6 +29,7 @@ export default function Confirmation({ bookingInfo, handleNext }: Props) {
     userInfo.user.phoneNumber !== "" &&
     userInfo.user.email !== "" &&
     userInfo.agreed;
+
   return (
     <Grid container spacing={1}>
       <Grid
@@ -67,6 +64,7 @@ export default function Confirmation({ bookingInfo, handleNext }: Props) {
           bookingInfo={bookingInfo}
           isAllChecked={isAllChecked}
           handleNext={handleNext}
+          leftTime={leftTime}
         />
       </Grid>
     </Grid>

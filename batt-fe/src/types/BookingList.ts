@@ -1,10 +1,10 @@
 export interface BookingList {
-  id: number;
+  bookingId: number;
   title: string;
   orderId: string;
   performanceDate: string;
   seatCount: number;
   venueName: string;
   status: string;
-  bookingCreatedAt: string;
+  bookingCreatedAt: number; // timestamp로 변경
 }

@@ -2,7 +2,11 @@ package ssafy.batt.api.service.transfer;
 
 import static java.time.ZoneId.systemDefault;
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
+import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_TRANSFER_DUPLICATE_REGISTRATION;
+import static ssafy.batt.common.validate.transfer.TransferValidator.validateTransferEndDateTime;
+import static ssafy.batt.domain.booking.Status.TRANSFER_PENDING;
 
+import java.time.Instant;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -51,8 +55,16 @@ public class TransferService {
         () -> new BookingException(BOOKING_NOT_FOUND)
     );
 
-    Transfer transfer = transferRepository.save(Transfer.from(member, booking, request.transferEndDateTime()));
-    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking, null);
+    Instant transferEndDateTime = request.transferEndDateTime();
+    validateTransferEndDateTime(booking, transferEndDateTime);
+
+    if (transferRepository.existsBySellerIdAndBookingId(member.getId(), bookingId)) {
+      throw new BookingException(BOOKING_TRANSFER_DUPLICATE_REGISTRATION);
+    }
+
+    booking.updateBookingStatus(TRANSFER_PENDING);
+    Transfer transfer = transferRepository.save(Transfer.from(member, booking, transferEndDateTime));
+    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking);
     Long performanceId = booking.getPerformanceSchedule().getPerformance().getId();
 
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
