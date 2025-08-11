@@ -5,12 +5,20 @@ interface Props {
   bookingInfo: BookingInfo;
   isAllChecked: boolean;
   handleNext: () => void;
+  leftTime: number;
 }
 export default function TicketInfo({
   bookingInfo,
   isAllChecked,
   handleNext,
+  leftTime,
 }: Props) {
+  const formatTime = (ms: number) => {
+    const totalSeconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
   return (
     <div>
       <div>
@@ -28,6 +36,10 @@ export default function TicketInfo({
         ))}
         <h4>결제 정보</h4>
         <h3>총 {bookingInfo.price}원</h3>
+      </div>
+      <div>
+        <h4>결제 남은 시간</h4>
+        <h4>{formatTime(leftTime)}</h4>
       </div>
       <NextButton isAble={isAllChecked} onClick={handleNext} text="결제하기" />
     </div>
