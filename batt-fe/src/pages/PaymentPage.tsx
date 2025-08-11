@@ -58,7 +58,6 @@ export default function PaymentPage() {
           navigate(`/booking`); 
         }
       }
-
     }
       sessionStorage.setItem("bookingData", JSON.stringify(bookingData));
       sessionStorage.setItem("userInfo", JSON.stringify(userInfo));
