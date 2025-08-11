@@ -55,8 +55,8 @@ export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
                 key={seat.id}
                 id={seat.id}
                 isAvailable={seat.status === "AVAILABLE" ? true : false}
-                x={seat.x + 5}
-                y={seat.y + 5}
+                x={Number(seat.x) + 5}
+                y={Number(seat.y) + 5}
                 seatGrade={seat.seat.grade}
                 isSelected={selectedSeats.some(
                   (s) => s.seatId === seat.seat.seatId,
