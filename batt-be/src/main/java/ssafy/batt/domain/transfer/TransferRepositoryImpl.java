@@ -7,10 +7,11 @@ import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.review.QReview.review;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
 import static ssafy.batt.domain.transfer.QTransfer.transfer;
-import static ssafy.batt.domain.transfer.Status.*;
+import static ssafy.batt.domain.transfer.Status.ACTIVE;
 
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.Projections;
+import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.core.types.dsl.NumberExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import java.util.List;
@@ -79,7 +80,7 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
         .innerJoin(performanceSchedule.performance, performance)
         .where(performance.id.eq(performanceId))
         .orderBy(
-            transfer.status.eq(ACTIVE).desc(),
+            sortByActiveStatusFirst().asc(),
             transfer.transferEndDateTime.asc()
         )
         .offset(pageable.getOffset())
@@ -129,5 +130,11 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
             .from(review)
             .where(review.performance.id.eq(performance.id))
     );
+  }
+
+  private NumberExpression<Integer> sortByActiveStatusFirst() {
+    return Expressions.cases()
+        .when(transfer.status.eq(ACTIVE)).then(0)
+        .otherwise(1);
   }
 }
