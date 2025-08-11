@@ -139,7 +139,7 @@ public class PaymentService {
       throw new PaymentException("이미 취소된 결제입니다.");
     }
 
-    int cancellationFee = refundService.processRefund(payment, request.getCancelAmount());
+    int cancellationFee = refundService.processRefund(payment, request.getCancelAmount(), request.getCancelReason());
 
     payment.cancelPayment();
 
