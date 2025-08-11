@@ -52,17 +52,17 @@ export default function PaymentPage() {
           },
         });
       } catch (err) {
-        const error = err as { code?: string; message?: string }
+        const error = err as { code?: string; message?: string };
         if (error?.code === "USER_CANCEL") {
           console.log("사용자가 결제를 취소했습니다.");
-          navigate(`/booking`); 
+          navigate(`/booking`);
         }
       }
     }
-      sessionStorage.setItem("bookingData", JSON.stringify(bookingData));
-      sessionStorage.setItem("userInfo", JSON.stringify(userInfo));
-      runPayment();
-    }, []);
+    sessionStorage.setItem("bookingData", JSON.stringify(bookingData));
+    sessionStorage.setItem("userInfo", JSON.stringify(userInfo));
+    runPayment();
+  }, []);
   return (
     <div>
       <p>결제 진행 중</p>

@@ -44,7 +44,6 @@ export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
           width: "100%",
           height: "auto",
           overflow: "scroll",
-          // scrollbarWidth: "none",
         }}
       >
         <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>

@@ -20,7 +20,6 @@ const TransferModal: React.FC<TransferModalProps> = ({
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTime, setSelectedTime] = useState("");
 
-
   const getDaysUntilPerformance = () => {
     const today = new Date();
     const performance = new Date(performanceDate);
@@ -31,13 +30,12 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const getFeePercentage = () => {
     const daysUntil = getDaysUntilPerformance();
-    if (daysUntil >= 8) return 0; 
-    if (daysUntil >= 6) return 10; 
-    if (daysUntil >= 4) return 20; 
-    if (daysUntil >= 1) return 30; 
-    return -1; 
+    if (daysUntil >= 8) return 0;
+    if (daysUntil >= 6) return 10;
+    if (daysUntil >= 4) return 20;
+    if (daysUntil >= 1) return 30;
+    return -1;
   };
-
 
   const getMinDate = () => {
     const today = new Date();
@@ -56,7 +54,6 @@ const TransferModal: React.FC<TransferModalProps> = ({
       alert("양도 마감 날짜와 시간을 모두 선택해주세요.");
       return;
     }
-
 
     const localDateTime = new Date(`${selectedDate}T${selectedTime}`);
     const timestamp = Math.floor(localDateTime.getTime() / 1000); // 초 단위 타임스탬프
@@ -93,9 +90,12 @@ const TransferModal: React.FC<TransferModalProps> = ({
           </div>
           <div className={styles.currentFee}>
             {feePercentage === -1 ? (
-              <span style={{ color: 'red' }}>현재 양도 불가 (공연 당일)</span>
+              <span style={{ color: "red" }}>현재 양도 불가 (공연 당일)</span>
             ) : (
-              <>현재 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)</>
+              <>
+                현재 수수료: <strong>{feePercentage}%</strong> (공연까지{" "}
+                {daysUntil}일)
+              </>
             )}
           </div>
         </div>

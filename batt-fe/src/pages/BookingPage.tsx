@@ -36,8 +36,9 @@ export default function BookingPage() {
   const [seats, setSeats] = useState<SeatCoordinate[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [holdExpiredTime, setExpiredTime] = useState<Date | null>(null)
-  const [timeLeft, setTimeLeft] = useState<number>(600000)
+  const [holdExpiredTime, setExpiredTime] = useState<Date | null>(null);
+  const [timeLeft, setTimeLeft] = useState<number>(600000);
+  const [posterUrl, setPoseterUrl] = useState<string>("")
   const { memberId } = useAuthStore();
   const {
     data: userInfo,
@@ -89,6 +90,7 @@ export default function BookingPage() {
           performance: performance.title,
           theater: performance.venueName,
         }));
+        setPoseterUrl(performance.posterImageUrl)
       } catch (err) {
         console.log(`공연 정보를 불러오는 데 실패했습니다: ${err}`);
       }
@@ -134,17 +136,17 @@ export default function BookingPage() {
       } else {
         setTimeLeft(diff);
       }
-    }, 1000)
+    }, 1000);
 
-    return () => clearInterval(updateTime)
-  }, [holdExpiredTime])
+    return () => clearInterval(updateTime);
+  }, [holdExpiredTime]);
 
   const handleExpireSeats = () => {
-    alert("결제 가능 시간이 초과되었습니다. 예매 초기 화면으로 돌아갑니다.")
+    alert("결제 가능 시간이 초과되었습니다. 예매 초기 화면으로 돌아갑니다.");
     sessionStorage.removeItem("scheduleId");
     sessionStorage.removeItem("performanceId");
-    navigate(`/performance/${performanceId}`)
-  }
+    navigate(`/performance/${performanceId}`);
+  };
   const goToPayment = function () {
     if (!user) {
       alert("로그인이 필요합니다.");
@@ -161,7 +163,7 @@ export default function BookingPage() {
   }
   return (
     <div>
-      <Header title={info.performance} venue={info.theater} />
+      <Header title={info.performance} venue={info.theater} posterUrl={posterUrl} />
       <div>
         {step === "seat" && (
           <ChoosingSeats

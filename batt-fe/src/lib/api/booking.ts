@@ -38,6 +38,7 @@ export async function getSeats(scheduleId: number) {
   const res = await axios.get<SeatApiResponse[]>(
     `/api/v1/performance-schedules/${scheduleId}/seats`,
   );
+  console.log(res.data);
   return res.data.map(resToSeat);
 }
 

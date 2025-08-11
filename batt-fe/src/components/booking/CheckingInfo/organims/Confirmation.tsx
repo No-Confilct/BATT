@@ -12,7 +12,12 @@ interface Props {
   leftTime: number;
 }
 
-export default function Confirmation({ user, bookingInfo, handleNext, leftTime }: Props) {
+export default function Confirmation({
+  user,
+  bookingInfo,
+  handleNext,
+  leftTime,
+}: Props) {
   const [userInfo, setUserInfo] = useState({
     user: user,
     agreed: false,
@@ -25,7 +30,6 @@ export default function Confirmation({ user, bookingInfo, handleNext, leftTime }
     userInfo.user.email !== "" &&
     userInfo.agreed;
 
-  
   return (
     <Grid container spacing={1}>
       <Grid

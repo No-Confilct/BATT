@@ -4,8 +4,9 @@ import { Button } from "@mui/joy";
 interface Props {
   title: string;
   venue: string;
+  posterUrl?: string;
 }
-export default function Header({ title, venue }: Props) {
+export default function Header({ title, venue, posterUrl }: Props) {
   return (
     <Box
       sx={{
@@ -18,7 +19,7 @@ export default function Header({ title, venue }: Props) {
     >
       <Box
         component="img"
-        src="/assets/poster.png"
+        src={posterUrl}
         alt="뮤지컬 포스터"
         sx={{
           position: "absolute",
@@ -73,7 +74,7 @@ export default function Header({ title, venue }: Props) {
             2025.07.21 14:30 <br />
             {venue}
           </p>
-          <Button
+          {/* <Button
             color="warning"
             disabled={false}
             onClick={function () {}}
@@ -82,7 +83,7 @@ export default function Header({ title, venue }: Props) {
             style={{ marginBottom: "20px" }}
           >
             일정변경
-          </Button>
+          </Button> */}
         </div>
       </Box>
     </Box>
