@@ -101,12 +101,15 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         content: reviewContent,
       });
     },
-    onSuccess: (data) => {
+    onSuccess: async () => {
       alert("리뷰가 작성되었습니다.");
       
-      // 코인 정보 업데이트
-      if (data && data.remainCoin !== undefined) {
-        useAuthStore.getState().setCoin(data.remainCoin);
+      // 토큰 재발급을 통한 코인 정보 업데이트
+      try {
+        const { AccessTokenIssue } = await import("../../lib/api/auth");
+        await AccessTokenIssue();
+      } catch (error) {
+        console.error("코인 정보 업데이트 실패:", error);
       }
       
       // 리뷰 정보 새로고침
@@ -128,13 +131,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         content: reviewContent,
       });
     },
-    onSuccess: (data) => {
+    onSuccess: () => {
       alert("리뷰가 수정되었습니다.");
-      
-      // 코인 정보 업데이트 (수정 시에도 코인이 올 수 있음)
-      if (data && data.remainCoin !== undefined) {
-        useAuthStore.getState().setCoin(data.remainCoin);
-      }
       
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({

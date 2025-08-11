@@ -101,7 +101,6 @@ export async function createBid(
 ): Promise<BidResponse> {
   const response = await apiClient.post(`/api/v1/transfers/${transferId}/bids`, bidData);
   
-  // 코인 정보 업데이트
   if (response.data && response.data.remainCoin !== undefined) {
     useAuthStore.getState().setCoin(response.data.remainCoin);
   }

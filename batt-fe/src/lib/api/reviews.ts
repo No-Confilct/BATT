@@ -12,6 +12,10 @@ export interface CreateReviewRequest {
   content: string;
 }
 
+export interface CreateReviewResponse {
+  remainCoin: number;
+}
+
 export interface UpdateReviewRequest {
   rating: number;
   content: string;
@@ -43,11 +47,12 @@ export const createReview = async (
   memberId: number,
   bookingId: number,
   reviewData: CreateReviewRequest,
-): Promise<void> => {
-  await apiClient.post(
+): Promise<CreateReviewResponse> => {
+  const { data } = await apiClient.post(
     `/api/v1/members/${memberId}/bookings/${bookingId}/reviews`,
     reviewData,
   );
+  return data;
 };
 
 // 리뷰 정보 조회
