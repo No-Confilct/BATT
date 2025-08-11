@@ -51,7 +51,7 @@ export const cancelBooking = async (
     cancelReason,
     cancelAmount,
   };
-  await apiClient.post("/api/v1/payment/cancel", requestData);
+  await apiClient.post("/api/v1/payments/cancel", requestData);
 };
 
 interface CreateTransferRequest {

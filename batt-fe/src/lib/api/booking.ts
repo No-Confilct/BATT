@@ -5,13 +5,13 @@ const axios = apiClient;
 
 interface SeatApiResponse {
   seatId: number;
-  number: string;
   grade: string;
+  number: string;
   price: number;
-  x: string | number;
-  y: string | number;
   status: string;
-  heldByUserId: string | null;
+  heldByUserId: string;
+  x: number;
+  y: number;
 }
 interface SeatHoldApiResponse {
   heldSeatIds: number[];
@@ -19,7 +19,7 @@ interface SeatHoldApiResponse {
   holdExpiresAt: string;
 }
 const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
-  const seatCoordinate = {
+  return {
     id: apiRes.seatId,
     seat: {
       seatId: apiRes.seatId,
@@ -28,24 +28,17 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
       price: apiRes.price,
       bookingNumber: "",
     },
-    x: typeof apiRes.x === "string" ? parseInt(apiRes.x, 10) : apiRes.x,
-    y: typeof apiRes.y === "string" ? parseInt(apiRes.y, 10) : apiRes.y,
+    x: apiRes.x,
+    y: apiRes.y,
     status: apiRes.status as "AVAILABLE" | "RESERVED",
   };
-  
-  console.log("Converted seat:", seatCoordinate); // 디버깅용
-  return seatCoordinate;
 };
 
 export async function getSeats(scheduleId: number) {
-  console.log("Fetching seats for scheduleId:", scheduleId); // 디버깅용
   const res = await axios.get<SeatApiResponse[]>(
     `/api/v1/performance-schedules/${scheduleId}/seats`,
   );
-  console.log("Raw API response:", res.data); // 디버깅용
-  const convertedSeats = res.data.map(resToSeat);
-  console.log("Converted seats:", convertedSeats); // 디버깅용
-  return convertedSeats;
+  return res.data.map(resToSeat);
 }
 
 export async function holdSeats(
