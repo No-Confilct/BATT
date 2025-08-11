@@ -1,5 +1,4 @@
 import { Box } from "@mui/material";
-import { Button } from "@mui/joy";
 
 interface Props {
   title: string;
