@@ -8,7 +8,12 @@ import {
   cancelBooking,
   createTransfer,
 } from "../../lib/api/bookings";
-import { createReview, fetchReviewInfo, updateReview, type ReviewInfo } from "../../lib/api/reviews";
+import {
+  createReview,
+  fetchReviewInfo,
+  updateReview,
+  type ReviewInfo,
+} from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
 import TransferModal from "../common/TransferModal";
 import CancelModal from "../common/CancelModal";
@@ -72,7 +77,11 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       if (!memberId) throw new Error("사용자 정보가 없습니다.");
       return fetchReviewInfo(memberId, bookingId);
     },
-    enabled: !!memberId && !!booking && booking.status === "CONFIRMED" && new Date(booking.performanceDate) < new Date(),
+    enabled:
+      !!memberId &&
+      !!booking &&
+      booking.status === "CONFIRMED" &&
+      new Date(booking.performanceDate) < new Date(),
   });
 
   // 리뷰 데이터가 로드되면 상태 업데이트
@@ -95,7 +104,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     onSuccess: () => {
       alert("리뷰가 작성되었습니다.");
       // 리뷰 정보 새로고침
-      queryClient.invalidateQueries({ queryKey: ["reviewInfo", memberId, bookingId] });
+      queryClient.invalidateQueries({
+        queryKey: ["reviewInfo", memberId, bookingId],
+      });
     },
     onError: (error) => {
       console.error("리뷰 작성 실패:", error);
@@ -114,7 +125,9 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     onSuccess: () => {
       alert("리뷰가 수정되었습니다.");
       // 리뷰 정보 새로고침
-      queryClient.invalidateQueries({ queryKey: ["reviewInfo", memberId, bookingId] });
+      queryClient.invalidateQueries({
+        queryKey: ["reviewInfo", memberId, bookingId],
+      });
     },
     onError: (error) => {
       console.error("리뷰 수정 실패:", error);
@@ -177,23 +190,23 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   }
 
   const isPastPerformance = new Date(booking.performanceDate) < new Date();
-  
+
   const isCancellable = () => {
     if (booking.status !== "CONFIRMED") return false;
-    
+
     const performanceDate = new Date(booking.performanceDate);
     const dayBeforePerformance = new Date(performanceDate);
     dayBeforePerformance.setDate(performanceDate.getDate() - 1);
     dayBeforePerformance.setHours(23, 59, 59, 999);
-    
+
     return new Date() <= dayBeforePerformance;
   };
-  
+
   const cancellableUntil = () => {
     const performanceDate = new Date(booking.performanceDate);
     const dayBefore = new Date(performanceDate);
     dayBefore.setDate(performanceDate.getDate() - 1);
-    return dayBefore.toISOString().split('T')[0] + ' 23:59';
+    return dayBefore.toISOString().split("T")[0] + " 23:59";
   };
 
   const getStatusText = (status: string) => {
@@ -220,7 +233,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       alert("별점을 선택해주세요.");
       return;
     }
-    
+
     if (reviewInfo && reviewInfo.hasReviewed) {
       updateReviewMutation.mutate();
     } else {
@@ -330,21 +343,23 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
               value={reviewContent}
               onChange={(e) => setReviewContent(e.target.value)}
               placeholder={
-                reviewData?.reviewInfo.hasReviewed 
-                  ? "리뷰를 수정해주세요." 
+                reviewData?.reviewInfo.hasReviewed
+                  ? "리뷰를 수정해주세요."
                   : "리뷰를 작성해주세요."
               }
             />
             <button
               onClick={handleReviewSubmit}
               className={styles.primaryButton}
-              disabled={createReviewMutation.isPending || updateReviewMutation.isPending}
+              disabled={
+                createReviewMutation.isPending || updateReviewMutation.isPending
+              }
             >
               {createReviewMutation.isPending || updateReviewMutation.isPending
                 ? "처리 중..."
                 : reviewData?.reviewInfo.hasReviewed
-                ? "리뷰 수정하기"
-                : "리뷰 작성하기"}
+                  ? "리뷰 수정하기"
+                  : "리뷰 작성하기"}
             </button>
           </div>
         )}

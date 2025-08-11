@@ -36,6 +36,9 @@ export default function BookingPage() {
   const [seats, setSeats] = useState<SeatCoordinate[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [holdExpiredTime, setExpiredTime] = useState<Date | null>(null);
+  const [timeLeft, setTimeLeft] = useState<number>(600000);
+  const [posterUrl, setPoseterUrl] = useState<string>("")
   const { memberId } = useAuthStore();
   const {
     data: userInfo,
@@ -87,6 +90,7 @@ export default function BookingPage() {
           performance: performance.title,
           theater: performance.venueName,
         }));
+        setPoseterUrl(performance.posterImageUrl)
       } catch (err) {
         console.log(`공연 정보를 불러오는 데 실패했습니다: ${err}`);
       }
@@ -103,6 +107,9 @@ export default function BookingPage() {
       );
       if (result.failedSeatIds.length === 0) {
         navigate("/booking?step=confirm");
+        setExpiredTime(new Date(Number(result.holdExpiresAt) * 1000));
+        console.log("API holdExpiresAt:", result.holdExpiresAt);
+        console.log("현재 시간:", new Date());
       } else {
         alert("이미 선택된 좌석입니다.");
         window.location.reload();
@@ -115,6 +122,30 @@ export default function BookingPage() {
       }
       console.error(error);
     }
+  };
+  useEffect(() => {
+    if (!holdExpiredTime) return;
+    const updateTime = setInterval(() => {
+      const now = Date.now();
+      const diff = holdExpiredTime.getTime() - now;
+      console.log(`남은 시간: ${diff}ms`);
+      if (diff <= 0) {
+        setTimeLeft(0);
+        clearInterval(updateTime);
+        handleExpireSeats();
+      } else {
+        setTimeLeft(diff);
+      }
+    }, 1000);
+
+    return () => clearInterval(updateTime);
+  }, [holdExpiredTime]);
+
+  const handleExpireSeats = () => {
+    alert("결제 가능 시간이 초과되었습니다. 예매 초기 화면으로 돌아갑니다.");
+    navigate(`/performance/${performanceId}`, { replace: true });
+    // sessionStorage.removeItem("scheduleId");
+    // sessionStorage.removeItem("performanceId");
   };
   const goToPayment = function () {
     if (!user) {
@@ -132,7 +163,7 @@ export default function BookingPage() {
   }
   return (
     <div>
-      <Header title={info.performance} venue={info.theater} />
+      <Header title={info.performance} venue={info.theater} posterUrl={posterUrl} />
       <div>
         {step === "seat" && (
           <ChoosingSeats
@@ -147,6 +178,7 @@ export default function BookingPage() {
             bookingInfo={info}
             handleNext={goToPayment}
             user={user}
+            leftTime={timeLeft}
           />
         )}
       </div>

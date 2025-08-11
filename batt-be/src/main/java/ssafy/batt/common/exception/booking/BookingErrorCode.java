@@ -10,7 +10,9 @@ import ssafy.batt.common.exception.ErrorCode;
 public enum BookingErrorCode implements ErrorCode {
 
   // 400 BAD REQUEST
-  BOOKING_NOT_FOUND(BAD_REQUEST, "BATT401");
+  BOOKING_NOT_FOUND(BAD_REQUEST, "BATT401"),
+  BOOKING_TRANSFER_DUPLICATE_REGISTRATION(BAD_REQUEST, "BATT402");
+
 
   private final HttpStatus httpStatus;
   private final String code;

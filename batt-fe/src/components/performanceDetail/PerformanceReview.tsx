@@ -103,12 +103,16 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
         {reviews.length > 0 ? (
           reviews.map((review, index) => {
             // 이메일 마스킹: 앞 3글자 + *****
-            const maskedEmail = review.email.length >= 3 
-              ? review.email.substring(0, 3) + "*****"
-              : review.email;
-            
+            const maskedEmail =
+              review.email.length >= 3
+                ? review.email.substring(0, 3) + "*****"
+                : review.email;
+
             return (
-              <div key={review.id || `review-${index}`} className={styles.reviewCard}>
+              <div
+                key={review.id || `review-${index}`}
+                className={styles.reviewCard}
+              >
                 <div className={styles.reviewCardHeader}>
                   <div className={styles.reviewRating}>
                     <StarRating rating={review.rating} readOnly={true} />

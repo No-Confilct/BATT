@@ -6,6 +6,7 @@ import type { BookingInfo } from "../types/BookingInfo";
 import type { User } from "../types/User";
 
 interface paymentResponseData {
+  bookingId: Number;
   orderID: string;
   bookingNumber: string[];
   paymentStatus: string;
@@ -68,6 +69,8 @@ export function PaymentSuccessPage() {
         console.log("결제 성공:", responseData);
         sessionStorage.removeItem("bookingData");
         sessionStorage.removeItem("userInfo");
+        sessionStorage.removeItem("performanceId");
+        sessionStorage.removeItem("scheduleId");
       } catch (error) {
         console.error("결제 오류:", error);
         const code = error instanceof Error ? error.name : "UnknownError";
@@ -160,7 +163,7 @@ export function PaymentSuccessPage() {
               <button className="button p-grid-col5">메인 페이지로</button>
               {/* TODO: 공연 상세페이지로 이동 */}
             </Link>
-            <Link to="../mypage/bookings">
+            <Link to={`../mypage/bookings/${responseData?.bookingId || ""}`}>
               <button
                 className="button p-grid-col5"
                 style={{ backgroundColor: "#e8f3ff", color: "#1b64da" }}

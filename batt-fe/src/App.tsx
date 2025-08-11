@@ -16,6 +16,8 @@ import "./app/globals.css";
 import SearchResultPage from "./pages/SearchResultPage";
 import LoginRedirectPage from "./pages/LoginRedirectPage";
 import ProtectRoute from "./lib/auth/ProtectRoute";
+import ReverseProtectRoute from "./lib/auth/ReverseProtectRouter";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const LayoutWithHeader = () => {
   return (
@@ -84,7 +86,14 @@ function App() {
             </ProtectRoute>
           }
         />
-        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/login"
+          element={
+            <ReverseProtectRoute>
+              <LoginPage />
+            </ReverseProtectRoute>
+          }
+        />
         <Route
           path="/logout"
           element={
@@ -94,6 +103,7 @@ function App() {
           }
         />
         <Route path="/login/callback" element={<LoginRedirectPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   );
