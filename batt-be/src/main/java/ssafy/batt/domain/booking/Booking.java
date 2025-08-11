@@ -5,10 +5,9 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 import static java.time.Instant.now;
 import static lombok.AccessLevel.PROTECTED;
 import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
-import static ssafy.batt.domain.booking.Status.CANCELLED;
 import static ssafy.batt.domain.booking.Status.CONFIRMED;
 import static ssafy.batt.domain.booking.Status.PENDING;
-import static ssafy.batt.domain.booking.Status.TRANSFERRED;
+import static ssafy.batt.domain.booking.Status.USER_CANCELLED;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -95,20 +94,12 @@ public class Booking extends BaseEntity {
     this.performanceSchedule = performanceSchedule;
   }
 
-  public void pendingBooking() {
-    this.status = PENDING;
-  }
-
-  public void transferredBooking() {
-    this.status = TRANSFERRED;
-  }
-
-  public void confirmBooking() {
-    this.status = CONFIRMED;
+  public void updateBookingStatus(Status updateStatus) {
+    this.status = updateStatus;
   }
 
   public void cancelBooking(Integer cancellationFee) {
-    this.status = CANCELLED;
+    this.status = USER_CANCELLED;
     this.cancelledDate = now();
     this.cancellationFee = cancellationFee;
   }

@@ -6,7 +6,7 @@ import static ssafy.batt.common.constant.ConstantUtil.BEARER_PREFIX;
 import static ssafy.batt.common.constant.ConstantUtil.BLACKLIST_KEY_PREFIX;
 import static ssafy.batt.common.constant.ConstantUtil.COOKIE_NAME;
 import static ssafy.batt.common.constant.ConstantUtil.SIGN_UP_POINT;
- import static ssafy.batt.domain.coin.TransactionType.SIGN_UP;
+import static ssafy.batt.domain.coin.TransactionType.SIGN_UP;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -44,6 +44,7 @@ public class MemberService {
     return savedMember;
   }
 
+  @Transactional
   public void logout(HttpServletRequest request, HttpServletResponse response, Member member) {
     deleteCookie(request, response);
     addAccessTokenToBlacklist(request);
