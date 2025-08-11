@@ -10,7 +10,8 @@ import ssafy.batt.common.exception.ErrorCode;
 public enum MemberErrorCode implements ErrorCode {
 
   // 401 UNAUTHORIZED
-  MEMBER_NOT_FOUND(UNAUTHORIZED, "BATT101");
+  MEMBER_NOT_FOUND(UNAUTHORIZED, "BATT101"),
+  MEMBER_NOT_AUTHORIZED(UNAUTHORIZED, "BATT102");
 
 
   private final HttpStatus httpStatus;

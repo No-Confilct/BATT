@@ -1,18 +1,23 @@
 package ssafy.batt.api.service.transfer.response;
 
+import static com.fasterxml.jackson.annotation.JsonInclude.Include.*;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.transfer.Status;
 import ssafy.batt.domain.transfer.Transfer;
 
 @Getter
 @AllArgsConstructor
+@JsonInclude(NON_NULL)
 public class TransferDetailResponse {
 
   private Long transferId;
@@ -33,7 +38,9 @@ public class TransferDetailResponse {
 
   private Status status;
 
-  private TransferDetailResponse(Transfer transfer, Booking booking) {
+  private RemainCoinResponse remainCoinResponse;
+
+  private TransferDetailResponse(Transfer transfer, Booking booking, RemainCoinResponse remainCoinResponse) {
     this.transferId = transfer.getId();
     this.currentHighestBid = transfer.getCurrentHighestBid();
     this.price = booking.getTotalAmount();
@@ -45,9 +52,10 @@ public class TransferDetailResponse {
         .toList();
     this.transferEndDateTime = transfer.getTransferEndDateTime();
     this.status = transfer.getStatus();
+    this.remainCoinResponse = remainCoinResponse;
   }
 
-  public static TransferDetailResponse from(Transfer transfer, Booking booking) {
-    return new TransferDetailResponse(transfer, booking);
+  public static TransferDetailResponse from(Transfer transfer, Booking booking, RemainCoinResponse remainCoinResponse) {
+    return new TransferDetailResponse(transfer, booking, remainCoinResponse);
   }
 }

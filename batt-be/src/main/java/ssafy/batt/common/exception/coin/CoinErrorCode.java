@@ -9,7 +9,8 @@ import ssafy.batt.common.exception.ErrorCode;
 @RequiredArgsConstructor
 public enum CoinErrorCode implements ErrorCode {
 
-  COIN_INSUFFICIENT(BAD_REQUEST, "BATT201");
+  COIN_INSUFFICIENT(BAD_REQUEST, "BATT201"),
+  COIN_TRANSACTION_NOT_SUPPORTED(BAD_REQUEST, "BATT202");
 
   private final HttpStatus httpStatus;
   private final String code;

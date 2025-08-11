@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.api.controller.review.request.ReviewCreateRequest;
 import ssafy.batt.api.controller.review.response.MemberReviewPageResponse;
 import ssafy.batt.api.controller.review.response.PerformanceReviewPageResponse;
@@ -29,6 +31,7 @@ public class ReviewController {
   private final ReviewService reviewService;
 
   @GetMapping(value = "/api/v1/reviews", params = "memberId")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<MemberReviewPageResponse> getMyPageReviewsBy(
       @RequestParam("memberId") Long memberId,
       Pageable pageable
@@ -48,6 +51,7 @@ public class ReviewController {
   }
 
   @GetMapping(value = "/api/v1/reviews", params = {"memberId", "bookingId"})
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<Map<String, ReviewResponse>> getReviewByMemberAndBooking(
       @RequestParam("memberId") Long memberId,
       @RequestParam("bookingId") Long bookingId,
@@ -58,16 +62,19 @@ public class ReviewController {
   }
 
   @PostMapping("/api/v1/members/{memberId}/bookings/{bookingId}/reviews")
-  public ResponseEntity<HttpStatus> createReview(
+  @PreAuthorize("hasRole('USER')")
+  public ResponseEntity<RemainCoinResponse> createReview(
       @PathVariable Long memberId,
       @PathVariable Long bookingId,
       @RequestBody ReviewCreateRequest request
   ) {
-    reviewService.createReview(ReviewCreateServiceRequest.from(request), memberId, bookingId);
-    return ResponseEntity.status(OK).build();
+    RemainCoinResponse remainCoinResponse = reviewService
+        .createReview(ReviewCreateServiceRequest.from(request), memberId, bookingId);
+    return ResponseEntity.status(OK).body(remainCoinResponse);
   }
 
   @PatchMapping("/api/v1/reviews/{reviewId}")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<HttpStatus> updateReview(
       @PathVariable Long reviewId,
       @RequestBody ReviewCreateRequest request

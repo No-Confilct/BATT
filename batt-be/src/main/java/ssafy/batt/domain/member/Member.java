@@ -111,7 +111,7 @@ public class Member extends BaseEntity {
         .build();
   }
 
-  public void increaseCoinBalance(int amount) {
+  public void updateCoinBalance(int amount) {
     if (amount < 0) {
       throw new CoinException(COIN_INSUFFICIENT);
     }
