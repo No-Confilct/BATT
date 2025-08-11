@@ -36,7 +36,7 @@ public class TransferSchedulerService {
       transferRepository.save(transfer);
       log.info("양도 상태 ENDED로 변경 완료: transferId={}", transferId);
 
-      TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking());
+      TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking(), null);
 
       bookingService.updateBookingDetailsAfterTransfer(transfer);
 

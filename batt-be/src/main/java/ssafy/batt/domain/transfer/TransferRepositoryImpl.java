@@ -84,7 +84,7 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
 
     List<TransferDetailResponse> content = transfers
         .stream()
-        .map(transfer -> TransferDetailResponse.from(transfer, transfer.getBooking()))
+        .map(transfer -> TransferDetailResponse.from(transfer, transfer.getBooking(), null))
         .toList();
 
     Long countResult = queryFactory
