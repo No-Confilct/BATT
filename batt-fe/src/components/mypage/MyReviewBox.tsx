@@ -37,8 +37,8 @@ const MyReviewBox: React.FC = () => {
       return "-";
     }
 
-    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;  
-};
+    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+  };
 
   const renderPageNumbers = () => {
     if (!reviewData) return null;

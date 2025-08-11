@@ -1,5 +1,6 @@
 package ssafy.batt.api.service.payment;
 
+import static ssafy.batt.domain.booking.Status.CONFIRMED;
 import static ssafy.batt.domain.payment.Method.TOSS;
 
 import java.util.List;
@@ -110,7 +111,7 @@ public class PaymentService {
         member,
         performanceSchedule
     );
-    booking.confirmBooking();
+    booking.updateBookingStatus(CONFIRMED);
     return booking;
   }
   
