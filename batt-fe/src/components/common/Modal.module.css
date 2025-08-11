@@ -121,3 +121,147 @@
   background-color: #545b62;
   border-color: #4e555b;
 }
+
+/* Transfer Modal Styles */
+.infoSection {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.infoSection h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.feeInfo {
+  margin-bottom: 10px;
+}
+
+.feeInfo p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.currentFee {
+  font-size: 16px;
+  color: #007bff;
+  font-weight: 600;
+}
+
+.warningSection {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+}
+
+.warningText {
+  margin: 0;
+  color: #856404;
+  font-size: 14px;
+}
+
+.inputSection {
+  margin-bottom: 20px;
+}
+
+.inputSection h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.dateTimeInputs {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.inputGroup {
+  flex: 1;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.dateInput,
+.timeInput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.timeZoneInfo {
+  margin: 10px 0 0 0;
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Cancel Modal Styles */
+.bookingInfo {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.bookingInfo h3 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 16px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.infoGrid span:nth-child(odd) {
+  font-weight: 500;
+  color: #666;
+}
+
+.infoGrid span:nth-child(even) {
+  color: #333;
+}
+
+.warningList {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.warningList li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.confirmSection {
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 15px;
+  background-color: #ffe6e6;
+  border-radius: 8px;
+}
+
+.confirmText {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #d63384;
+}

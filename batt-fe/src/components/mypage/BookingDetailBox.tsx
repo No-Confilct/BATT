@@ -1,11 +1,22 @@
-import React, { useState } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
+import React, { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import styles from "@styles/BookingDetailBox.module.css";
 import type { BookingDetail } from "../../types/BookingDetail";
 import type { Seat } from "../../types/Seat";
-import { fetchBookingDetail } from "../../lib/api/bookings";
-import { createReview } from "../../lib/api/reviews";
+import {
+  fetchBookingDetail,
+  cancelBooking,
+  createTransfer,
+} from "../../lib/api/bookings";
+import {
+  createReview,
+  fetchReviewInfo,
+  updateReview,
+  type ReviewInfo,
+} from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
+import TransferModal from "../common/TransferModal";
+import CancelModal from "../common/CancelModal";
 import { useAuthStore } from "../../stores/authStore";
 
 interface BookingDetailBoxProps {
@@ -15,7 +26,35 @@ interface BookingDetailBoxProps {
 const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [reviewContent, setReviewContent] = useState("");
   const [rating, setRating] = useState(0);
+  const [reviewInfo, setReviewInfo] = useState<ReviewInfo | null>(null);
+  const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const { memberId } = useAuthStore();
+  const queryClient = useQueryClient();
+
+  const formatDateTime = (timestamp: number | null | undefined): string => {
+    if (!timestamp) return "-";
+
+    try {
+      let timestampMs = timestamp;
+      if (timestamp < 10000000000) {
+        timestampMs = timestamp * 1000;
+      }
+
+      const date = new Date(timestampMs);
+      if (isNaN(date.getTime())) {
+        return "-";
+      }
+
+      const dateStr = date.toISOString().split("T")[0];
+      const timeStr = date.toTimeString().split(" ")[0];
+      const [hours, minutes] = timeStr.split(":");
+
+      return `${dateStr} ${hours}:${minutes}`;
+    } catch {
+      return "-";
+    }
+  };
 
   const {
     data: booking,
@@ -31,6 +70,29 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     enabled: !!memberId,
   });
 
+  // 리뷰 정보 조회 (booking 데이터가 로드된 후에 실행)
+  const { data: reviewData } = useQuery({
+    queryKey: ["reviewInfo", memberId, bookingId],
+    queryFn: () => {
+      if (!memberId) throw new Error("사용자 정보가 없습니다.");
+      return fetchReviewInfo(memberId, bookingId);
+    },
+    enabled:
+      !!memberId &&
+      !!booking &&
+      booking.status === "CONFIRMED" &&
+      new Date(booking.performanceDate) < new Date(),
+  });
+
+  // 리뷰 데이터가 로드되면 상태 업데이트
+  useEffect(() => {
+    if (reviewData?.reviewInfo.hasReviewed) {
+      setReviewInfo(reviewData.reviewInfo);
+      setReviewContent(reviewData.reviewInfo.content);
+      setRating(reviewData.reviewInfo.rating);
+    }
+  }, [reviewData]);
+
   const createReviewMutation = useMutation({
     mutationFn: () => {
       if (!memberId) throw new Error("사용자 정보가 없습니다.");
@@ -41,12 +103,77 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onSuccess: () => {
       alert("리뷰가 작성되었습니다.");
-      setReviewContent("");
-      setRating(0);
+      // 리뷰 정보 새로고침
+      queryClient.invalidateQueries({
+        queryKey: ["reviewInfo", memberId, bookingId],
+      });
     },
     onError: (error) => {
       console.error("리뷰 작성 실패:", error);
       alert("리뷰 작성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
+  const updateReviewMutation = useMutation({
+    mutationFn: () => {
+      if (!reviewInfo) throw new Error("리뷰 정보가 없습니다.");
+      return updateReview(reviewInfo.reviewId, {
+        rating: rating,
+        content: reviewContent,
+      });
+    },
+    onSuccess: () => {
+      alert("리뷰가 수정되었습니다.");
+      // 리뷰 정보 새로고침
+      queryClient.invalidateQueries({
+        queryKey: ["reviewInfo", memberId, bookingId],
+      });
+    },
+    onError: (error) => {
+      console.error("리뷰 수정 실패:", error);
+      alert("리뷰 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
+  const cancelBookingMutation = useMutation({
+    mutationFn: (cancelReason: string) =>
+      cancelBooking(bookingId, cancelReason, booking?.totalAmount || 0),
+    onSuccess: async () => {
+      alert("예매가 취소되었습니다.");
+      setIsCancelModalOpen(false);
+
+      await queryClient.invalidateQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
+      await queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+
+      await queryClient.refetchQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
+    },
+    onError: (error) => {
+      console.error("예매 취소 실패:", error);
+      alert("예매 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    },
+  });
+
+  const createTransferMutation = useMutation({
+    mutationFn: (transferEndDateTime: number) =>
+      createTransfer(bookingId, { transferEndDateTime }),
+    onSuccess: async () => {
+      alert("양도 신청이 완료되었습니다.");
+      setIsTransferModalOpen(false);
+      await queryClient.invalidateQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
+      await queryClient.invalidateQueries({ queryKey: ["bookings", memberId] });
+      await queryClient.refetchQueries({
+        queryKey: ["bookingDetail", memberId, bookingId],
+      });
+    },
+    onError: (error) => {
+      console.error("양도 신청 실패:", error);
+      alert("양도 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
     },
   });
 
@@ -63,9 +190,24 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   }
 
   const isPastPerformance = new Date(booking.performanceDate) < new Date();
-  const isCancellable =
-    booking.status === "CONFIRMED" &&
-    new Date(booking.performanceDate) > new Date();
+
+  const isCancellable = () => {
+    if (booking.status !== "CONFIRMED") return false;
+
+    const performanceDate = new Date(booking.performanceDate);
+    const dayBeforePerformance = new Date(performanceDate);
+    dayBeforePerformance.setDate(performanceDate.getDate() - 1);
+    dayBeforePerformance.setHours(23, 59, 59, 999);
+
+    return new Date() <= dayBeforePerformance;
+  };
+
+  const cancellableUntil = () => {
+    const performanceDate = new Date(booking.performanceDate);
+    const dayBefore = new Date(performanceDate);
+    dayBefore.setDate(performanceDate.getDate() - 1);
+    return dayBefore.toISOString().split("T")[0] + " 23:59";
+  };
 
   const getStatusText = (status: string) => {
     switch (status) {
@@ -75,6 +217,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         return "예매 완료";
       case "TRANSFERRED":
         return "양도";
+      case "TRANSFER_SUCCESS":
+        return "양도 성공";
       default:
         return status;
     }
@@ -89,7 +233,12 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       alert("별점을 선택해주세요.");
       return;
     }
-    createReviewMutation.mutate();
+
+    if (reviewInfo && reviewInfo.hasReviewed) {
+      updateReviewMutation.mutate();
+    } else {
+      createReviewMutation.mutate();
+    }
   };
 
   return (
@@ -108,11 +257,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <span>공연장</span>
             <span>{booking.venueName}</span>
             <span>예매 일시</span>
-            <span>
-              {booking.bookingCreatedAt.split("T")[0]}{" "}
-              {booking.bookingCreatedAt.split("T")[1].split(":")[0]}:
-              {booking.bookingCreatedAt.split("T")[1].split(":")[1]}
-            </span>
+            <span>{formatDateTime(booking.bookingCreatedAt)}</span>
             <span>예매자</span>
             <span>{booking.memberName}</span>
             <span>관람 일시</span>
@@ -121,7 +266,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             </span>
             <span>취소 가능</span>
             <span>
-              {isCancellable ? `${booking.performanceDate} 까지` : "불가능"}
+              {isCancellable() ? `${cancellableUntil()} 까지` : "불가능"}
             </span>
             <span>매수</span>
             <span>{booking.seatCount}매</span>
@@ -162,11 +307,31 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       </table>
 
       <div className={styles.actions}>
-        {isCancellable && !isPastPerformance && (
+        {isCancellable() && !isPastPerformance && (
           <>
-            <button className={styles.secondaryButton}>양도하기</button>
-            <button className={styles.primaryButton}>취소하기</button>
+            <button
+              className={styles.secondaryButton}
+              onClick={() => setIsTransferModalOpen(true)}
+            >
+              양도하기
+            </button>
+            <button
+              className={styles.primaryButton}
+              onClick={() => setIsCancelModalOpen(true)}
+            >
+              취소하기
+            </button>
           </>
+        )}
+        {booking.status === "TRANSFER_SUCCESS" && (
+          <button
+            className={styles.primaryButton}
+            onClick={() => {
+              alert("결제 기능은 추후 구현 예정입니다.");
+            }}
+          >
+            결제하기
+          </button>
         )}
         {booking.status === "CONFIRMED" && isPastPerformance && (
           <div className={styles.reviewSection}>
@@ -177,18 +342,55 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
               className={styles.reviewTextarea}
               value={reviewContent}
               onChange={(e) => setReviewContent(e.target.value)}
-              placeholder="리뷰를 작성해주세요."
+              placeholder={
+                reviewData?.reviewInfo.hasReviewed
+                  ? "리뷰를 수정해주세요."
+                  : "리뷰를 작성해주세요."
+              }
             />
             <button
               onClick={handleReviewSubmit}
               className={styles.primaryButton}
-              disabled={createReviewMutation.isPending}
+              disabled={
+                createReviewMutation.isPending || updateReviewMutation.isPending
+              }
             >
-              리뷰 작성하기
+              {createReviewMutation.isPending || updateReviewMutation.isPending
+                ? "처리 중..."
+                : reviewData?.reviewInfo.hasReviewed
+                  ? "리뷰 수정하기"
+                  : "리뷰 작성하기"}
             </button>
           </div>
         )}
       </div>
+
+      <TransferModal
+        isOpen={isTransferModalOpen}
+        onClose={() => setIsTransferModalOpen(false)}
+        onConfirm={(transferEndDateTime) =>
+          createTransferMutation.mutate(transferEndDateTime)
+        }
+        performanceDate={booking.performanceDate}
+        isLoading={createTransferMutation.isPending}
+      />
+
+      <CancelModal
+        isOpen={isCancelModalOpen}
+        onClose={() => setIsCancelModalOpen(false)}
+        onConfirm={(cancelReason: string) =>
+          cancelBookingMutation.mutate(cancelReason)
+        }
+        bookingInfo={{
+          title: booking.title,
+          performanceDate: booking.performanceDate,
+          performanceTime: booking.performanceTime,
+          totalAmount: booking.totalAmount,
+          seatCount: booking.seatCount,
+        }}
+        bookingCreatedAt={booking.bookingCreatedAt}
+        isLoading={cancelBookingMutation.isPending}
+      />
     </div>
   );
 };

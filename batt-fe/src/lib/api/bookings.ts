@@ -33,3 +33,34 @@ export const fetchBookingDetail = async ({
   );
   return data;
 };
+
+// 결제 취소 API
+interface CancelPaymentRequest {
+  bookingId: number;
+  cancelReason: string;
+  cancelAmount: number;
+}
+
+export const cancelBooking = async (
+  bookingId: number,
+  cancelReason: string,
+  cancelAmount: number,
+): Promise<void> => {
+  const requestData: CancelPaymentRequest = {
+    bookingId,
+    cancelReason,
+    cancelAmount,
+  };
+  await apiClient.post("/api/v1/payments/cancel", requestData);
+};
+
+interface CreateTransferRequest {
+  transferEndDateTime: number;
+}
+
+export const createTransfer = async (
+  bookingId: number,
+  transferData: CreateTransferRequest,
+): Promise<void> => {
+  await apiClient.post(`/api/v1/bookings/${bookingId}/transfers`, transferData);
+};

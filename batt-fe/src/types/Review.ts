@@ -7,5 +7,5 @@ export interface Review {
   email: string;
   rating: number;
   content: string;
-  createdAt: string;
+  createdAt: number;
 }

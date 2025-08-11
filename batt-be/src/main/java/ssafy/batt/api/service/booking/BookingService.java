@@ -1,6 +1,8 @@
 package ssafy.batt.api.service.booking;
 
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
+import static ssafy.batt.domain.booking.Status.TRANSFERRED;
+import static ssafy.batt.domain.booking.Status.TRANSFER_FAILED_AUTO_CANCELLED;
 import static ssafy.batt.domain.coin.Coin.calculateTransferRewardPoint;
 import static ssafy.batt.domain.coin.TransactionType.TRANSFER_FAIL;
 import static ssafy.batt.domain.coin.TransactionType.TRANSFER_SUCCESS;
@@ -72,13 +74,12 @@ public class BookingService {
   public void updateBookingDetailsAfterTransfer(Transfer transfer) {
 
     boolean hasBidInfo = bidRepository.existsByTransfer(transfer);
+    Booking booking = bookingRepository.findById(transfer.getBooking().getId()).orElseThrow(
+        () -> new BookingException(BOOKING_NOT_FOUND)
+    );
 
     if (hasBidInfo) {
-      Booking booking = bookingRepository.findById(transfer.getBooking().getId()).orElseThrow(
-          () -> new BookingException(BOOKING_NOT_FOUND)
-      );
-
-      booking.transferredBooking();
+      booking.updateBookingStatus(TRANSFERRED);
       Bid highestBid = bidRepository.findFirstByTransferIdOrderByBidAmountDesc(transfer.getBooking().getId())
           .orElseThrow(() -> new BookingException(BOOKING_NOT_FOUND));
 
@@ -97,6 +98,7 @@ public class BookingService {
       coinService.updateCoinTransaction(seller, calculateTransferRewardPoint(highestBid.getBidAmount()), TRANSFER_SUCCESS);
       bookingSeatRepository.saveAll(bookingSeats);
     } else {
+      booking.updateBookingStatus(TRANSFER_FAILED_AUTO_CANCELLED);
       refundService.processRefund(
           transfer.getBooking().getPayment(),
           transfer.getBooking().getTotalAmount(),

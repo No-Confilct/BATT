@@ -14,8 +14,8 @@ public class SeatResponse {
   private String number;
   private Grade grade;
   private Integer price;
-  private String x;
-  private String y;
+  private Integer x;
+  private Integer y;
   private Status status;
   private Long heldByUserId;
 

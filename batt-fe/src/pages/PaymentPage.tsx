@@ -3,7 +3,7 @@ import {
   type TossPaymentsPayment,
 } from "@tosspayments/tosspayments-sdk";
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { createOrderId } from "../lib/api/booking";
 
 const clientKey = "test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq";
@@ -13,6 +13,7 @@ export default function PaymentPage() {
   const location = useLocation();
   const { bookingData, userInfo } = location.state;
   console.log(location.state);
+  const navigate = useNavigate();
   const [amount] = useState({
     currency: "KRW",
     value: bookingData.price ?? 0,
@@ -50,15 +51,18 @@ export default function PaymentPage() {
             useAppCardOnly: false,
           },
         });
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        const error = err as { code?: string; message?: string };
+        if (error?.code === "USER_CANCEL") {
+          console.log("사용자가 결제를 취소했습니다.");
+          navigate(`/booking`);
+        }
       }
     }
     sessionStorage.setItem("bookingData", JSON.stringify(bookingData));
     sessionStorage.setItem("userInfo", JSON.stringify(userInfo));
     runPayment();
   }, []);
-
   return (
     <div>
       <p>결제 진행 중</p>

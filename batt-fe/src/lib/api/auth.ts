@@ -20,10 +20,20 @@ export const AccessTokenIssue = async () => {
   }
 };
 
+// 백엔드에 로그아웃 요청을 보내 쿠키를 삭제하고,
+// 성공 응답이 돌아오면 로컬의 엑세스 토큰을 삭제하는 함수.
 export const DeleteToken = async () => {
   const response = await apiClient.post("/api/v1/members/logout");
   if (response.status === 200) {
     useAuthStore.getState().clearAccessToken();
-    console.log("엑세스 토큰 삭제");
+    console.log("로그아웃, 엑세스 토큰 삭제");
   }
+};
+
+// 헤더에 엑세스 토큰이 있으면 true, 없으면 false를 반환하는 함수.
+export const getAccessToken = (): boolean => {
+  const accessToken = localStorage.getItem("accessToken");
+  if (!accessToken) return false;
+
+  return true;
 };

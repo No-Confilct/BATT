@@ -64,10 +64,11 @@ public class SeatReservationService {
 
     for (BookingSeat bookingSeat : bookingSeats) {
       bookingSeat.getSeat().release();
-      log.info("좌석 해제 - seatId: {}, status: AVAILABLE", bookingSeat.getSeat().getId());
+      bookingSeat.cancel();
+      log.info("좌석 해제 및 취소 처리 - seatId: {}, bookingSeatStatus: CANCELLED, seatStatus: AVAILABLE", bookingSeat.getSeat().getId());
     }
 
-    bookingSeatRepository.deleteAll(bookingSeats);
-    log.info("예매좌석 정보 삭제 완료 - bookingId: {}, 해제된 좌석 수: {}", booking.getId(), bookingSeats.size());
+    bookingSeatRepository.saveAll(bookingSeats);
+    log.info("예매좌석 취소 처리 완료 - bookingId: {}, 취소된 좌석 수: {}", booking.getId(), bookingSeats.size());
   }
 }

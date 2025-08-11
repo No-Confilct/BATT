@@ -17,6 +17,10 @@ export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
   const [scale, setScale] = useState(1);
   const toggle = (seat: Seat) => {
     console.log("토글 호출");
+    if (selectedSeats.length > 4) {
+      alert("좌석은 최대 4개까지 선택할 수 있습니다.");
+      return;
+    }
 
     setInfo((prev) => {
       const isSelected = prev.selectedSeats.find(
@@ -40,7 +44,6 @@ export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
           width: "100%",
           height: "auto",
           overflow: "scroll",
-          // scrollbarWidth: "none",
         }}
       >
         <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
@@ -55,8 +58,8 @@ export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
                 key={seat.id}
                 id={seat.id}
                 isAvailable={seat.status === "AVAILABLE" ? true : false}
-                x={seat.x + 5}
-                y={seat.y + 5}
+                x={Number(seat.x) + 5}
+                y={Number(seat.y) + 5}
                 seatGrade={seat.seat.grade}
                 isSelected={selectedSeats.some(
                   (s) => s.seatId === seat.seat.seatId,

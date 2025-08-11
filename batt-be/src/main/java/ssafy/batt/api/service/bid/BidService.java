@@ -1,22 +1,20 @@
 package ssafy.batt.api.service.bid;
 
-import static ssafy.batt.common.exception.bid.BidErrorCode.BID_ALREADY_EXISTS;
-import static ssafy.batt.common.exception.bid.BidErrorCode.BID_PRICE_TOO_LOW;
-import static ssafy.batt.common.exception.transfer.TransferErrorCode.TRANSFER_ALREADY_CLOSED;
 import static ssafy.batt.common.exception.transfer.TransferErrorCode.TRANSFER_NOT_FOUND;
+import static ssafy.batt.common.validate.bid.BidValidator.validateBidAlreadyExists;
+import static ssafy.batt.common.validate.bid.BidValidator.validateBidPrice;
+import static ssafy.batt.common.validate.bid.BidValidator.validateBidderIsNotTransferOwner;
+import static ssafy.batt.common.validate.transfer.TransferValidator.validateTransferStatus;
 import static ssafy.batt.domain.coin.TransactionType.BID_FAIL;
 import static ssafy.batt.domain.coin.TransactionType.BID_SUCCESS;
-import static ssafy.batt.domain.transfer.Status.ACTIVE;
 
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.service.bid.request.BidCreateServiceRequest;
 import ssafy.batt.api.service.coin.CoinService;
 import ssafy.batt.api.service.transfer.TransferSseService;
 import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
-import ssafy.batt.common.exception.bid.BidException;
 import ssafy.batt.common.exception.transfer.TransferException;
 import ssafy.batt.domain.bid.Bid;
 import ssafy.batt.domain.bid.BidRepository;
@@ -43,21 +41,16 @@ public class BidService {
         () -> new TransferException(TRANSFER_NOT_FOUND)
     );
 
-    if (transfer.getStatus() != ACTIVE) {
-      throw new TransferException(TRANSFER_ALREADY_CLOSED);
-    }
-
-    if (request.coin() <= transfer.getCurrentHighestBid()) {
-      throw new BidException(BID_PRICE_TOO_LOW);
-    }
+    validateTransferStatus(transfer.getStatus());
+    validateBidPrice(request.coin(), transfer.getCurrentHighestBid());
 
     bidRepository
         .findFirstByTransferIdOrderByBidAmountDesc(transferId).ifPresent(
             currentHighestBid -> {
               Member currentHighestBidder = memberRepository.findByEmail(currentHighestBid.getBidder().getEmail());
-              if (StringUtils.equals(currentHighestBidder.getEmail(), bidder.getEmail())) {
-                throw new BidException(BID_ALREADY_EXISTS);
-              }
+
+              validateBidAlreadyExists(bidder.getEmail(), currentHighestBid.getBidder().getEmail());
+              validateBidderIsNotTransferOwner(bidder.getEmail(), transfer.getSeller().getEmail());
               coinService.updateCoinTransaction(currentHighestBidder, currentHighestBid.getBidAmount(), BID_FAIL);
             }
         );

@@ -5,7 +5,7 @@ export interface BookingDetail {
   title: string;
   venueName: string;
   orderId: string;
-  bookingCreatedAt: string;
+  bookingCreatedAt: number; // timestamp로 변경
   performanceDate: string;
   performanceTime: string;
   cancellationDeadline: string;
