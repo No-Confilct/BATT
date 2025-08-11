@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.api.service.bid.request.BidCreateServiceRequest;
 import ssafy.batt.api.service.coin.CoinService;
 import ssafy.batt.api.service.transfer.TransferSseService;
@@ -63,11 +64,12 @@ public class BidService {
         );
 
     bidRepository.save(Bid.of(transfer, bidder, request.coin()));
-    coinService.updateCoinTransaction(bidder, request.coin(), BID_SUCCESS);
+    coinService.updateCoinTransaction(bidder, -request.coin(), BID_SUCCESS);
     transfer.updateHighestBid(request.coin());
 
     Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
-    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking());
+    TransferDetailResponse transferDetailResponse = TransferDetailResponse
+        .from(transfer, transfer.getBooking(), new RemainCoinResponse(bidder.getCoinBalance()));
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
   }
 }
