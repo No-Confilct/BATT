@@ -123,7 +123,10 @@ const Header = () => {
                 color="neutral"
                 level="title-sm"
                 onClick={() =>
-                  localStorage.setItem("redirectPath", window.location.pathname + window.location.search)
+                  localStorage.setItem(
+                    "redirectPath",
+                    window.location.pathname + window.location.search,
+                  )
                 }
                 href="/login"
               >

@@ -20,7 +20,7 @@ export const AccessTokenIssue = async () => {
   }
 };
 
-// 백엔드에 로그아웃 요청을 보내 쿠키를 삭제하고, 
+// 백엔드에 로그아웃 요청을 보내 쿠키를 삭제하고,
 // 성공 응답이 돌아오면 로컬의 엑세스 토큰을 삭제하는 함수.
 export const DeleteToken = async () => {
   const response = await apiClient.post("/api/v1/members/logout");
@@ -32,7 +32,6 @@ export const DeleteToken = async () => {
 
 // 헤더에 엑세스 토큰이 있으면 true, 없으면 false를 반환하는 함수.
 export const getAccessToken = (): boolean => {
-
   const accessToken = localStorage.getItem("accessToken");
   if (!accessToken) return false;
 

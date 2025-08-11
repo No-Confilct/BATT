@@ -3,6 +3,7 @@ import style from "../styles/Payment.module.css";
 
 export function FailPage() {
   const [searchParams] = useSearchParams();
+  const performanceId = sessionStorage.getItem("performanceId");
 
   return (
     <div id="info" className={style.box_section} style={{ width: "600px" }}>
@@ -43,15 +44,15 @@ export function FailPage() {
       </div>
 
       <div className={style["p-grid-col"]}>
-        <Link to="https://docs.tosspayments.com/guides/v2/payment-widget/integration">
-          <button className="button p-grid-col5">연동 문서</button>
+        <Link to={`/performance/${Number(performanceId)}`}>
+          <button className="button p-grid-col5">처음으로</button>
         </Link>
-        <Link to="https://discord.gg/A4fRFXQhRu">
+        <Link to="/">
           <button
             className="button p-grid-col5"
             style={{ backgroundColor: "#e8f3ff", color: "#1b64da" }}
           >
-            실시간 문의
+            홈
           </button>
         </Link>
       </div>
