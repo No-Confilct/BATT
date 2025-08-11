@@ -143,9 +143,9 @@ export default function BookingPage() {
 
   const handleExpireSeats = () => {
     alert("결제 가능 시간이 초과되었습니다. 예매 초기 화면으로 돌아갑니다.");
+    navigate(`/performance/${performanceId}`);
     sessionStorage.removeItem("scheduleId");
     sessionStorage.removeItem("performanceId");
-    navigate(`/performance/${performanceId}`);
   };
   const goToPayment = function () {
     if (!user) {
