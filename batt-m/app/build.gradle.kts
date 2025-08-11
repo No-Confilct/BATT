@@ -1,0 +1,55 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace = "com.a506.batticket"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.a506.batticket"
+        minSdk = 27
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+}
+
+dependencies {
+    // 로그인 SDK는 나중에 실제 구현 시 추가 예정
+    // implementation("com.kakao.sdk:v2-user:2.20.1")
+    // implementation("com.navercorp.nid:oauth:5.9.1")
+
+    // QR 코드는 임시로 회색 배경으로 표시 (나중에 실제 QR 이미지 추가 예정)
+    // implementation("com.google.zxing:core:3.5.2")
+    // implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.constraintlayout)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+}

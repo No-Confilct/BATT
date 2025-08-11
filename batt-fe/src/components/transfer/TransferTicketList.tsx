@@ -1,0 +1,254 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import styles from "@styles/TransferList.module.css";
+import TransferModal from "./TransferModal";
+import type { Transfer } from "../../types/Transfer";
+import { useParams, useSearchParams } from "react-router-dom";
+import {
+  fetchTransfersByPerformance,
+  openTransfersSSE,
+} from "../../lib/api/transfers";
+import { useAuthStore } from "../../stores/authStore";
+
+const TransferItem: React.FC<{
+  transfer: Transfer;
+  onTransferClick: (transfer: Transfer) => void;
+}> = ({ transfer, onTransferClick }) => {
+  const isClosed = transfer.status === "ENDED";
+
+  const [remainingLabel, setRemainingLabel] = useState<string>("");
+
+  useEffect(() => {
+    if (isClosed || transfer.transferEndDateTime == null) {
+      setRemainingLabel(transfer.status === "ENDED" ? "마감됨" : "진행중");
+      return;
+    }
+
+    const endMsUtc = Math.floor(Number(transfer.transferEndDateTime) * 1000);
+
+    const update = () => {
+      const nowMsUtc = new Date().getTime();
+      const diff = endMsUtc - nowMsUtc;
+      if (diff <= 0) {
+        setRemainingLabel("마감됨");
+        return;
+      }
+      const hundredHoursMs = 100 * 60 * 60 * 1000;
+      if (diff > hundredHoursMs) {
+        const days = Math.floor(diff / (24 * 60 * 60 * 1000));
+        setRemainingLabel(`D-${days}`);
+      } else {
+        const hours = Math.floor(diff / (60 * 60 * 1000));
+        const minutes = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+        const seconds = Math.floor((diff % (60 * 1000)) / 1000);
+        const hh = String(hours).padStart(2, "0");
+        const mm = String(minutes).padStart(2, "0");
+        const ss = String(seconds).padStart(2, "0");
+        setRemainingLabel(`${hh}:${mm}:${ss}`);
+      }
+    };
+
+    update();
+    const intervalId = window.setInterval(update, 1000);
+    return () => window.clearInterval(intervalId);
+  }, [isClosed, transfer.transferEndDateTime, transfer.status]);
+
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const weekday = ["일", "월", "화", "수", "목", "금", "토"][date.getDay()];
+    return `${year}/${month}/${day} ${weekday}요일`;
+  };
+
+  const ticketDetails = useMemo(() => {
+    const datePart = formatDate(transfer.performanceDate);
+    const timePart = transfer.performanceTime
+      ? ` ${transfer.performanceTime}`
+      : "";
+    const seats = Array.isArray(transfer.seatNumber)
+      ? transfer.seatNumber.join(", ")
+      : String(transfer.seatNumber ?? "");
+    return `${datePart}${timePart} - ${seats}`;
+  }, [transfer.performanceDate, transfer.performanceTime, transfer.seatNumber]);
+
+  const itemClassName = `${styles.ticketItem} ${isClosed ? styles.closed : ""}`;
+
+  return (
+    <div className={itemClassName}>
+      <div className={styles.leftSection}>
+        <div className={styles.deadline}>
+          {isClosed ? (
+            transfer.status === "ENDED" ? (
+              "마감"
+            ) : (
+              "진행중"
+            )
+          ) : (
+            <>
+              남은시간 <span className={styles.timer}>{remainingLabel}</span>
+            </>
+          )}
+        </div>
+      </div>
+      <div className={styles.centerSection}>
+        <span className={styles.details}>{ticketDetails}</span>
+        <span className={styles.price}>
+          {transfer.price.toLocaleString()}원
+        </span>
+      </div>
+      <div className={styles.rightSection}>
+        <span className={styles.participants}>
+          {isClosed ? "최종" : "현재"}:{" "}
+          {transfer.currentHighestBid.toLocaleString()} 코인
+        </span>
+        <button
+          className={styles.actionButton}
+          disabled={isClosed}
+          onClick={() => onTransferClick(transfer)}
+        >
+          참여하기 &gt;
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const TransferList: React.FC = () => {
+  const params = useParams();
+  const [searchParams] = useSearchParams();
+  const performanceId =
+    params.performanceId || searchParams.get("performanceId") || undefined;
+
+  const [transfers, setTransfers] = useState<Transfer[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLoadedOnce, setIsLoadedOnce] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedTransfer, setSelectedTransfer] = useState<Transfer | null>(
+    null,
+  );
+  const [page, setPage] = useState<number>(0);
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const eventSourceRef = useRef<EventSource | null>(null);
+  const userCoins = useAuthStore((s) => s.coin);
+
+  useEffect(() => {
+    const fetchTransfers = async () => {
+      if (!performanceId) {
+        setTransfers([]);
+        setIsLoading(false);
+        setIsLoadedOnce(false);
+        return;
+      }
+      setIsLoading(true);
+      try {
+        const data = await fetchTransfersByPerformance(performanceId, page, 20);
+        setTransfers(data.transfers);
+        setTotalPages(data.pageInfo?.totalPages ?? 0);
+        setIsLoadedOnce(true);
+      } catch (error) {
+        console.error("양도 목록 로딩 실패:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchTransfers();
+  }, [performanceId, page]);
+
+  useEffect(() => {
+    if (!performanceId || !isLoadedOnce) return;
+
+    if (eventSourceRef.current) {
+      eventSourceRef.current.close();
+      eventSourceRef.current = null;
+    }
+
+    const es = openTransfersSSE(performanceId, {
+      onUpdate: (updated) => {
+        setTransfers((prev) => {
+          const idx = prev.findIndex(
+            (t) => t.transferId === updated.transferId,
+          );
+          if (idx === -1) return prev.concat(updated);
+          const next = prev.slice();
+          next[idx] = { ...next[idx], ...updated };
+          return next;
+        });
+      },
+      onError: (e) => {
+        console.error("SSE 오류", e);
+      },
+    });
+
+    eventSourceRef.current = es;
+
+    return () => {
+      es.close();
+    };
+  }, [performanceId, isLoadedOnce]);
+
+  const handleOpenModal = (transfer: Transfer) => {
+    setSelectedTransfer(transfer);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedTransfer(null);
+  };
+
+  if (!performanceId) {
+    return (
+      <div>공연 ID가 필요합니다. URL에 performanceId를 포함해 주세요.</div>
+    );
+  }
+
+  if (isLoading) {
+    return <div>로딩 중...</div>;
+  }
+
+  return (
+    <>
+      <div className={styles.listContainer}>
+        <h2 className={styles.title}>양도 티켓 리스트</h2>
+        {transfers.map((transfer) => (
+          <TransferItem
+            key={transfer.transferId}
+            transfer={transfer}
+            onTransferClick={handleOpenModal}
+          />
+        ))}
+        {totalPages > 1 && (
+          <div className={styles.pagination}>
+            <button
+              onClick={() => setPage((p) => Math.max(p - 1, 0))}
+              disabled={page === 0}
+            >
+              이전
+            </button>
+            <span>
+              {page + 1} / {totalPages}
+            </span>
+            <button
+              onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
+              disabled={page >= totalPages - 1}
+            >
+              다음
+            </button>
+          </div>
+        )}
+      </div>
+      {selectedTransfer && (
+        <TransferModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          transfer={selectedTransfer}
+          userCoins={userCoins}
+        />
+      )}
+    </>
+  );
+};
+
+export default TransferList;

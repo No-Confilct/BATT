@@ -1,0 +1,65 @@
+package ssafy.batt.api.service.payment;
+
+import static java.time.LocalDate.*;
+import static ssafy.batt.common.date.DateUtil.calculateDaysBetween;
+
+import java.time.LocalDate;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import ssafy.batt.common.exception.PaymentException;
+import ssafy.batt.domain.booking.Booking;
+import ssafy.batt.domain.payment.Payment;
+import ssafy.batt.domain.refund.Refund;
+import ssafy.batt.domain.refund.RefundRepository;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class RefundService {
+
+  private final RefundRepository refundRepository;
+
+  @Transactional
+  public void processRefund(Payment payment, Integer cancelAmount, String cancelReason) {
+    double feeRate = calculateCancelFeeRate(payment.getBooking());
+
+    if (!cancelAmount.equals(payment.getAmount())) {
+      throw new PaymentException("취소 금액은 결제 금액과 정확히 일치해야 합니다. 결제 금액: " + payment.getAmount() + "원");
+    }
+
+    int feeAmount = (int) (cancelAmount * feeRate);
+    int actualRefundAmount = cancelAmount - feeAmount;
+
+    Refund refund = new Refund(payment, actualRefundAmount, feeAmount, cancelReason);
+    refund.completeRefund();
+
+    refundRepository.save(refund);
+
+    log.info("환불 처리 완료 - paymentId: {}, 원금: {}원, 수수료: {}원 ({}%), 실제환불: {}원",
+        payment.getId(), cancelAmount,
+        feeAmount, (int) (feeRate * 100), actualRefundAmount);
+  }
+
+  private double calculateCancelFeeRate(Booking booking) {
+
+    LocalDate today = now();
+    LocalDate performanceDate = booking.getPerformanceSchedule().getPerformanceDate();
+    long remainDays = calculateDaysBetween(today, performanceDate);
+
+    if (remainDays == 0) {
+      throw new PaymentException("당일 예매 취소는 불가능합니다.");
+    }
+
+    if (remainDays <= 3) {
+      return 0.3;
+    } else if (remainDays <= 5) {
+      return 0.2;
+    } else if (remainDays <= 7) {
+      return 0.1;
+    } else {
+      return 0.0;
+    }
+  }
+}

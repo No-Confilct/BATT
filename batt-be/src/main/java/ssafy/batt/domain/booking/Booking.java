@@ -1,0 +1,135 @@
+package ssafy.batt.domain.booking;
+
+import static jakarta.persistence.EnumType.STRING;
+import static jakarta.persistence.GenerationType.IDENTITY;
+import static java.time.Instant.now;
+import static lombok.AccessLevel.PROTECTED;
+import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
+import static ssafy.batt.domain.booking.Status.CANCELLED;
+import static ssafy.batt.domain.booking.Status.CONFIRMED;
+import static ssafy.batt.domain.booking.Status.PENDING;
+import static ssafy.batt.domain.booking.Status.TRANSFERRED;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import ssafy.batt.domain.BaseEntity;
+import ssafy.batt.domain.booingSeat.BookingSeat;
+import ssafy.batt.domain.member.Member;
+import ssafy.batt.domain.payment.Payment;
+import ssafy.batt.domain.review.Review;
+import ssafy.batt.domain.schedule.PerformanceSchedule;
+import ssafy.batt.domain.transfer.Transfer;
+
+@Entity
+@Getter
+@Table(name = "booking")
+@NoArgsConstructor(access = PROTECTED)
+public class Booking extends BaseEntity {
+
+  @Id
+  @GeneratedValue(strategy = IDENTITY)
+  private Long id;
+
+  @Column(unique = true, nullable = false)
+  private String orderId;
+
+  private Integer seatCount;
+
+  private Integer totalAmount;
+
+  @Enumerated(STRING)
+  private Status status = CONFIRMED;
+
+  @Enumerated(STRING)
+  private PaymentMethod paymentMethod;
+
+  private String paymentKey;
+
+  private Instant cancelledDate;
+
+  private Integer cancellationFee;
+
+  @OneToOne(mappedBy = "booking")
+  private Payment payment;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "member_id", nullable = false)
+  private Member member;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "performance_schedule_id", nullable = false)
+  private PerformanceSchedule performanceSchedule;
+
+  @OneToMany(mappedBy = "booking")
+  private final List<BookingSeat> bookingSeats = new ArrayList<>();
+
+  @OneToMany(mappedBy = "booking")
+  private final List<Transfer> transfers = new ArrayList<>();
+
+  @OneToMany(mappedBy = "booking")
+  private final List<Review> reviews = new ArrayList<>();
+
+  public Booking(String orderId, Integer seatCount, Integer totalAmount,
+      PaymentMethod paymentMethod, String paymentKey, Member member,
+      PerformanceSchedule performanceSchedule) {
+    this.orderId = orderId;
+    this.seatCount = seatCount;
+    this.totalAmount = totalAmount;
+    this.paymentMethod = paymentMethod;
+    this.paymentKey = paymentKey;
+    this.member = member;
+    this.performanceSchedule = performanceSchedule;
+  }
+
+  public void pendingBooking() {
+    this.status = PENDING;
+  }
+
+  public void transferredBooking() {
+    this.status = TRANSFERRED;
+  }
+
+  public void confirmBooking() {
+    this.status = CONFIRMED;
+  }
+
+  public void cancelBooking() {
+    this.status = CANCELLED;
+    this.cancelledDate = now();
+  }
+
+  private Booking(String orderId, Integer seatCount, Integer totalAmount, Status status, Member member,
+      PerformanceSchedule performanceSchedule) {
+    this.orderId = orderId;
+    this.seatCount = seatCount;
+    this.totalAmount = totalAmount;
+    this.status = status;
+    this.member = member;
+    this.performanceSchedule = performanceSchedule;
+  }
+
+  public static Booking createBookingFromTransfer(Booking originalBooking, Member bidder) {
+    return new Booking(
+        formattingReservationId(),
+        originalBooking.getSeatCount(),
+        originalBooking.getTotalAmount(),
+        PENDING,
+        bidder,
+        originalBooking.getPerformanceSchedule()
+    );
+  }
+}
