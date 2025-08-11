@@ -63,4 +63,5 @@ export const createTransfer = async (
   transferData: CreateTransferRequest,
 ): Promise<void> => {
   await apiClient.post(`/api/v1/bookings/${bookingId}/transfers`, transferData);
+  console.log(new Date(transferData.transferEndDateTime * 1000).toISOString());
 };
