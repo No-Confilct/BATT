@@ -6,6 +6,7 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
@@ -17,17 +18,22 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import ssafy.batt.api.service.auth.CustomOAuth2UserService;
 import ssafy.batt.api.service.auth.CustomOidcUserService;
 import ssafy.batt.common.filter.JwtAuthenticationFilter;
+import ssafy.batt.common.handler.CustomAccessDeniedHandler;
+import ssafy.batt.common.handler.CustomAuthenticationEntryPoint;
 import ssafy.batt.common.handler.OAuth2AuthenticationFailureHandler;
 import ssafy.batt.common.handler.OAuth2AuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
 
   private final CustomOidcUserService customOidcUserService;
   private final CustomOAuth2UserService customOAuth2UserService;
   private final JwtAuthenticationFilter jwtAuthenticationFilter;
+  private final CustomAccessDeniedHandler customAccessDeniedHandler;
+  private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
   private final OAuth2AuthenticationSuccessHandler oAuth2AuthenticationSuccessHandler;
   private final OAuth2AuthenticationFailureHandler oAuth2AuthenticationFailureHandler;
 
@@ -57,6 +63,12 @@ public class SecurityConfig {
             .anyRequest().permitAll()
         )
         .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+    http
+        .exceptionHandling(exception -> exception
+            .authenticationEntryPoint(customAuthenticationEntryPoint)
+            .accessDeniedHandler(customAccessDeniedHandler)
+        );
 
     http.sessionManagement(
         session -> session.sessionCreationPolicy(STATELESS)
