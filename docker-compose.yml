@@ -43,7 +43,7 @@ services:
       OAUTH2_KAKAO_USER_INFO_URI: https://kapi.kakao.com/v2/user/me
       OAUTH2_KAKAO_OIDC_JWK_SET_URI: https://kauth.kakao.com/.well-known/jwks.json
       OAUTH2_KAKAO_GRANT_TYPE: authorization_code
-      OAUTH2_KAKAO_LOGIN_REDIRECT_URI: https://i13a506.p.ssafy.io/login/oauth2/code/kakao
+      OAUTH2_KAKAO_LOGIN_REDIRECT_URI: https://i13a506.p.ssafy.io/oauth2/code/kakao
       OAUTH2_KAKAO_CLIENT_ID: ${OAUTH2_KAKAO_CLIENT_ID}
       OAUTH2_KAKAO_CLIENT_SECRET: ${OAUTH2_KAKAO_CLIENT_SECRET}
       
@@ -51,7 +51,7 @@ services:
       OAUTH2_NAVER_TOKEN_URL: https://nid.naver.com/oauth2.0/token
       OAUTH2_NAVER_USER_INFO_URI: https://openapi.naver.com/v1/nid/me
       OAUTH2_NAVER_GRANT_TYPE: authorization_code
-      OAUTH2_NAVER_LOGIN_REDIRECT_URI: https://i13a506.p.ssafy.io/login/oauth2/code/naver
+      OAUTH2_NAVER_LOGIN_REDIRECT_URI: https://i13a506.p.ssafy.io/oauth2/code/naver
       OAUTH2_NAVER_CLIENT_ID: ${OAUTH2_NAVER_CLIENT_ID}
       OAUTH2_NAVER_CLIENT_SECRET: ${OAUTH2_NAVER_CLIENT_SECRET}
       
