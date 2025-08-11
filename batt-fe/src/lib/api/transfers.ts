@@ -23,9 +23,9 @@ export async function fetchTransfersByPerformance(
 }
 
 interface SSEHandlers {
-  onOpen?: (this: EventSource, ev: Event) => any;
+  onOpen?: (this: EventSource, ev: Event) => void;
   onUpdate?: (transfer: Transfer) => void;
-  onError?: (this: EventSource, ev: Event) => any;
+  onError?: (this: EventSource, ev: Event) => void;
 }
 
 export function openTransfersSSE(
@@ -46,7 +46,6 @@ export function openTransfersSSE(
       const payload: Transfer = JSON.parse(event.data);
       handlers.onUpdate?.(payload);
     } catch (e) {
-      // eslint-disable-next-line no-console
       console.error("SSE update parse error", e);
     }
   });
