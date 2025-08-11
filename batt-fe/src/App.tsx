@@ -16,10 +16,10 @@ import "./app/globals.css";
 import SearchResultPage from "./pages/SearchResultPage";
 import LoginRedirectPage from "./pages/LoginRedirectPage";
 import ProtectRoute from "./lib/auth/ProtectRoute";
-import { getAccessToken } from "./lib/api/auth";
 import ReverseProtectRoute from "./lib/auth/ReverseProtectRouter";
+import { getAccessToken } from "./lib/api/auth";
+import NotFoundPage from "./pages/NotFoundPage";
 
-const isAuthenticated = getAccessToken();
 
 const LayoutWithHeader = () => {
   return (
@@ -31,6 +31,8 @@ const LayoutWithHeader = () => {
 };
 
 function App() {
+  const isAuthenticated = getAccessToken();
+
   return (
     <>
       <CssBaseline />
@@ -103,6 +105,7 @@ function App() {
           }
         />
         <Route path="/login/callback" element={<LoginRedirectPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   );
