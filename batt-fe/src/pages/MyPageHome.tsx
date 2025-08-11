@@ -11,6 +11,7 @@ import type { User } from "../types/User";
 import { fetchUserInfo } from "../lib/api/members";
 import { useAuthStore } from "../stores/authStore";
 import { useNavigate } from "react-router-dom";
+import { DeleteToken } from "../lib/api/auth";
 
 const SettingsIcon = () => (
   <span>
@@ -74,9 +75,9 @@ const MyPageHome = () => {
   const providerIcon = isKakao ? kakao : naver;
   const providerName = isKakao ? "Kakao" : "Naver";
 
-  const handleLogout = () => {
-    localStorage.setItem("logout", "O");
-    navigate("/");
+  const handleLogout = async () => {
+    await DeleteToken();
+    navigate("/", { replace: true });
   };
 
   return (

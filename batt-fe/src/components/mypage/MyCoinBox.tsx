@@ -43,9 +43,42 @@ const MyCoinBox = () => {
     return pageNumbers;
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
+  const formatDate = (timestamp: number) => {
+    let timestampMs = timestamp;
+    if (timestamp < 10000000000) {
+      timestampMs = timestamp * 1000;
+    }
+
+    const date = new Date(timestampMs);
+    if (isNaN(date.getTime())) {
+      return "-";
+    }
+
+    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;  
+};
+
+const isEarnedStatus = (status: string): boolean => {
+  const earnedStatuses = ["SIGN_UP", "REVIEW", "TRANSFER_SUCCESS", "BID_FAIL"];
+  return earnedStatuses.includes(status);
+};
+
+const getStatusDescription = (status: string): string => {
+  switch (status) {
+    case "SIGN_UP":
+      return "회원가입";
+    case "REVIEW":
+      return "리뷰 작성";
+    case "TRANSFER_SUCCESS":
+      return "양도 성공";
+    case "TRANSFER_FAIL":
+      return "양도 실패";
+    case "BID_SUCCESS":
+      return "경매 입찰 성공";
+    case "BID_FAIL":
+      return "경매 입찰 취소";
+    default:
+      return status;
+  }
   };
 
   if (isLoading) return <div>로딩 중...</div>;
@@ -79,8 +112,9 @@ const MyCoinBox = () => {
         </thead>
         <tbody>
           {coinData.coins.map((item, index) => {
-            const isEarned = item.status === "EARNED";
-            const amount = isEarned ? item.amount : Math.abs(item.amount);
+            const isEarned = isEarnedStatus(item.status);
+            const amount = Math.abs(item.amount);
+
             return (
               <tr key={item.id}>
                 <td>{page * ITEMS_PER_PAGE + index + 1}</td>
@@ -93,7 +127,7 @@ const MyCoinBox = () => {
                     {isEarned ? "적립" : "사용"}
                   </span>
                 </td>
-                <td>{item.description}</td>
+                <td>{getStatusDescription(item.status)}</td>
                 <td>{formatDate(item.logCreatedAt)}</td>
                 <td className={isEarned ? styles.plus : styles.minus}>
                   {isEarned ? "+" : "−"} {amount.toLocaleString()} C

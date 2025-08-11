@@ -44,9 +44,9 @@ public class Seat extends BaseEntity {
 
   private Integer price;
 
-  private String x;
+  private Integer x;
 
-  private String y;
+  private Integer y;
 
   @Enumerated(STRING)
   private Status status = AVAILABLE;
