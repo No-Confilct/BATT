@@ -16,7 +16,7 @@ spring:
   
   jpa:
     hibernate:
-      ddl-auto: update  # Docker에서는 update 사용
+      ddl-auto: create
     show-sql: false
     database: postgresql
     properties:
