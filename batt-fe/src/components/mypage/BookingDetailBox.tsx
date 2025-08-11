@@ -13,6 +13,7 @@ import {
   fetchReviewInfo,
   updateReview,
   type ReviewInfo,
+  type CreateReviewResponse,
 } from "../../lib/api/reviews";
 import StarRating from "../common/StarRating";
 import TransferModal from "../common/TransferModal";
@@ -93,7 +94,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     }
   }, [reviewData]);
 
-  const createReviewMutation = useMutation({
+  const createReviewMutation = useMutation<CreateReviewResponse>({
     mutationFn: () => {
       if (!memberId) throw new Error("사용자 정보가 없습니다.");
       return createReview(memberId, bookingId, {
@@ -101,8 +102,14 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         content: reviewContent,
       });
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       alert("리뷰가 작성되었습니다.");
+      
+      // 코인 정보 업데이트
+      if (data && data.remainCoin !== undefined) {
+        useAuthStore.getState().setCoin(data.remainCoin);
+      }
+      
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
         queryKey: ["reviewInfo", memberId, bookingId],
@@ -124,6 +131,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onSuccess: () => {
       alert("리뷰가 수정되었습니다.");
+      
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
         queryKey: ["reviewInfo", memberId, bookingId],
@@ -372,6 +380,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           createTransferMutation.mutate(transferEndDateTime)
         }
         performanceDate={booking.performanceDate}
+        bookingCreatedAt={booking.bookingCreatedAt}
         isLoading={createTransferMutation.isPending}
       />
 
