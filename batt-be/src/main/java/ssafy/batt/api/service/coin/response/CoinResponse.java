@@ -13,13 +13,13 @@ public class CoinResponse {
 
   private Long id;
 
-  private Long amount;
+  private Integer amount;
 
   private String description;
 
   private TransactionType status;
 
-  private Long remainCoin;
+  private Integer remainCoin;
 
   private Instant logCreatedAt;
 
