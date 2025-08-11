@@ -12,6 +12,26 @@ const MyBookingBox: React.FC = () => {
   const { memberId } = useAuthStore();
   const pageSize = 10;
 
+  const formatDate = (timestamp: number | null | undefined): string => {
+    if (!timestamp) return "-";
+
+    try {
+      let timestampMs = timestamp;
+      if (timestamp < 10000000000) {
+        timestampMs = timestamp * 1000;
+      }
+
+      const date = new Date(timestampMs);
+      if (isNaN(date.getTime())) {
+        return "-";
+      }
+
+      return date.toISOString().split("T")[0];
+    } catch {
+      return "-";
+    }
+  };
+
   const {
     data: bookingData,
     isLoading,
@@ -27,8 +47,20 @@ const MyBookingBox: React.FC = () => {
     placeholderData: (previousData) => previousData,
   });
 
-  const handleRowClick = (bookingId: number) => {
-    navigate(`/mypage/bookings/${bookingId}`);
+  const handleRowClick = (bookingId: number | string) => {
+    const validBookingId =
+      typeof bookingId === "number" && !isNaN(bookingId)
+        ? bookingId
+        : typeof bookingId === "string" && !isNaN(Number(bookingId))
+          ? Number(bookingId)
+          : null;
+
+    if (!validBookingId) {
+      alert("예매 정보를 불러올 수 없습니다.");
+      return;
+    }
+
+    navigate(`/mypage/bookings/${validBookingId}`);
   };
 
   const renderPageNumbers = () => {
@@ -81,12 +113,12 @@ const MyBookingBox: React.FC = () => {
         <tbody>
           {bookingData.bookings.map((booking, index) => (
             <tr
-              key={booking.id}
-              onClick={() => handleRowClick(booking.id)}
+              key={booking.bookingId || index}
+              onClick={() => handleRowClick(booking.bookingId)}
               className={styles.clickableRow}
             >
               <td>{page * pageSize + index + 1}</td>
-              <td>{booking.bookingCreatedAt.split("T")[0]}</td>
+              <td>{formatDate(booking.bookingCreatedAt)}</td>
               <td>{booking.orderId}</td>
               <td>{booking.title}</td>
               <td>{booking.performanceDate}</td>

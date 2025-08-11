@@ -101,20 +101,26 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
 
       <div className={styles.reviewList}>
         {reviews.length > 0 ? (
-          reviews.map((review) => (
-            <div key={review.id} className={styles.reviewCard}>
-              <div className={styles.reviewCardHeader}>
-                <div className={styles.reviewRating}>
-                  <StarRating rating={review.rating} readOnly={true} />
+          reviews.map((review, index) => {
+            // 이메일 마스킹: 앞 3글자 + *****
+            const maskedEmail = review.email.length >= 3 
+              ? review.email.substring(0, 3) + "*****"
+              : review.email;
+            
+            return (
+              <div key={review.id || `review-${index}`} className={styles.reviewCard}>
+                <div className={styles.reviewCardHeader}>
+                  <div className={styles.reviewRating}>
+                    <StarRating rating={review.rating} readOnly={true} />
+                  </div>
+                  <div className={styles.reviewMeta}>
+                    <span>{maskedEmail}</span> | <span>{review.createdAt}</span>
+                  </div>
                 </div>
-                <div className={styles.reviewMeta}>
-                  <span>{review.email}</span> | <span>예매자</span> |{" "}
-                  <span>{review.createdAt}</span>
-                </div>
+                <p className={styles.reviewContent}>{review.content}</p>
               </div>
-              <p className={styles.reviewContent}>{review.content}</p>
-            </div>
-          ))
+            );
+          })
         ) : (
           <div className={styles.emptyReview}>아직 등록된 리뷰가 없습니다!</div>
         )}
