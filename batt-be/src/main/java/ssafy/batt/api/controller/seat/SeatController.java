@@ -3,6 +3,7 @@ package ssafy.batt.api.controller.seat;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -30,6 +31,7 @@ public class SeatController {
   }
 
   @PostMapping("/performance-schedules/{performanceScheduleId}/seats/hold/{memberId}")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<SeatHoldResponse> holdSeats(
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
