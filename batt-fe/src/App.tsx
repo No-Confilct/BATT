@@ -17,9 +17,7 @@ import SearchResultPage from "./pages/SearchResultPage";
 import LoginRedirectPage from "./pages/LoginRedirectPage";
 import ProtectRoute from "./lib/auth/ProtectRoute";
 import ReverseProtectRoute from "./lib/auth/ReverseProtectRouter";
-import { getAccessToken } from "./lib/api/auth";
 import NotFoundPage from "./pages/NotFoundPage";
-
 
 const LayoutWithHeader = () => {
   return (
@@ -31,8 +29,6 @@ const LayoutWithHeader = () => {
 };
 
 function App() {
-  const isAuthenticated = getAccessToken();
-
   return (
     <>
       <CssBaseline />
@@ -53,7 +49,7 @@ function App() {
         <Route
           path="/booking"
           element={
-            <ProtectRoute isAuthenticated={isAuthenticated}>
+            <ProtectRoute>
               <BookingPage />
             </ProtectRoute>
           }
@@ -61,7 +57,7 @@ function App() {
         <Route
           path="/payment"
           element={
-            <ProtectRoute isAuthenticated={isAuthenticated}>
+            <ProtectRoute>
               <PaymentPage />
             </ProtectRoute>
           }
@@ -69,7 +65,7 @@ function App() {
         <Route
           path="/success"
           element={
-            <ProtectRoute isAuthenticated={isAuthenticated}>
+            <ProtectRoute>
               <PaymentSuccessPage />
             </ProtectRoute>
           }
@@ -77,7 +73,7 @@ function App() {
         <Route
           path="/fail"
           element={
-            <ProtectRoute isAuthenticated={isAuthenticated}>
+            <ProtectRoute>
               <FailPage />
             </ProtectRoute>
           }
@@ -85,21 +81,23 @@ function App() {
         <Route
           path="/mypage/*"
           element={
-            <ProtectRoute isAuthenticated={isAuthenticated}>
+            <ProtectRoute>
               <MypageLayout />
             </ProtectRoute>
           }
         />
-        <Route path="/login" element={
-          <ReverseProtectRoute isAuthenticated={isAuthenticated}>
-            <LoginPage />
-          </ReverseProtectRoute>
-
-        } />
+        <Route
+          path="/login"
+          element={
+            <ReverseProtectRoute>
+              <LoginPage />
+            </ReverseProtectRoute>
+          }
+        />
         <Route
           path="/logout"
           element={
-            <ProtectRoute isAuthenticated={isAuthenticated}>
+            <ProtectRoute>
               <LogoutPage />
             </ProtectRoute>
           }
