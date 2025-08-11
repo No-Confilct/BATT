@@ -32,14 +32,9 @@ export const DeleteToken = async () => {
 
 // 헤더에 엑세스 토큰이 있으면 true, 없으면 false를 반환하는 함수.
 export const getAccessToken = (): boolean => {
-  const raw = localStorage.getItem("auth-storage");
-  if (!raw) return false;
 
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed?.state?.accessToken ? true : false;
-  } catch (error) {
-    console.error("Failed to parse auth-store from localStorage:", error);
-    return false;
-  }
+  const accessToken = localStorage.getItem("accessToken");
+  if (!accessToken) return false;
+
+  return true;
 };

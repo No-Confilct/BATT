@@ -9,9 +9,7 @@ import { Pagination } from "@mui/material";
 
 const pageLimit = 12;
 
-
 const SearchResultPage = () => {
-
   const [searchParams, setSearchParams] = useSearchParams();
   const keyword = searchParams.get("keyword") || "";
   const page = parseInt(searchParams.get("page") || "1", 10);
@@ -20,8 +18,6 @@ const SearchResultPage = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
-
 
   useEffect(() => {
     const currentPage = parseInt(searchParams.get("page") || "1");
@@ -42,7 +38,6 @@ const SearchResultPage = () => {
     };
     fetchData();
   }, [keyword, sortType, page]);
-
 
   const handleSortChange = (newSort: string) => {
     setSearchParams({ keyword, sort: newSort, page: "1" });

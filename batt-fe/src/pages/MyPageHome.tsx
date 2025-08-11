@@ -75,8 +75,8 @@ const MyPageHome = () => {
   const providerIcon = isKakao ? kakao : naver;
   const providerName = isKakao ? "Kakao" : "Naver";
 
-  const handleLogout = () => {
-    DeleteToken();
+  const handleLogout = async () => {
+    await DeleteToken();
     navigate("/", { replace: true });
   };
 

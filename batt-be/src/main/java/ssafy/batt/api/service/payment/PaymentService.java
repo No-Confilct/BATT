@@ -23,6 +23,7 @@ import ssafy.batt.domain.payment.PaymentRepository;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import ssafy.batt.domain.schedule.PerformanceScheduleRepository;
 import ssafy.batt.common.exception.PaymentException;
+import ssafy.batt.domain.payment.Status;
 
 @Slf4j
 @Service
@@ -52,9 +53,10 @@ public class PaymentService {
           .toList();
       
       return new PaymentSuccessResponse(
+          existingBooking.getId(),
           existingBooking.getOrderId(),
           existingBookingNumbers,
-          "COMPLETED"
+          Status.COMPLETED
       );
     }
 
@@ -91,9 +93,10 @@ public class PaymentService {
     log.info("결제 성공 처리 완료 - orderId: {}, bookingNumbers: {}", request.orderId(), bookingNumbers);
     
     return new PaymentSuccessResponse(
+        booking.getId(),
         request.orderId(),
         bookingNumbers,
-        "COMPLETED"
+        Status.COMPLETED
     );
   }
   
@@ -136,13 +139,13 @@ public class PaymentService {
       throw new PaymentException("이미 취소된 결제입니다.");
     }
 
-    refundService.processRefund(payment, request.getCancelAmount(), request.getCancelReason());
+    int cancellationFee = refundService.processRefund(payment, request.getCancelAmount(), request.getCancelReason());
 
     payment.cancelPayment();
 
     seatReservationService.releaseSeats(booking);
 
-    booking.cancelBooking();
+    booking.cancelBooking(cancellationFee);
 
     log.info("결제 취소 처리 완료 - bookingId: {}", request.getBookingId());
 

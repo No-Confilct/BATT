@@ -107,9 +107,10 @@ public class Booking extends BaseEntity {
     this.status = CONFIRMED;
   }
 
-  public void cancelBooking() {
+  public void cancelBooking(Integer cancellationFee) {
     this.status = CANCELLED;
     this.cancelledDate = now();
+    this.cancellationFee = cancellationFee;
   }
 
   private Booking(String orderId, Integer seatCount, Integer totalAmount, Status status, Member member,

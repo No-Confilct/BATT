@@ -37,8 +37,8 @@ const Header = () => {
     }
   };
 
-  const handleLogout = () => {
-    DeleteToken();
+  const handleLogout = async () => {
+    await DeleteToken();
     navigate("/", { replace: true });
   };
 

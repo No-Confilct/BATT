@@ -26,6 +26,20 @@ const MyReviewBox: React.FC = () => {
     placeholderData: (previousData) => previousData,
   });
 
+  const formatDate = (timestamp: number) => {
+    let timestampMs = timestamp;
+    if (timestamp < 10000000000) {
+      timestampMs = timestamp * 1000;
+    }
+
+    const date = new Date(timestampMs);
+    if (isNaN(date.getTime())) {
+      return "-";
+    }
+
+    return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;  
+};
+
   const renderPageNumbers = () => {
     if (!reviewData) return null;
     const pageNumbers = [];
@@ -73,9 +87,7 @@ const MyReviewBox: React.FC = () => {
             </span>
             <div className={styles.reviewMeta}>
               <span className={styles.createdAt}>
-                {review.createdAt.split("T")[0]}{" "}
-                {review.createdAt.split("T")[1].split(":")[0]}:
-                {review.createdAt.split("T")[1].split(":")[1]}
+                {formatDate(review.createdAt)}
               </span>
             </div>
           </div>
