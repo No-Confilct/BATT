@@ -6,20 +6,20 @@ const LoginRedirectPage = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleKakaoLogin = async () => {
+    const handleLogin = async () => {
       const success = await AccessTokenIssue();
       if (success) {
-        const redirectPath = localStorage.getItem("redirectPath");
+        const redirectPath = localStorage.getItem("redirectPath") || "/";
         if (redirectPath) {
           localStorage.removeItem("redirectPath");
-          navigate(redirectPath);
+          navigate(redirectPath, {replace: true});
         }
       } else {
-        alert("로그인 중 문제가 발생했습니다. 다시 시도해 주세요.");
-        navigate("/login");
+        window.alert("로그인 중 문제가 발생했습니다. 다시 시도해 주세요.");
+        navigate("/login", {replace: true});
       }
     };
-    handleKakaoLogin();
+    handleLogin();
   }, [navigate]);
   return <div>로그인 처리 중...</div>;
 };
