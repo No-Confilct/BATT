@@ -28,7 +28,6 @@ public class CoinService {
 
   @Transactional
   public void updateCoinTransaction(Member member, int amount, TransactionType transactionType) {
-    member.updateCoinBalance(amount);
     coinRepository.save(Coin.of(member, amount, transactionType, transactionType.getDescription()));
   }
 }

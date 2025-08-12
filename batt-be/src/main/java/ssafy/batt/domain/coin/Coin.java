@@ -54,7 +54,7 @@ public class Coin extends BaseEntity {
       amount = -amount;
     }
     member.updateCoinBalance(amount);
-    return new Coin(member, amount, member.getCoinBalance() + amount, transactionType, description);
+    return new Coin(member, amount, member.getCoinBalance(), transactionType, description);
   }
 
   public static int calculateTransferRewardPoint(int highestBidPoint) {
