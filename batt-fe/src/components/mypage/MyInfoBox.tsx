@@ -9,6 +9,7 @@ import type { User } from "../../types/User";
 import { fetchUserInfo, withdrawMember } from "../../lib/api/members";
 import Modal from "../common/Modal";
 import { useAuthStore } from "../../stores/authStore";
+import Swal from "sweetalert2";
 
 const MyInfoBox: React.FC = () => {
   const { memberId, clearAccessToken } = useAuthStore();
@@ -48,7 +49,10 @@ const MyInfoBox: React.FC = () => {
     },
     onError: (error) => {
       console.error("회원 탈퇴 실패:", error);
-      alert("탈퇴 요청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "탈퇴 요청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 

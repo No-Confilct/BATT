@@ -5,6 +5,7 @@ import styles from "../../styles/MyBookingBox.module.css";
 import type { BookingListPage } from "../../types/BookingListPage";
 import { fetchBookings } from "../../lib/api/bookings";
 import { useAuthStore } from "../../stores/authStore";
+import Swal from "sweetalert2";
 
 const MyBookingBox: React.FC = () => {
   const [page, setPage] = useState(0);
@@ -56,7 +57,10 @@ const MyBookingBox: React.FC = () => {
           : null;
 
     if (!validBookingId) {
-      alert("예매 정보를 불러올 수 없습니다.");
+      Swal.fire({
+        icon: "error",
+        text: "예매 정보를 불러올 수 없습니다.",
+      });
       return;
     }
 
@@ -124,7 +128,7 @@ const MyBookingBox: React.FC = () => {
               <td>{booking.performanceDate}</td>
               <td>{booking.seatCount}매</td>
               <td>
-                <span className={booking.status === "USER_CANCELLED" ? styles.cancelled : ""}>
+                <span>
                   {(() => {
                     switch (booking.status) {
                       case "PENDING":

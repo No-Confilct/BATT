@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./Modal.module.css";
 import Modal from "./Modal";
+import Swal from "sweetalert2";
 
 interface TransferModalProps {
   isOpen: boolean;
@@ -102,7 +103,10 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const handleSubmit = () => {
     if (!selectedDate || !selectedTime) {
-      alert("양도 마감 날짜와 시간을 모두 선택해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "양도 마감 날짜와 시간을 모두 선택해주세요.",
+      });
       return;
     }
 

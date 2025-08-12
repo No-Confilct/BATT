@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import styles from "@styles/TransferModal.module.css";
 import type { Transfer } from "../../types/Transfer";
 import { createBid } from "../../lib/api/transfers";
+import Swal from "sweetalert2";
 
 interface TransferModalProps {
   isOpen: boolean;
@@ -61,11 +62,17 @@ const TransferModal: React.FC<TransferModalProps> = ({
   const handleNextStep = () => {
     const transferValue = parseInt(transferAmount, 10);
     if (isNaN(transferValue) || transferValue <= transfer.currentHighestBid) {
-      alert("현재 최고 BATT보다 높은 금액을 입력해야 합니다.");
+      Swal.fire({
+        icon: "error",
+        text: "현재 최고 BATT보다 높은 금액을 입력해야 합니다.",
+      });
       return;
     }
     if (transferValue > userCoins) {
-      alert("사용 가능 BATT가 부족합니다.");
+      Swal.fire({
+        icon: "error",
+        text: "사용 가능 BATT가 부족합니다.",
+      });
       return;
     }
     setStep(2);
@@ -80,20 +87,33 @@ const TransferModal: React.FC<TransferModalProps> = ({
         coin: parseInt(transferAmount, 10),
       });
 
-      alert("입찰이 성공적으로 등록되었습니다!");
+      Swal.fire({
+        icon: "success",
+        text: "입찰이 성공적으로 등록되었습니다!",
+      });
       onClose();
     } catch (error: any) {
       console.error("입찰 등록 실패:", error);
       if (error.response?.status === 400) {
-        alert(
-          "입찰 금액이 유효하지 않습니다. 현재 BATT보다 높은 금액을 입력해주세요.",
-        );
+        Swal.fire({
+          icon: "error",
+          text: "입찰 금액이 유효하지 않습니다. 현재 BATT보다 높은 금액을 입력해주세요.",
+        });
       } else if (error.response?.status === 401) {
-        alert("로그인이 필요합니다.");
+        Swal.fire({
+          icon: "error",
+          text: "로그인이 필요합니다.",
+        });
       } else if (error.response?.status === 403) {
-        alert("입찰 권한이 없습니다.");
+        Swal.fire({
+          icon: "error",
+          text: "입찰 권한이 없습니다.",
+        });
       } else {
-        alert("입찰 등록 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+        Swal.fire({
+          icon: "error",
+          text: "입찰 등록 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+        });
       }
     } finally {
       setIsSubmitting(false);

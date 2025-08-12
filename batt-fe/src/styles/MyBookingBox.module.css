@@ -41,11 +41,6 @@
   cursor: pointer;
 }
 
-.cancelled {
-  color: #fa5252;
-  font-weight: 500;
-}
-
 .pagination {
   display: flex;
   justify-content: center;
