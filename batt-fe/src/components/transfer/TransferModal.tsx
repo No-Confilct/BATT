@@ -61,11 +61,11 @@ const TransferModal: React.FC<TransferModalProps> = ({
   const handleNextStep = () => {
     const transferValue = parseInt(transferAmount, 10);
     if (isNaN(transferValue) || transferValue <= transfer.currentHighestBid) {
-      alert("현재 최고 코인보다 높은 금액을 입력해야 합니다.");
+      alert("현재 최고 BATT보다 높은 금액을 입력해야 합니다.");
       return;
     }
     if (transferValue > userCoins) {
-      alert("사용 가능 코인이 부족합니다.");
+      alert("사용 가능 BATT가 부족합니다.");
       return;
     }
     setStep(2);
@@ -86,7 +86,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
       console.error("입찰 등록 실패:", error);
       if (error.response?.status === 400) {
         alert(
-          "입찰 금액이 유효하지 않습니다. 현재 최고가보다 높은 금액을 입력해주세요.",
+          "입찰 금액이 유효하지 않습니다. 현재 BATT보다 높은 금액을 입력해주세요.",
         );
       } else if (error.response?.status === 401) {
         alert("로그인이 필요합니다.");
@@ -123,27 +123,27 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 {seatLabel} - {transfer.price.toLocaleString()}원
               </div>
 
-              <div className={styles.infoLabel}>현재 최고 코인</div>
+              <div className={styles.infoLabel}>현재 최고 BATT</div>
               <div className={styles.infoValueHighlight}>
-                {transfer.currentHighestBid.toLocaleString()} coin
+                {transfer.currentHighestBid.toLocaleString()} BATT
               </div>
 
-              <div className={styles.infoLabel}>사용 가능 코인</div>
+              <div className={styles.infoLabel}>사용 가능 BATT</div>
               <div className={styles.infoValue}>
-                {userCoins.toLocaleString()} coin
+                {userCoins.toLocaleString()} BATT
               </div>
 
-              <div className={styles.infoLabel}>코인 사용</div>
+              <div className={styles.infoLabel}>BATT 사용</div>
               <div className={styles.inputWrapper}>
                 <input
                   type="text"
                   className={styles.coinInput}
                   value={transferAmount}
                   onChange={handleTransferAmountChange}
-                  placeholder="coin"
+                  placeholder="BATT"
                 />
                 <span className={styles.inputHint}>
-                  *현재 최고 코인 초과 금액만 가능합니다.
+                  *현재 최고 BATT 초과 금액만 가능합니다.
                 </span>
               </div>
             </div>

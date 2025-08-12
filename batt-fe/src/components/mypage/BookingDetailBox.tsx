@@ -219,14 +219,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case "CANCELLED":
-        return "취소";
+      case "PENDING":
+        return "결제 대기 중";
       case "CONFIRMED":
         return "예매 완료";
+      case "TRANSFER_PENDING":
+        return "양도 진행 중";
+      case "USER_CANCELLED":
+        return "취소";
+      case "TRANSFER_FAILED_AUTO_CANCELLED":
+        return "양도 실패";
       case "TRANSFERRED":
-        return "양도";
-      case "TRANSFER_SUCCESS":
-        return "양도 성공";
+        return "양도 완료";
       default:
         return status;
     }
@@ -331,7 +335,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             </button>
           </>
         )}
-        {booking.status === "TRANSFER_SUCCESS" && (
+        {booking.status === "PENDING" && (
           <button
             className={styles.primaryButton}
             onClick={() => {
@@ -349,6 +353,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <textarea
               className={styles.reviewTextarea}
               value={reviewContent}
+              maxLength={150}
               onChange={(e) => setReviewContent(e.target.value)}
               placeholder={
                 reviewData?.reviewInfo.hasReviewed

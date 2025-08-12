@@ -32,7 +32,7 @@ const MypageSidebar = () => {
         </ul>
       </nav>
       <div className={styles.exit}>
-        <Link to="/">나가기</Link>
+        <Link to="/">메인으로</Link>
       </div>
     </aside>
   );

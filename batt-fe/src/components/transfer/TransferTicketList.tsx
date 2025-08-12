@@ -13,9 +13,9 @@ const TransferItem: React.FC<{
   transfer: Transfer;
   onTransferClick: (transfer: Transfer) => void;
 }> = ({ transfer, onTransferClick }) => {
-  const isClosed = transfer.status === "ENDED";
-
   const [remainingLabel, setRemainingLabel] = useState<string>("");
+  const isClosed = transfer.status === "ENDED";
+  const isEnded = remainingLabel === "마감됨";
 
   useEffect(() => {
     if (isClosed || transfer.transferEndDateTime == null) {
@@ -101,11 +101,11 @@ const TransferItem: React.FC<{
       <div className={styles.rightSection}>
         <span className={styles.participants}>
           {isClosed ? "최종" : "현재"}:{" "}
-          {transfer.currentHighestBid.toLocaleString()} 코인
+          {transfer.currentHighestBid.toLocaleString()} BATT
         </span>
         <button
           className={styles.actionButton}
-          disabled={isClosed}
+          disabled={isClosed || isEnded}
           onClick={() => onTransferClick(transfer)}
         >
           참여하기 &gt;
