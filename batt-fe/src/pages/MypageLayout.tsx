@@ -11,6 +11,7 @@ import MyInfoBox from "../components/mypage/MyInfoBox";
 import MyBookingBox from "../components/mypage/MyBookingBox";
 import MyReviewBox from "../components/mypage/MyReviewBox";
 import MyCoinBox from "../components/mypage/MyCoinBox";
+import NotFoundPage from "./NotFoundPage";
 
 const MyInfoPage = () => (
   <div className={styles.container}>
@@ -61,6 +62,7 @@ const MypageLayout = () => {
           <Route path="bookings/:bookingId" element={<BookingDetailPage />} />
           <Route path="reviews" element={<MyReviewPage />} />
           <Route path="coin" element={<CoinPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <Outlet />
       </main>

@@ -104,12 +104,12 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onSuccess: (data) => {
       alert("리뷰가 작성되었습니다.");
-      
+
       // 코인 정보 업데이트
       if (data && data.remainCoin !== undefined) {
         useAuthStore.getState().setCoin(data.remainCoin);
       }
-      
+
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
         queryKey: ["reviewInfo", memberId, bookingId],
@@ -131,7 +131,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onSuccess: () => {
       alert("리뷰가 수정되었습니다.");
-      
+
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
         queryKey: ["reviewInfo", memberId, bookingId],

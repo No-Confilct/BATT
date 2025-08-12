@@ -18,6 +18,22 @@ const toDateKey = (date: Date): string => {
   return `${year}-${month}-${day}`;
 };
 
+const getBookingCutoff = (performanceDate: Date): Date => {
+  return new Date(
+    performanceDate.getFullYear(),
+    performanceDate.getMonth(),
+    performanceDate.getDate() - 1,
+    17,
+    0,
+    0,
+    0,
+  );
+};
+
+const isDateSelectableByCutoff = (performanceDate: Date, now: Date): boolean => {
+  return now < getBookingCutoff(performanceDate);
+};
+
 interface BookingCalendarProps {
   scheduleData: PerformanceScheduleResponse;
   performanceId: number;
@@ -68,11 +84,10 @@ const BookingCalendar = ({
       ),
     );
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const now = new Date();
     for (const schedule of scheduleData.performanceSchedule) {
       const date = toLocalDate(schedule.performanceDate);
-      if (date >= today) {
+      if (isDateSelectableByCutoff(date, now)) {
         setSelectedDate(date);
         break;
       }
@@ -128,8 +143,7 @@ const BookingCalendar = ({
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const startOffset = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1;
     const dates = [];
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const now = new Date();
 
     for (let i = 0; i < startOffset; i++) {
       dates.push(<div key={`empty-${i}`} className={styles.dateCell}></div>);
@@ -139,14 +153,13 @@ const BookingCalendar = ({
       const date = new Date(year, month, i);
       const dateKey = toDateKey(date);
       const hasPerformance = performanceScheduleMap.has(dateKey);
-      const isPast = date < today;
-      const isSelectable = hasPerformance && !isPast;
+      const isSelectable = hasPerformance && isDateSelectableByCutoff(date, now);
       const isSelected = selectedDate?.getTime() === date.getTime();
 
       const cellClasses = [
         styles.dateCell,
         isSelectable ? styles.selectable : "",
-        isPast || !hasPerformance ? styles.disabled : "",
+        !isSelectable ? styles.disabled : "",
         isSelected ? styles.selected : "",
       ].join(" ");
 
@@ -238,6 +251,17 @@ const BookingCalendar = ({
                   sessionStorage.setItem(
                     "scheduleId",
                     String(selectedSession.performanceScheduleId),
+                  );
+                  const localYmd = new Date(
+                    selectedDate.getTime() -
+                      selectedDate.getTimezoneOffset() * 60000,
+                  )
+                    .toISOString()
+                    .slice(0, 10);
+                  sessionStorage.setItem("performanceDate", localYmd);
+                  sessionStorage.setItem(
+                    "performanceTime",
+                    String(selectedSession.performanceTime),
                   );
                   navigate("/booking");
                 } else {
