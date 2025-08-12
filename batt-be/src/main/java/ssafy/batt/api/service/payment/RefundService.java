@@ -8,7 +8,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ssafy.batt.common.exception.PaymentException;
+import ssafy.batt.common.exception.payment.PaymentException;
+import ssafy.batt.common.exception.payment.PaymentErrorCode;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.payment.Payment;
 import ssafy.batt.domain.refund.Refund;
@@ -26,7 +27,7 @@ public class RefundService {
     double feeRate = calculateCancelFeeRate(payment.getBooking());
 
     if (!cancelAmount.equals(payment.getAmount())) {
-      throw new PaymentException("취소 금액은 결제 금액과 정확히 일치해야 합니다. 결제 금액: " + payment.getAmount() + "원");
+      throw new PaymentException(PaymentErrorCode.CANCEL_AMOUNT_MISMATCH);
     }
 
     int feeAmount = (int) (cancelAmount * feeRate);
@@ -52,7 +53,7 @@ public class RefundService {
     long remainDays = calculateDaysBetween(today, performanceDate);
 
     if (remainDays == 0) {
-      throw new PaymentException("당일 예매 취소는 불가능합니다.");
+      throw new PaymentException(PaymentErrorCode.SAME_DAY_CANCEL_NOT_ALLOWED);
     }
 
     if (remainDays <= 3) {

@@ -23,7 +23,8 @@ import ssafy.batt.domain.payment.Payment;
 import ssafy.batt.domain.payment.PaymentRepository;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import ssafy.batt.domain.schedule.PerformanceScheduleRepository;
-import ssafy.batt.common.exception.PaymentException;
+import ssafy.batt.common.exception.payment.PaymentException;
+import ssafy.batt.common.exception.payment.PaymentErrorCode;
 import ssafy.batt.domain.payment.Status;
 
 @Slf4j
@@ -68,16 +69,16 @@ public class PaymentService {
     );
     
     if (!paymentConfirmed) {
-      throw new RuntimeException("결제 확인에 실패했습니다.");
+      throw new PaymentException(PaymentErrorCode.PAYMENT_CONFIRMATION_FAILED);
     }
 
     seatReservationService.validateSeatAvailability(request.seatIds());
 
     Member member = memberRepository.findById(request.userId())
-        .orElseThrow(() -> new RuntimeException("회원을 찾을 수 없습니다."));
+        .orElseThrow(() -> new PaymentException(PaymentErrorCode.MEMBER_NOT_FOUND));
     
     PerformanceSchedule performanceSchedule = performanceScheduleRepository.findById(request.performanceScheduleId())
-        .orElseThrow(() -> new RuntimeException("공연 일정을 찾을 수 없습니다."));
+        .orElseThrow(() -> new PaymentException(PaymentErrorCode.PERFORMANCE_SCHEDULE_NOT_FOUND));
 
     Booking booking = createBooking(request, member, performanceSchedule);
     bookingRepository.save(booking);
@@ -131,13 +132,13 @@ public class PaymentService {
   public PaymentCancelResponse cancelPayment(PaymentCancelRequest request) {
 
     Booking booking = bookingRepository.findById(request.getBookingId())
-        .orElseThrow(() -> new PaymentException("예매 정보를 찾을 수 없습니다."));
+        .orElseThrow(() -> new PaymentException(PaymentErrorCode.BOOKING_NOT_FOUND));
 
     Payment payment = paymentRepository.findByBooking(booking)
-        .orElseThrow(() -> new PaymentException("결제 정보를 찾을 수 없습니다."));
+        .orElseThrow(() -> new PaymentException(PaymentErrorCode.PAYMENT_NOT_FOUND));
 
     if (payment.isCancelled()) {
-      throw new PaymentException("이미 취소된 결제입니다.");
+      throw new PaymentException(PaymentErrorCode.PAYMENT_ALREADY_CANCELLED);
     }
 
     int cancellationFee = refundService.processRefund(payment, request.getCancelAmount(), request.getCancelReason());
