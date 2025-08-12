@@ -82,6 +82,12 @@ cookie:
   domain: ${COOKIE.DOMAIN.DOCKER}
   secure-mode: ${COOKIE.SECURE-MODE.DOCKER}
 
+performance:
+  scheduler:
+    status-update-interval: ${PERFORMANCE.SCHEDULER.STATUS-UPDATE-INTERVAL:60000}
+    end-update-interval: ${PERFORMANCE.SCHEDULER.END-UPDATE-INTERVAL:60000}
+    batch-size: ${PERFORMANCE.SCHEDULER.BATCH-SIZE:100}
+
 # 헬스체크용 actuator
 management:
   endpoints:
