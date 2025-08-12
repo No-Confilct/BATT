@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.seat.response.SeatHoldResponse;
+import ssafy.batt.api.controller.seat.response.SeatReleaseResponse;
 import ssafy.batt.api.controller.seat.response.SeatResponse;
 import ssafy.batt.common.exception.SeatHoldException;
 import ssafy.batt.domain.seat.Seat;
@@ -86,6 +87,23 @@ public class SeatService {
     Instant holdExpiresAt = Instant.now().plus(seatRedisService.getHoldDuration());
     
     return new SeatHoldResponse(performanceScheduleId, heldSeatIds, failedSeatIds, holdExpiresAt);
+  }
+
+  @Transactional
+  public SeatReleaseResponse releaseSeatHolds(List<Long> seatIds, Long userId) {
+    List<Long> releasedSeatIds = new ArrayList<>();
+    List<Long> failedSeatIds = new ArrayList<>();
+    
+    for (Long seatId : seatIds) {
+      if (seatRedisService.isHeldBySameUser(seatId, userId)) {
+        seatRedisService.releaseSeat(seatId);
+        releasedSeatIds.add(seatId);
+      } else {
+        failedSeatIds.add(seatId);
+      }
+    }
+    
+    return new SeatReleaseResponse(releasedSeatIds, failedSeatIds);
   }
 
 }
