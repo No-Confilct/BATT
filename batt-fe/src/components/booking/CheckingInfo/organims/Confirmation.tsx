@@ -1,4 +1,4 @@
-import { Grid } from "@mui/material";
+import { Grid } from "@mui/joy";
 import type { BookingInfo } from "../../../../types/BookingInfo";
 import TicketInfo from "../molecules/TicketInfo";
 import BookinguserForm from "./BookingUserForm";
@@ -33,7 +33,8 @@ export default function Confirmation({
   return (
     <Grid container spacing={1}>
       <Grid
-        size={8}
+        xs={12}
+        md={8}
         sx={{
           paddingLeft: "30px",
         }}
@@ -54,10 +55,12 @@ export default function Confirmation({
         />
       </Grid>
       <Grid
-        size={4}
+        xs={12}
+        md={4}
         sx={{
           borderLeft: "1px solid #ccc",
           padding: "20px",
+          height: "500px"
         }}
       >
         <TicketInfo

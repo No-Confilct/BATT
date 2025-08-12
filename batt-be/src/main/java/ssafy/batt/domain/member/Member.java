@@ -61,8 +61,6 @@ public class Member extends BaseEntity {
 
   private Integer coinBalance = 0;
 
-  private Integer availableCoin = 0;
-
   private Boolean isActive = true;
 
   private Instant deletedAt;

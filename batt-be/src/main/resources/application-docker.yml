@@ -16,7 +16,7 @@ spring:
   
   jpa:
     hibernate:
-      ddl-auto: update  # Docker에서는 update 사용
+      ddl-auto: none
     show-sql: false
     database: postgresql
     properties:
@@ -47,7 +47,7 @@ spring:
             client-name: Kakao
             client-authentication-method: client_secret_post
             client-id: ${OAUTH2.KAKAO.CLIENT-ID}
-            client-secret: ${OAUTH2.KAKAO.CLIENT-SECRET-KEY}
+            client-secret: ${OAUTH2.KAKAO.CLIENT-SECRET}
             scope:
               - openid
               - name
@@ -62,7 +62,7 @@ spring:
             client-name: Naver
             client-authentication-method: client_secret_post
             client-id: ${OAUTH2.NAVER.CLIENT-ID}
-            client-secret: ${OAUTH2.NAVER.CLIENT-SECRET-KEY}
+            client-secret: ${OAUTH2.NAVER.CLIENT-SECRET}
             scope:
               - name
               - gender
@@ -75,8 +75,12 @@ jwt:
   secret: ${JWT.SECRET}
 
 host:
-  backend: ${HOST.DOCKER.BACKEND_HOST}
-  frontend: ${HOST.DOCKER.FRONTEND_HOST}
+  allowed-origins: ${HOST.ALLOWED-ORIGINS}
+  frontend: ${HOST.FRONTEND}
+
+cookie:
+  domain: ${COOKIE.DOMAIN.DOCKER}
+  secure-mode: ${COOKIE.SECURE-MODE.DOCKER}
 
 # 헬스체크용 actuator
 management:

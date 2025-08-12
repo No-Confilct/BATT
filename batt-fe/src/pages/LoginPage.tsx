@@ -1,10 +1,12 @@
 import { Box, Button, Typography, Link } from "@mui/joy";
 
+const baseURL = import.meta.env.VITE_API_URL;
+
 const LoginPage = () => {
   const handleKakaoLogin = async () => {
     console.log("카카오로그인 요청");
     try {
-      window.location.href = "http://localhost:8080/oauth2/authorization/kakao";
+      window.location.replace(`${baseURL}/oauth2/authorization/kakao`);
     } catch (error) {
       console.log("로그인 요청 실패:", error);
     }
@@ -13,7 +15,7 @@ const LoginPage = () => {
   const handleNaverLogin = async () => {
     console.log("네이버로그인 요청");
     try {
-      window.location.href = "http://localhost:8080/oauth2/authorization/naver";
+      window.location.replace(`${baseURL}/oauth2/authorization/naver`);
     } catch (error) {
       console.log("로그인 요청 실패:", error);
     }
@@ -76,7 +78,7 @@ const LoginPage = () => {
             }}
           >
             <img
-              src="/src/assets/images/logo_kakao_20.svg"
+              src="/images/logo_kakao_20.svg"
               style={{ position: "absolute", left: 0 }}
             />
             카카오로 시작하기
@@ -99,7 +101,7 @@ const LoginPage = () => {
             }}
           >
             <img
-              src="/src/assets/images/logo_naver_20.svg"
+              src="/images/logo_naver_20.svg"
               style={{ position: "absolute", left: 0 }}
             />
             네이버로 시작하기

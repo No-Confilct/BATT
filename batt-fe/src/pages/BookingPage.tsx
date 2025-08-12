@@ -162,7 +162,11 @@ export default function BookingPage() {
     return <div>로딩 중.....</div>;
   }
   return (
-    <div>
+    <div
+      style={{
+        height: "100vh"
+      }}
+    >
       <Header title={info.performance} venue={info.theater} posterUrl={posterUrl} />
       <div>
         {step === "seat" && (

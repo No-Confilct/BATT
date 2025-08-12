@@ -2,7 +2,7 @@ import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080",
+  baseURL: import.meta.env.VITE_API_URL,
   withCredentials: true,
   timeout: 10000,
   headers: {
@@ -29,7 +29,7 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        const response = await apiClient.post("api/v1/reissue");
+        const response = await apiClient.post("/api/v1/token/reissue");
         const newAccessToken = response.headers["authorization"];
         if (newAccessToken) {
           useAuthStore.getState().setAccessToken(newAccessToken);

@@ -5,11 +5,18 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Optional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Component;
 
 @Component
 public class CookieUtil {
+
+  @Value("${cookie.domain}")
+  private String COOKIE_DOMAIN;
+
+  @Value("${cookie.secure-mode}")
+  private boolean SECURE_MODE;
 
   public Optional<Cookie> getCookie(HttpServletRequest request, String cookieName) {
     Cookie[] cookies = request.getCookies();
@@ -26,9 +33,9 @@ public class CookieUtil {
   public void addCookie(HttpServletResponse response, String cookieName, String cookieValue, int maxAge) {
     ResponseCookie cookie = ResponseCookie.from(cookieName, cookieValue)
         .path("/")
-        .domain("localhost")
+        .domain(COOKIE_DOMAIN)
+        .secure(SECURE_MODE)
         .sameSite("Lax")
-        .secure(true)
         .httpOnly(false)
         .maxAge(maxAge)
         .build();

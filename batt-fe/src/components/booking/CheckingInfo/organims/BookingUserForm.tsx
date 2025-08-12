@@ -15,7 +15,10 @@ export default function BookinguserForm({ userInfo, setUserInfo }: Props) {
         overflowY: "auto",
       }}
     >
-      <div>
+      <div
+        style={{
+          overflowY: "auto"
+        }}>
         <BookingInfoForm userInfo={userInfo} setUserInfo={setUserInfo} />
         <TsAndCs setUserInfo={setUserInfo} />
       </div>
