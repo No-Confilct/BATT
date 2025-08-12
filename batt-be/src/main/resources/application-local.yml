@@ -20,7 +20,7 @@ spring:
   # Local JPA config
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:

@@ -26,7 +26,6 @@ import ssafy.batt.common.jwt.AccountContext;
 public class CustomOidcUserService extends OidcUserService {
 
   private final RestClient restClient;
-  private final KakaoApiService kakaoApiService;
 
   @Override
   public OidcUser loadUser(OidcUserRequest userRequest) throws OAuth2AuthenticationException {
@@ -40,19 +39,14 @@ public class CustomOidcUserService extends OidcUserService {
   private KakaoUserInfo getKakaoUserInfo(OidcUserRequest userRequest) {
 
     String accessToken = userRequest.getAccessToken().getTokenValue();
-    return kakaoApiService.getKakaoUserInfoFromAccessToken(accessToken);
-  }
+    KakaoUserCreateServiceRequest request = restClient.get()
+        .uri(KAKAO_USER_INFO_URL)
+        .header(TOKEN_HEADER, BEARER_PREFIX + accessToken)
+        .retrieve()
+        .body(KakaoUserCreateServiceRequest.class);
 
-//  private KakaoUserInfo getKakaoUserInfoFromAccessToken(String accessToken) {
-//
-//    KakaoUserCreateServiceRequest request = restClient.get()
-//        .uri(KAKAO_USER_INFO_URL)
-//        .header(TOKEN_HEADER, BEARER_PREFIX + accessToken)
-//        .retrieve()
-//        .body(KakaoUserCreateServiceRequest.class);
-//
-//    return Optional.ofNullable(request)
-//        .map(KakaoUserCreateServiceRequest::toKakaoUserInfo)
-//        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
-//  }
+    return Optional.ofNullable(request)
+        .map(KakaoUserCreateServiceRequest::toKakaoUserInfo)
+        .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
+  }
 }

@@ -25,7 +25,6 @@ import ssafy.batt.common.jwt.AccountContext;
 public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
   private final RestClient restClient;
-  private final NaverApiService naverApiService;
 
   @Override
   public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
@@ -38,16 +37,15 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
   private NaverUserInfo getNaverUserInfo(OAuth2UserRequest userRequest) {
     String accessToken = userRequest.getAccessToken().getTokenValue();
-    return naverApiService.getNaverUserInfoFromAccessToken(accessToken);
 
-//    NaverUserCreateServiceRequest request = restClient.get()
-//        .uri(NAVER_USER_INFO_URL)
-//        .header(TOKEN_HEADER, BEARER_PREFIX + accessToken)
-//        .retrieve()
-//        .body(NaverUserCreateServiceRequest.class);
-//
-//    return Optional.ofNullable(request)
-//        .map(NaverUserCreateServiceRequest::toNaverUserInfo)
-//        .orElseThrow(() -> new OAuth2AuthenticationException("존재하지 않는 네이버 사용자입니다."));
+    NaverUserCreateServiceRequest request = restClient.get()
+        .uri(NAVER_USER_INFO_URL)
+        .header(TOKEN_HEADER, BEARER_PREFIX + accessToken)
+        .retrieve()
+        .body(NaverUserCreateServiceRequest.class);
+
+    return Optional.ofNullable(request)
+        .map(NaverUserCreateServiceRequest::toNaverUserInfo)
+        .orElseThrow(() -> new OAuth2AuthenticationException("존재하지 않는 네이버 사용자입니다."));
   }
 }
