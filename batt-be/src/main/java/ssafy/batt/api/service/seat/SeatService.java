@@ -67,7 +67,7 @@ public class SeatService {
   }
 
   @Transactional
-  public SeatHoldResponse holdSeats(List<Long> seatIds, Long userId) {
+  public SeatHoldResponse holdSeats(List<Long> seatIds, Long performanceScheduleId, Long userId) {
     List<Long> heldSeatIds = new ArrayList<>();
     List<Long> failedSeatIds = new ArrayList<>();
     
@@ -85,7 +85,7 @@ public class SeatService {
     
     Instant holdExpiresAt = Instant.now().plus(seatRedisService.getHoldDuration());
     
-    return new SeatHoldResponse(heldSeatIds, failedSeatIds, holdExpiresAt);
+    return new SeatHoldResponse(performanceScheduleId, heldSeatIds, failedSeatIds, holdExpiresAt);
   }
 
 }

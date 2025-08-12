@@ -37,7 +37,7 @@ public class SeatController {
       @PathVariable Long memberId,
       @RequestBody SeatHoldRequest request) {
     
-    SeatHoldResponse response = seatService.holdSeats(request.getSeatIds(), memberId);
+    SeatHoldResponse response = seatService.holdSeats(request.getSeatIds(), performanceScheduleId, memberId);
     return ResponseEntity.ok().body(response);
   }
 
