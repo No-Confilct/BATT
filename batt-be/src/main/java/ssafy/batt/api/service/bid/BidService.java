@@ -57,7 +57,7 @@ public class BidService {
         );
 
     bidRepository.save(Bid.of(transfer, bidder, request.coin()));
-    coinService.updateCoinTransaction(bidder, -request.coin(), BID_SUCCESS);
+    coinService.updateCoinTransaction(bidder, request.coin(), BID_SUCCESS);
     transfer.updateHighestBid(request.coin());
 
     Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
