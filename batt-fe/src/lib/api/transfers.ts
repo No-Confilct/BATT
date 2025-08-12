@@ -92,7 +92,7 @@ export interface BidRequest {
 }
 
 export type BidResponse = Partial<Transfer> & {
-    remainCoin: number;
+  remainCoin: number;
 };
 
 export async function createBid(

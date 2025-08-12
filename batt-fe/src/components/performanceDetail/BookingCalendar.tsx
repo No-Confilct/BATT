@@ -30,7 +30,10 @@ const getBookingCutoff = (performanceDate: Date): Date => {
   );
 };
 
-const isDateSelectableByCutoff = (performanceDate: Date, now: Date): boolean => {
+const isDateSelectableByCutoff = (
+  performanceDate: Date,
+  now: Date,
+): boolean => {
   return now < getBookingCutoff(performanceDate);
 };
 
@@ -153,7 +156,8 @@ const BookingCalendar = ({
       const date = new Date(year, month, i);
       const dateKey = toDateKey(date);
       const hasPerformance = performanceScheduleMap.has(dateKey);
-      const isSelectable = hasPerformance && isDateSelectableByCutoff(date, now);
+      const isSelectable =
+        hasPerformance && isDateSelectableByCutoff(date, now);
       const isSelected = selectedDate?.getTime() === date.getTime();
 
       const cellClasses = [

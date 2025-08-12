@@ -52,7 +52,9 @@ const SalesInfo = () => {
 
     // 동일 스크립트가 중복 로드되지 않도록 기존 것을 먼저 확인
     const EXISTING_ID = "naver-maps-script";
-    const existing = document.getElementById(EXISTING_ID) as HTMLScriptElement | null;
+    const existing = document.getElementById(
+      EXISTING_ID,
+    ) as HTMLScriptElement | null;
 
     if (existing) {
       // 이미 추가됐으면 onload만 연결 후 종료
