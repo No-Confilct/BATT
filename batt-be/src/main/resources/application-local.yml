@@ -85,3 +85,7 @@ logging:
   level:
     root: INFO
     org.hibernate.SQL: INFO
+
+cookie:
+  domain: ${COOKIE.DOMAIN.LOCAL}
+  secure-mode: ${COOKIE.SECURE-MODE.LOCAL}
