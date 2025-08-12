@@ -53,6 +53,7 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
             performanceSchedule.performance.performanceStartDate,
             performanceSchedule.performance.performanceEndDate
         )
+        .where(getTransferStatusCaseExpression().eq(0))
         .orderBy(getOrderSpecifier(sortType))
         .offset(pageable.getOffset())
         .limit(pageable.getPageSize())
@@ -64,6 +65,7 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
         .innerJoin(transfer.booking, booking)
         .innerJoin(booking.performanceSchedule, performanceSchedule)
         .innerJoin(performanceSchedule.performance, performance)
+        .where(getTransferStatusCaseExpression().eq(0))
         .fetchOne();
 
     long total = countResult != null ? countResult : 0L;
@@ -80,7 +82,7 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
         .innerJoin(performanceSchedule.performance, performance)
         .where(performance.id.eq(performanceId))
         .orderBy(
-            sortByActiveStatusFirst().asc(),
+            getTransferStatusCaseExpression().asc(),
             transfer.transferEndDateTime.asc()
         )
         .offset(pageable.getOffset())
@@ -132,9 +134,10 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
     );
   }
 
-  private NumberExpression<Integer> sortByActiveStatusFirst() {
+  private NumberExpression<Integer> getTransferStatusCaseExpression() {
     return Expressions.cases()
-        .when(transfer.status.eq(ACTIVE)).then(0)
+        .when(transfer.status.eq(ACTIVE))
+        .then(0)
         .otherwise(1);
   }
 }
