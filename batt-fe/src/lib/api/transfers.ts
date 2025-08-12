@@ -92,9 +92,7 @@ export interface BidRequest {
 }
 
 export type BidResponse = Partial<Transfer> & {
-  remainCoinResponse: {
     remainCoin: number;
-  };
 };
 
 export async function createBid(
@@ -109,7 +107,7 @@ export async function createBid(
   console.log(response.data);
 
   const data: BidResponse = response.data;
-  const remainCoin = data.remainCoinResponse.remainCoin;
+  const remainCoin = data.remainCoin;
   console.log("data", data);
   console.log("remainCoin", remainCoin);
   useAuthStore.getState().setCoin(remainCoin);
