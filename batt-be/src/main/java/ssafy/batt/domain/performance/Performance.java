@@ -88,4 +88,12 @@ public class Performance extends BaseEntity {
     this.status = status;
     this.bookingOpenDate = bookingOpenDate;
   }
+
+  public void openBooking() {
+    this.status = Status.OPEN;
+  }
+  
+  public void endPerformance() {
+    this.status = Status.END;
+  }
 }

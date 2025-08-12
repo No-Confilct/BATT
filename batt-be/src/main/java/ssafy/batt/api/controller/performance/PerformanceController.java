@@ -24,7 +24,7 @@ public class PerformanceController {
             @RequestParam(defaultValue = "rating_desc") String sort,
             @RequestParam(defaultValue = "12") int limit,
             @RequestParam(defaultValue = "1") int page,
-            @RequestParam(required = false) Status status,
+            @RequestParam(required = false) String status,
             @RequestParam(required = false) String keyword
     ) {
         return performanceService.getPerformances(sort, limit, page, status, keyword);
