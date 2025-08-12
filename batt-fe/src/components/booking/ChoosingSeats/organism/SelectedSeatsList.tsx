@@ -16,9 +16,9 @@ export default function SelectedSeatsList({
   return (
     <div
       style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "20px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "20px",
       }}
     >
       <div
@@ -27,7 +27,7 @@ export default function SelectedSeatsList({
           flexGrow: 1,
           display: "flex",
           flexDirection: "column",
-          gap: "20px"
+          gap: "20px",
         }}
       >
         <h2>

@@ -19,7 +19,7 @@ export default function BookingPage() {
   const performanceId = Number(sessionStorage.getItem("performanceId"));
   const performanceDate = sessionStorage.getItem("performanceDate");
   const performanceTime = sessionStorage.getItem("performanceTime");
-  
+
   const bookingInfo: BookingInfo = {
     selectedSeats: [],
     date: "2023-10-01",
@@ -35,7 +35,7 @@ export default function BookingPage() {
   const [loading, setLoading] = useState(true);
   const [holdExpiredTime, setExpiredTime] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number>(600000);
-  const [posterUrl, setPoseterUrl] = useState<string>("")
+  const [posterUrl, setPoseterUrl] = useState<string>("");
   const { memberId } = useAuthStore();
   const {
     data: userInfo,
@@ -89,7 +89,7 @@ export default function BookingPage() {
           // date: performanceDate,
           // time: performanceTime
         }));
-        setPoseterUrl(performance.posterImageUrl)
+        setPoseterUrl(performance.posterImageUrl);
       } catch (err) {
         console.log(`공연 정보를 불러오는 데 실패했습니다: ${err}`);
       }
@@ -166,7 +166,11 @@ export default function BookingPage() {
         // overflow: "hidden"
       }}
     >
-      <Header title={info.performance} venue={info.theater} posterUrl={posterUrl} />
+      <Header
+        title={info.performance}
+        venue={info.theater}
+        posterUrl={posterUrl}
+      />
       <div
         style={{
           flex: 1,

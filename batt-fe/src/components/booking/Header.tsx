@@ -62,9 +62,12 @@ export default function Header({ title, venue, posterUrl }: Props) {
           zIndex: 3,
         }}
       >
-        <Typography level="h1"
+        <Typography
+          level="h1"
           sx={{ color: "white", fontSize: "24px", fontWeight: "bold" }}
-        >{title}</Typography>
+        >
+          {title}
+        </Typography>
         <div
           style={{
             display: "flex",
@@ -73,9 +76,7 @@ export default function Header({ title, venue, posterUrl }: Props) {
             gap: "10px",
           }}
         >
-          <Typography level="body-md"
-            sx={{ color: "white"}}
-          >
+          <Typography level="body-md" sx={{ color: "white" }}>
             2025.07.21 14:30 <br />
             {venue}
           </Typography>

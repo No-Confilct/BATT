@@ -32,10 +32,10 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const isBookingToday = () => {
     if (!bookingCreatedAt) return false;
-    
+
     const today = new Date();
     let bookingDate;
-    
+
     // bookingCreatedAt이 초 단위인지 밀리초 단위인지 확인
     if (bookingCreatedAt < 10000000000) {
       // 초 단위라면 밀리초로 변환
@@ -44,21 +44,27 @@ const TransferModal: React.FC<TransferModalProps> = ({
       // 이미 밀리초 단위
       bookingDate = new Date(bookingCreatedAt);
     }
-    
+
     // 날짜만 비교 (시간 제외)
-    const todayStr = today.getFullYear() + '-' + 
-                    String(today.getMonth() + 1).padStart(2, '0') + '-' + 
-                    String(today.getDate()).padStart(2, '0');
-    const bookingStr = bookingDate.getFullYear() + '-' + 
-                      String(bookingDate.getMonth() + 1).padStart(2, '0') + '-' + 
-                      String(bookingDate.getDate()).padStart(2, '0');
-    
+    const todayStr =
+      today.getFullYear() +
+      "-" +
+      String(today.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(today.getDate()).padStart(2, "0");
+    const bookingStr =
+      bookingDate.getFullYear() +
+      "-" +
+      String(bookingDate.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(bookingDate.getDate()).padStart(2, "0");
+
     return todayStr === bookingStr;
   };
 
   const getFeePercentage = () => {
     if (isBookingToday()) return 0; // 예매 당일은 무조건 0%
-    
+
     const daysUntil = getDaysUntilPerformance();
     if (daysUntil >= 8) return 0;
     if (daysUntil >= 6) return 10;
@@ -69,19 +75,18 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
   const getSelectedDateFeePercentage = () => {
     if (!selectedDate || !selectedTime) return null;
-    
+
     const selectedDateTime = new Date(`${selectedDate}T${selectedTime}`);
     const performance = new Date(performanceDate);
     const diffTime = performance.getTime() - selectedDateTime.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
+
     if (diffDays >= 8) return 0;
     if (diffDays >= 6) return 10;
     if (diffDays >= 4) return 20;
     if (diffDays >= 1) return 30;
     return -1;
   };
-
 
   const getMinDate = () => {
     const today = new Date();
@@ -136,9 +141,11 @@ const TransferModal: React.FC<TransferModalProps> = ({
           </div>
           <div className={styles.currentFee}>
             {feePercentage === -1 ? (
-              <span style={{ color: 'red' }}>현재 양도 불가 (공연 당일)</span>
+              <span style={{ color: "red" }}>현재 양도 불가 (공연 당일)</span>
             ) : isBookingToday() ? (
-              <span style={{ color: '#2196F3' }}>현재 수수료: <strong>0%</strong> (예매 당일 무료)</span>
+              <span style={{ color: "#2196F3" }}>
+                현재 수수료: <strong>0%</strong> (예매 당일 무료)
+              </span>
             ) : (
               <>
                 현재 수수료: <strong>{feePercentage}%</strong> (공연까지{" "}
@@ -150,18 +157,23 @@ const TransferModal: React.FC<TransferModalProps> = ({
             <div className={styles.selectedDateFee}>
               {(() => {
                 const selectedFee = getSelectedDateFeePercentage();
-                const selectedDateTime = new Date(`${selectedDate}T${selectedTime}`);
+                const selectedDateTime = new Date(
+                  `${selectedDate}T${selectedTime}`,
+                );
                 const performance = new Date(performanceDate);
-                const diffTime = performance.getTime() - selectedDateTime.getTime();
+                const diffTime =
+                  performance.getTime() - selectedDateTime.getTime();
                 const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                
+
                 return selectedFee === -1 ? (
-                  <span style={{ color: 'red' }}>
-                    ⚠️ 선택한 마감일({selectedDate} {selectedTime})은 양도 불가 시점입니다
+                  <span style={{ color: "red" }}>
+                    ⚠️ 선택한 마감일({selectedDate} {selectedTime})은 양도 불가
+                    시점입니다
                   </span>
                 ) : (
-                  <span style={{ color: '#2196F3', fontWeight: 'bold' }}>
-                    📅 선택한 마감일 기준 수수료: {selectedFee}% (공연까지 {diffDays}일)
+                  <span style={{ color: "#2196F3", fontWeight: "bold" }}>
+                    📅 선택한 마감일 기준 수수료: {selectedFee}% (공연까지{" "}
+                    {diffDays}일)
                   </span>
                 );
               })()}
@@ -223,7 +235,13 @@ const TransferModal: React.FC<TransferModalProps> = ({
           <button
             onClick={handleSubmit}
             className={styles.confirmButton}
-            disabled={isLoading || feePercentage === -1 || (!!selectedDate && !!selectedTime && getSelectedDateFeePercentage() === -1)}
+            disabled={
+              isLoading ||
+              feePercentage === -1 ||
+              (!!selectedDate &&
+                !!selectedTime &&
+                getSelectedDateFeePercentage() === -1)
+            }
           >
             {isLoading ? "처리 중..." : "양도 신청"}
           </button>
