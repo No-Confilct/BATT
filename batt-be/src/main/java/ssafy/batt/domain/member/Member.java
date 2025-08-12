@@ -110,7 +110,7 @@ public class Member extends BaseEntity {
   }
 
   public void updateCoinBalance(int amount) {
-    if (amount < 0) {
+    if (this.coinBalance + amount < 0) {
       throw new CoinException(COIN_INSUFFICIENT);
     }
     this.coinBalance += amount;
