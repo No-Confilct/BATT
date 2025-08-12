@@ -1,8 +1,10 @@
+import type { BookingInfo } from "../../../../types/BookingInfo";
 import type { User } from "../../../../types/User";
 import BookingInfoForm from "../molecules/BookingInfoForm";
 import TsAndCs from "../molecules/TsAndCs";
 interface Props {
   userInfo: User;
+  bookingInfo: BookingInfo;
   agreed: boolean;
   setUserInfo: (field: string, value: string | boolean) => void;
 }
@@ -10,8 +12,6 @@ export default function BookinguserForm({ userInfo, setUserInfo }: Props) {
   return (
     <div
       style={{
-        margin: "20px",
-        padding: "20px",
         overflowY: "auto",
       }}
     >

@@ -1,3 +1,4 @@
+import { Typography } from "@mui/joy";
 import { Box } from "@mui/material";
 
 interface Props {
@@ -14,6 +15,7 @@ export default function Header({ title, venue, posterUrl }: Props) {
         width: "100%",
         height: "100px",
         margin: 0,
+        overflow: "hidden",
       }}
     >
       <Box
@@ -53,14 +55,16 @@ export default function Header({ title, venue, posterUrl }: Props) {
           alignItems: "flex-end",
           bottom: 0,
           left: 0,
-          padding: "0 30px",
+          padding: "20px",
           width: "100%",
           color: "white",
           textAlign: "center",
           zIndex: 3,
         }}
       >
-        <h1>{title}</h1>
+        <Typography level="h1"
+          sx={{ color: "white", fontSize: "24px", fontWeight: "bold" }}
+        >{title}</Typography>
         <div
           style={{
             display: "flex",
@@ -69,10 +73,12 @@ export default function Header({ title, venue, posterUrl }: Props) {
             gap: "10px",
           }}
         >
-          <p>
+          <Typography level="body-md"
+            sx={{ color: "white"}}
+          >
             2025.07.21 14:30 <br />
             {venue}
-          </p>
+          </Typography>
           {/* <Button
             color="warning"
             disabled={false}

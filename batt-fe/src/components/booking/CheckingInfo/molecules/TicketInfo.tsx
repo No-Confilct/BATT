@@ -1,4 +1,4 @@
-import { Divider } from "@mui/joy";
+import { Divider, Typography } from "@mui/joy";
 import type { BookingInfo } from "../../../../types/BookingInfo";
 import NextButton from "../../ChoosingSeats/atom/NextButton";
 
@@ -26,10 +26,13 @@ export default function TicketInfo({
         display: "flex",
         flexDirection: "column",
         height: "100%",
+        gap: "20px",
       }}
     >
       <div
         style={{
+          display: "flex",
+          flexDirection: "column",
 
         }}
       >
@@ -43,8 +46,8 @@ export default function TicketInfo({
           {bookingInfo.date} {bookingInfo.time}
         </p>
         <p>{bookingInfo.theater}</p>
-        <Divider orientation="horizontal" />
       </div>
+      <Divider orientation="horizontal" />
       <div
         style={{
           flexGrow: 1
@@ -82,13 +85,15 @@ export default function TicketInfo({
           gap: "10px",
         }}
       >
-        <h4>결제 남은 시간</h4>
-        <h4
-          style={{
-            color: leftTime < 60000 ? "red" : "black",
-            fontWeight: "bold"
-          }}
-        >{formatTime(leftTime)}</h4>
+        <Typography
+          level="title-lg"
+          color="neutral"
+        >결제 남은 시간 :</Typography>
+        <Typography
+          level="title-lg"
+          color={leftTime < 60000 ? "danger" : "primary"}>
+          {formatTime(leftTime)}
+        </Typography>
       </div>
       <NextButton isAble={isAllChecked} onClick={handleNext} text="결제하기" />
     </div>
