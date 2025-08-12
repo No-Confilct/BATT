@@ -29,7 +29,7 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        const response = await apiClient.post("api/v1/reissue");
+        const response = await apiClient.post("/api/v1/token/reissue");
         const newAccessToken = response.headers["authorization"];
         if (newAccessToken) {
           useAuthStore.getState().setAccessToken(newAccessToken);

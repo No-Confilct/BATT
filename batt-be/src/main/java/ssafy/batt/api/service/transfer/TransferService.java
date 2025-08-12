@@ -64,7 +64,7 @@ public class TransferService {
 
     booking.updateBookingStatus(TRANSFER_PENDING);
     Transfer transfer = transferRepository.save(Transfer.from(member, booking, transferEndDateTime));
-    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking);
+    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking, null);
     Long performanceId = booking.getPerformanceSchedule().getPerformance().getId();
 
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
