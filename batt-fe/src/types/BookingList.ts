@@ -6,5 +6,5 @@ export interface BookingList {
   seatCount: number;
   venueName: string;
   status: string;
-  bookingCreatedAt: number; // timestamp로 변경
+  bookingCreatedAt: number;
 }
