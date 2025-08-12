@@ -64,7 +64,7 @@ const MainPage = () => {
       setIsLoading(true);
       try {
         const response = await apiClient.get(
-          `/api/v1/performances?sort=${sortType}&page=${currentPage}&limit=${pageLimit}`,
+          `/api/v1/performances?sort=${sortType}&page=${currentPage}&limit=${pageLimit}&status=OPEN&status=SCHEDULE`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
