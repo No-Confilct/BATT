@@ -1,6 +1,6 @@
 package ssafy.batt.api.service.payment;
 
-import static ssafy.batt.domain.booking.Status.CONFIRMED;
+import static ssafy.batt.domain.booking.BookingStatus.CONFIRMED;
 import static ssafy.batt.domain.payment.Method.TOSS;
 
 import java.util.List;
