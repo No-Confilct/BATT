@@ -49,6 +49,7 @@ const ResultList: React.FC<OwnProp> = ({ performances }) => {
             justifyContent: "center",
             alignItems: "center",
             gap: "10px",
+            mb: "150px",
           }}
         >
           <SearchOff
