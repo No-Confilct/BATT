@@ -6,7 +6,7 @@ import type { BookingInfo } from "../types/BookingInfo";
 import type { User } from "../types/User";
 
 interface paymentResponseData {
-  bookingId: Number;
+  bookingId: number;
   orderID: string;
   bookingNumber: string[];
   paymentStatus: string;

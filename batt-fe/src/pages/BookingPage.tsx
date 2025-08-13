@@ -1,10 +1,9 @@
 import Header from "../components/booking/Header.tsx";
-import { useEffect, useState } from "react";
-// import seatData from "@/assets/seats.json"; // Assuming you have a JSON file with seat data
+import { useEffect, useRef, useState } from "react";
 import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useBlocker, useNavigate, useSearchParams } from "react-router-dom";
 import { getSeats, holdSeats } from "../lib/api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
 import { isAxiosError } from "axios";
@@ -14,15 +13,13 @@ import { useAuthStore } from "../stores/authStore.ts";
 import { fetchUserInfo } from "../lib/api/members.ts";
 import type { User } from "../types/User.ts";
 
-// const seats: Seat[] = (seatData as any[]).map(seat => ({
-//   ...seat,
-//   seatGrade: seat.seatGrade as Seat['seatGrade'],
-// }))
-
 export default function BookingPage() {
   const navigate = useNavigate();
   const scheduleId = Number(sessionStorage.getItem("scheduleId"));
   const performanceId = Number(sessionStorage.getItem("performanceId"));
+  const performanceDate = sessionStorage.getItem("performanceDate");
+  const performanceTime = sessionStorage.getItem("performanceTime");
+
   const bookingInfo: BookingInfo = {
     selectedSeats: [],
     date: "2023-10-01",
@@ -67,7 +64,7 @@ export default function BookingPage() {
   }, [userInfo, isLoading]);
 
   useEffect(() => {
-    if (!performanceId || !scheduleId) {
+    if (!performanceId || !scheduleId || !performanceDate || !performanceTime) {
       alert("공연 정보를 불러올 수 없습니다.");
       navigate("/");
       return;
@@ -89,6 +86,8 @@ export default function BookingPage() {
           ...prev,
           performance: performance.title,
           theater: performance.venueName,
+          date: performanceDate,
+          time: performanceTime
         }));
         setPoseterUrl(performance.posterImageUrl);
       } catch (err) {
@@ -97,7 +96,7 @@ export default function BookingPage() {
     };
     getPerformanceData();
     getSeatData();
-  }, [performanceId, scheduleId, navigate]);
+  }, [performanceId, scheduleId, performanceDate, performanceTime]);
   const handleHoldSeats = async () => {
     try {
       const result = await holdSeats(
@@ -107,9 +106,8 @@ export default function BookingPage() {
       );
       if (result.failedSeatIds.length === 0) {
         navigate("/booking?step=confirm");
+        isInternalNavigation.current = true
         setExpiredTime(new Date(Number(result.holdExpiresAt) * 1000));
-        console.log("API holdExpiresAt:", result.holdExpiresAt);
-        console.log("현재 시간:", new Date());
       } else {
         alert("이미 선택된 좌석입니다.");
         window.location.reload();
@@ -128,7 +126,6 @@ export default function BookingPage() {
     const updateTime = setInterval(() => {
       const now = Date.now();
       const diff = holdExpiredTime.getTime() - now;
-      console.log(`남은 시간: ${diff}ms`);
       if (diff <= 0) {
         setTimeLeft(0);
         clearInterval(updateTime);
@@ -155,6 +152,29 @@ export default function BookingPage() {
     }
     navigate("/payment", { state: { bookingData: info, userInfo: user } });
   };
+
+  const isInternalNavigation = useRef(false);
+  useEffect(() => {
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (!isInternalNavigation.current) {
+        console.log("좌석 해제 api 호출");
+        
+      }
+    }
+
+    window.addEventListener("beforeunload", handleBeforeUnload)
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload)
+  }, [])
+
+  // const blocker = useBlocker(({ currentLocation: _current, nextLocation: _next}) => {
+  //   if (!isInternalNavigation.current) {
+  //     console.log("좌석 해제 api 호출");
+  //     return true;
+  //   }
+  //   // const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?")
+  //   // if (confirm )
+  // })
+
   const [searchParams] = useSearchParams();
   const step = searchParams.get("step") || "seat";
 
@@ -162,13 +182,26 @@ export default function BookingPage() {
     return <div>로딩 중.....</div>;
   }
   return (
-    <div>
+    <div
+      style={{
+        height: "100vh",
+        // display: "flex",
+        // flexDirection: "column",
+        // overflow: "hidden"
+      }}
+    >
       <Header
         title={info.performance}
         venue={info.theater}
         posterUrl={posterUrl}
+        date={info.date}
+        time={info.time}
       />
-      <div>
+      <div
+        style={{
+          flex: 1,
+        }}
+      >
         {step === "seat" && (
           <ChoosingSeats
             seats={seats}

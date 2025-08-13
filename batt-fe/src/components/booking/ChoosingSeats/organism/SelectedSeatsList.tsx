@@ -14,15 +14,25 @@ export default function SelectedSeatsList({
   onClick,
 }: Props) {
   return (
-    <div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "20px",
+      }}
+    >
       <div
         style={{
           height: "500px",
+          flexGrow: 1,
+          display: "flex",
+          flexDirection: "column",
+          gap: "20px",
         }}
       >
-        <h3>
+        <h2>
           선택한 좌석 <span>{selectedSeats.length}</span>
-        </h3>
+        </h2>
         <div
           style={{
             overflowY: "auto",

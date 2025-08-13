@@ -1,11 +1,15 @@
-import { Box } from "@mui/material";
+import { Typography } from "@mui/joy";
+import { Box } from "@mui/joy";
 
 interface Props {
   title: string;
   venue: string;
+  date: String;
+  time: String;
   posterUrl?: string;
 }
-export default function Header({ title, venue, posterUrl }: Props) {
+export default function Header({ title, venue, posterUrl, date, time }: Props) {
+  console.log("Header component rendered with title:", title, "venue:", venue, "posterUrl:", posterUrl);
   return (
     <Box
       sx={{
@@ -14,11 +18,12 @@ export default function Header({ title, venue, posterUrl }: Props) {
         width: "100%",
         height: "100px",
         margin: 0,
+        overflow: "hidden",
       }}
     >
       <Box
         component="img"
-        src={posterUrl}
+        src={posterUrl || "../../assets/poster.png"}
         alt="뮤지컬 포스터"
         sx={{
           position: "absolute",
@@ -53,14 +58,19 @@ export default function Header({ title, venue, posterUrl }: Props) {
           alignItems: "flex-end",
           bottom: 0,
           left: 0,
-          padding: "0 30px",
+          padding: "20px",
           width: "100%",
           color: "white",
           textAlign: "center",
           zIndex: 3,
         }}
       >
-        <h1>{title}</h1>
+        <Typography
+          level="h1"
+          sx={{ color: "white", fontSize: "24px", fontWeight: "bold" }}
+        >
+          {title}
+        </Typography>
         <div
           style={{
             display: "flex",
@@ -69,10 +79,10 @@ export default function Header({ title, venue, posterUrl }: Props) {
             gap: "10px",
           }}
         >
-          <p>
-            2025.07.21 14:30 <br />
+          <Typography level="body-md" sx={{ color: "white" }}>
+            {date} {time} <br />
             {venue}
-          </p>
+          </Typography>
           {/* <Button
             color="warning"
             disabled={false}

@@ -44,7 +44,7 @@ export default function BookingInfoForm({ userInfo, setUserInfo }: UserProps) {
         borderBottom: "solid 1px #ccc",
       }}
     >
-      <h3>예매자 정보</h3>
+      <h2>예매자 정보</h2>
       <div
         style={{
           display: "flex",
