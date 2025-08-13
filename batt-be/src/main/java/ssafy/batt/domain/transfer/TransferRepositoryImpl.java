@@ -33,30 +33,28 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
 
   @Override
   public Page<TransferResponse> getPerformanceTransferTickets(Pageable pageable, TransferSortType sortType) {
-
     List<TransferResponse> content = queryFactory
         .select(Projections.constructor(TransferResponse.class,
             performance.id,
             performance.posterImageUrl,
             performance.title,
             performance.venueName,
-            performanceSchedule.performance.performanceStartDate,
-            performanceSchedule.performance.performanceEndDate,
+            performance.performanceStartDate,
+            performance.performanceEndDate,
             transfer.count()
         ))
-        .from(transfer)
-        .innerJoin(transfer.booking, booking)
-        .innerJoin(booking.performanceSchedule, performanceSchedule)
-        .innerJoin(performanceSchedule.performance, performance)
+        .from(performance)
+        .innerJoin(performance.schedules, performanceSchedule)
+        .innerJoin(performanceSchedule.bookings, booking)
+        .leftJoin(booking.transfers, transfer).on(getTransferStatusCaseExpression().eq(0))
         .groupBy(
             performance.id,
             performance.posterImageUrl,
             performance.title,
             performance.venueName,
-            performanceSchedule.performance.performanceStartDate,
-            performanceSchedule.performance.performanceEndDate
+            performance.performanceStartDate,
+            performance.performanceEndDate
         )
-        .where(getTransferStatusCaseExpression().eq(0))
         .orderBy(getOrderSpecifier(sortType))
         .offset(pageable.getOffset())
         .limit(pageable.getPageSize())
@@ -64,11 +62,10 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
 
     Long countResult = queryFactory
         .select(transfer.count())
-        .from(transfer)
-        .innerJoin(transfer.booking, booking)
-        .innerJoin(booking.performanceSchedule, performanceSchedule)
-        .innerJoin(performanceSchedule.performance, performance)
-        .where(getTransferStatusCaseExpression().eq(0))
+        .from(performance)
+        .innerJoin(performance.schedules, performanceSchedule)
+        .innerJoin(performanceSchedule.bookings, booking)
+        .leftJoin(booking.transfers, transfer).on(getTransferStatusCaseExpression().eq(0))
         .fetchOne();
 
     long total = countResult != null ? countResult : 0L;

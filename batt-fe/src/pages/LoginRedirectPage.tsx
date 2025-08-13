@@ -10,10 +10,7 @@ const LoginRedirectPage = () => {
       const success = await AccessTokenIssue();
       if (success) {
         const redirectPath = localStorage.getItem("redirectPath") || "/";
-        if (redirectPath) {
-          localStorage.removeItem("redirectPath");
-          navigate(redirectPath, { replace: true });
-        }
+        navigate(redirectPath, { replace: true });
       } else {
         window.alert("로그인 중 문제가 발생했습니다. 다시 시도해 주세요.");
         navigate("/login", { replace: true });
