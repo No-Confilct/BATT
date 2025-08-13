@@ -79,7 +79,7 @@ export async function releaseSeats(
 ) {
   const res = await axios.post<SeatReleaseApiResponse>(
     `/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
-    {seatsIds: seats}
+    {seatIds: seats}
   )
   return res.data
 }

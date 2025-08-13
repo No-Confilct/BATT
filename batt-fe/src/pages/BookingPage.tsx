@@ -206,10 +206,17 @@ export default function BookingPage() {
         event.preventDefault();
         const confirmMessage = "선점한 좌석을 해제하고 페이지를 나가시겠습니까?";
         event.returnValue = confirmMessage; // Chrome에서 경고 메시지를 표시하기 위해 필요함
+        const savedSeatsRaw = sessionStorage.getItem("selectedSeats");
+        const savedSeats: Seat[] = savedSeatsRaw ? JSON.parse(savedSeatsRaw) : [];
+        console.log("releaseSeats 호출 params", { scheduleId, memberId, seatIds: savedSeats.map(s => s.seatId) });
+        const payload = JSON.stringify({ seatIds: savedSeats.map(s => s.seatId) });
+        const blob = new Blob([payload], { type: "application/json" });
+
         navigator.sendBeacon(
-          `/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
-          JSON.stringify({ seatIds: info.selectedSeats.map((s) => s.seatId) })
+          `http://localhost:8080/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
+          blob
         );
+
         console.log("좌석 해제");
         console.log(info.selectedSeats)
         isHandlingBlockRef.current = false;
@@ -253,29 +260,29 @@ export default function BookingPage() {
 
 
   useEffect(() => {
-  if (blocker.state === "blocked" && !isHandlingBlockRef.current) {
-    isHandlingBlockRef.current = true;
+    if (blocker.state === "blocked" && !isHandlingBlockRef.current) {
+      isHandlingBlockRef.current = true;
 
-    const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
-    if (confirmLeave) {
-      (async () => {
-        try {
-          await handleReleaseSeats(); // 해제 완료까지 대기
-          console.log("좌석 해제 (route change)");
+      const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
+      if (confirmLeave) {
+        (async () => {
+          try {
+            await handleReleaseSeats(); // 해제 완료까지 대기
+            console.log("좌석 해제 (route change)");
 
-          if (blocker.state === "blocked") {
-            blocker.proceed(); // 해제 끝난 후 페이지 이동
+            if (blocker.state === "blocked") {
+              blocker.proceed(); // 해제 끝난 후 페이지 이동
+            }
+          } finally {
+            isHandlingBlockRef.current = false;
           }
-        } finally {
-          isHandlingBlockRef.current = false;
-        }
-      })();
-    } else {
-      blocker.reset();
-      isHandlingBlockRef.current = false;
+        })();
+      } else {
+        blocker.reset();
+        isHandlingBlockRef.current = false;
+      }
     }
-  }
-}, [blocker.state, handleReleaseSeats]);
+  }, [blocker.state, handleReleaseSeats]);
 
 
 
