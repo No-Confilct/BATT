@@ -78,6 +78,22 @@ const BookingCalendar = ({
     [scheduleData.performanceSchedule],
   );
 
+  // 공연 종료 여부: 오늘(자정) 기준으로 종료일이 그 이전(어제까지)이라면 마감 처리
+  const isPerformanceEnded = useMemo(() => {
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const endDateStart = new Date(
+      performanceEndDate.getFullYear(),
+      performanceEndDate.getMonth(),
+      performanceEndDate.getDate(),
+      0,
+      0,
+      0,
+      0,
+    );
+    return endDateStart < todayStart;
+  }, [performanceEndDate]);
+
   useEffect(() => {
     setCurrentDate(
       new Date(
@@ -179,6 +195,16 @@ const BookingCalendar = ({
     }
     return dates;
   };
+
+  if (isPerformanceEnded) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.section}>
+          <p className={styles.noSessionText}>마감된 공연입니다.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>

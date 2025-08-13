@@ -27,7 +27,19 @@ const MyBookingBox: React.FC = () => {
         return "-";
       }
 
-      return date.toISOString().split("T")[0];
+      const formatter = new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      });
+      const parts = formatter
+        .formatToParts(date)
+        .reduce<Record<string, string>>((acc, p: Intl.DateTimeFormatPart) => {
+          acc[p.type] = p.value;
+          return acc;
+        }, {});
+      return `${parts.year}-${parts.month}-${parts.day}`;
     } catch {
       return "-";
     }
