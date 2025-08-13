@@ -34,6 +34,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
         p: 1,
         flexShrink: 0,
         background: "transparent",
+        pointerEvents: performanceInfo.status === "SCHEDULE" ? "none" : "auto",
       }}
       variant="plain"
     >
@@ -106,7 +107,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
             }}
             level="body-md"
           >
-            {performanceInfo.venueName}
+            멀티 아트센터 역삼
           </Typography>
           <Typography level="body-md">{dateRange}</Typography>
         </CardContent>

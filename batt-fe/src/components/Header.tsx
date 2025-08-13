@@ -49,6 +49,7 @@ const Header = () => {
         maxWidth: "1440px",
         mx: "auto",
         display: "flex",
+        position: "relative",
         flexDirection: "column",
         alignItems: "center",
         justifySelf: "center",
