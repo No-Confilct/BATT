@@ -6,12 +6,13 @@ import Confirmation from "../components/booking/CheckingInfo/organims/Confirmati
 import { useBlocker, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { getSeats, holdSeats, releaseSeats } from "../lib/api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
-import { isAxiosError } from "axios";
+// import { isAxiosError } from "axios";
 import { getPerformanceDetail } from "../lib/api/performances.ts";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "../stores/authStore.ts";
 import { fetchUserInfo } from "../lib/api/members.ts";
 import type { User } from "../types/User.ts";
+import TicketLoader from "../components/common/TicetLoader.tsx";
 
 export default function BookingPage() {
   const navigate = useNavigate();
@@ -116,30 +117,24 @@ export default function BookingPage() {
   }
 
   const handleHoldSeats = async () => {
-    try {
+    
       const result = await holdSeats(
         scheduleId,
         user?.id!,
         info.selectedSeats.map((s) => s.seatId),
       );
-      if (result.failedSeatIds.length === 0) {
+      console.log("좌석 선점 결과:", result);
+      if (result.success) {
         setShouldBlock(false);
         navigate("/booking?step=confirm");
-        setExpiredTime(new Date(Number(result.holdExpiresAt) * 1000));
+        setExpiredTime(new Date(Number(result.data?.holdExpiresAt) * 1000));
         setTimeout(() => {
           setShouldBlock(true);
         }, 3000)
-      } else {
+      } else if (result.code === "BATT703") {
         alert("이미 선택된 좌석입니다.");
         window.location.reload();
       }
-    } catch (error) {
-      if (isAxiosError(error) && error.response?.status === 409) {
-        alert("이미 선택된 좌석입니다.");
-        window.location.reload();
-      }
-      console.error(error);
-    }
   };
   const handleReleaseSeats = async () => {
     try {
@@ -233,10 +228,12 @@ export default function BookingPage() {
   
 
   if (loading) {
-    return <div>로딩 중.....</div>;
+    return <TicketLoader />;
   }
   return (
+    
     <div
+    
       style={{
         height: "100vh",
       }}

@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import type { SeatCoordinate } from "../../types/SeatCoordinate.ts";
 import apiClient from "../axios.ts";
 
@@ -50,11 +51,22 @@ export async function holdSeats(
   memberId: number,
   seats: number[],
 ) {
-  const res = await axios.post<SeatHoldApiResponse>(
-    `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
-    { seatIds: seats },
-  );
-  return res.data;
+  try {
+    const res = await axios.post<SeatHoldApiResponse>(
+      `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
+      { seatIds: seats },
+    );
+    return { success: true, data: res.data};
+
+  } catch (error) {
+    if (isAxiosError(error) && error.response) {
+      return {
+        success: false,
+        code: error.response.data.code
+      }
+    }
+    throw error;
+  }
 }
 
 export async function releaseSeats(
