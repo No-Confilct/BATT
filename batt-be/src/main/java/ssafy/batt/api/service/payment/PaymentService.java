@@ -24,7 +24,13 @@ import ssafy.batt.domain.payment.PaymentRepository;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import ssafy.batt.domain.schedule.PerformanceScheduleRepository;
 import ssafy.batt.common.exception.payment.PaymentException;
+import ssafy.batt.common.exception.booking.BookingErrorCode;
+import ssafy.batt.common.exception.booking.BookingException;
+import ssafy.batt.common.exception.member.MemberErrorCode;
+import ssafy.batt.common.exception.member.MemberException;
 import ssafy.batt.common.exception.payment.PaymentErrorCode;
+import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleErrorCode;
+import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleException;
 import ssafy.batt.domain.payment.Status;
 
 @Slf4j
@@ -75,10 +81,10 @@ public class PaymentService {
     seatReservationService.validateSeatAvailability(request.seatIds());
 
     Member member = memberRepository.findById(request.userId())
-        .orElseThrow(() -> new PaymentException(PaymentErrorCode.MEMBER_NOT_FOUND));
+        .orElseThrow(() -> new MemberException(MemberErrorCode.MEMBER_NOT_FOUND));
     
     PerformanceSchedule performanceSchedule = performanceScheduleRepository.findById(request.performanceScheduleId())
-        .orElseThrow(() -> new PaymentException(PaymentErrorCode.PERFORMANCE_SCHEDULE_NOT_FOUND));
+        .orElseThrow(() -> new PerformanceScheduleException(PerformanceScheduleErrorCode.PERFORMANCE_SCHEDULE_NOT_FOUND));
 
     Booking booking = createBooking(request, member, performanceSchedule);
     bookingRepository.save(booking);
@@ -132,7 +138,7 @@ public class PaymentService {
   public PaymentCancelResponse cancelPayment(PaymentCancelRequest request) {
 
     Booking booking = bookingRepository.findById(request.getBookingId())
-        .orElseThrow(() -> new PaymentException(PaymentErrorCode.BOOKING_NOT_FOUND));
+        .orElseThrow(() -> new BookingException(BookingErrorCode.BOOKING_NOT_FOUND));
 
     Payment payment = paymentRepository.findByBooking(booking)
         .orElseThrow(() -> new PaymentException(PaymentErrorCode.PAYMENT_NOT_FOUND));

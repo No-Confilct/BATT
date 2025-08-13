@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.common.exception.payment.PaymentException;
 import ssafy.batt.common.exception.payment.PaymentErrorCode;
+import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleErrorCode;
+import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleException;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.payment.Payment;
 import ssafy.batt.domain.refund.Refund;
@@ -53,7 +55,7 @@ public class RefundService {
     long remainDays = calculateDaysBetween(today, performanceDate);
 
     if (remainDays == 0) {
-      throw new PaymentException(PaymentErrorCode.SAME_DAY_CANCEL_NOT_ALLOWED);
+      throw new PerformanceScheduleException(PerformanceScheduleErrorCode.SAME_DAY_CANCEL_NOT_ALLOWED);
     }
 
     if (remainDays <= 3) {
