@@ -13,15 +13,20 @@ interface SeatApiResponse {
   x: number;
   y: number;
 }
-interface SeatHoldApiResponse {
+interface SeatHoldSuccessResponse {
   heldSeatIds: number[];
   failedSeatIds: number[];
   holdExpiresAt: string;
+}
+interface SeatHoldFailResponse {
+  httpStatus: string;
+  code: string;
 }
 interface SeatReleaseApiResponse {
   releasedSeatIds: number[];
   failedSeatIds: number[];
 }
+type SeatHoldApiResponse = SeatHoldSuccessResponse | SeatHoldFailResponse;
 const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
   return {
     id: apiRes.seatId,
@@ -50,11 +55,21 @@ export async function holdSeats(
   memberId: number,
   seats: number[],
 ) {
-  const res = await axios.post<SeatHoldApiResponse>(
-    `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
-    { seatIds: seats },
-  );
-  return res.data;
+  try {
+    const res = await axios.post<SeatHoldApiResponse>(
+      `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
+      { seatIds: seats },
+    );
+    if ("code" in res.data && res.data.code === "BATT703") {
+      return { success: false, code: res.data.code };
+    } else {
+      const successData = res.data as SeatHoldSuccessResponse;
+      return { success: true, data: successData };
+    }
+  } catch (error) {
+    console.error(error);
+    return { success: false, error };
+  }
 }
 
 export async function releaseSeats(
@@ -62,9 +77,9 @@ export async function releaseSeats(
   memberId: number,
   seats: number[]
 ) {
-  const res = await axios.delete<SeatReleaseApiResponse>(
-    `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
-    {data : {seatsIds: seats} }
+  const res = await axios.post<SeatReleaseApiResponse>(
+    `/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
+    {seatIds: seats}
   )
   return res.data
 }
