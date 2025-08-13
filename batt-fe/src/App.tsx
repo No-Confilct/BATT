@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet, createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Outlet, createBrowserRouter, RouterProvider } from "react-router-dom";
 import MainPage from "./pages/MainPage";
 import TransferPage from "./pages/TransferPage";
 import TransferPerformancePage from "./pages/TransferPerformancePage";
@@ -19,7 +19,6 @@ import ProtectRoute from "./lib/auth/ProtectRoute";
 import ReverseProtectRoute from "./lib/auth/ReverseProtectRouter";
 import NotFoundPage from "./pages/NotFoundPage";
 import Footer from "./components/Footer";
-import path from "path";
 
 const LayoutWithHeader = () => {
   return (
