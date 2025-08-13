@@ -1,6 +1,7 @@
 import type { TransferPerformance } from "../../types/Performance";
 import { Box, Typography } from "@mui/joy";
 import TransferPerformanceItem from "./TransferPerformanceItem";
+import { ConfirmationNumber } from "@mui/icons-material";
 
 interface Props {
   performances: TransferPerformance[];
@@ -20,7 +21,23 @@ const TransferPerformanceList = ({ performances }: Props) => {
       }}
     >
       {performances.length === 0 ? (
-        <Typography level={"body-lg"}>공연 정보가 없습니다.</Typography>
+        <Box
+          sx={{
+            my: "100px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <ConfirmationNumber
+            sx={{
+              fontSize: { xs: "80px", md: "150px" },
+
+            }}
+          />
+          <Typography level={"body-lg"}>양도 진행 중인 공연 정보가 없습니다.</Typography>
+
+        </Box>
       ) : (
         <Box
           sx={{
