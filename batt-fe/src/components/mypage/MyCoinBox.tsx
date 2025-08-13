@@ -88,15 +88,14 @@ const MyCoinBox = () => {
 
   if (isLoading) return <div>로딩 중...</div>;
   if (isError) return <div>에러: {error.message}</div>;
-  if (!coinData) return <div>코인 내역을 불러올 수 없습니다.</div>;
+  if (!coinData) return <div>BATT 내역을 불러올 수 없습니다.</div>;
 
-  // 코인 내역이 비어있는 경우
   if (coinData.coins.length === 0) {
     return (
       <div className={styles.box}>
         <div className={styles.emptyState}>
-          <p>아직 코인 내역이 없습니다!</p>
-          <p>공연 예매나 활동으로 코인을 적립해보세요 💰</p>
+          <p>아직 BATT 내역이 없습니다!</p>
+          <p>리뷰나 양도 활동으로 BATT를 적립해보세요 💰</p>
         </div>
       </div>
     );
@@ -111,8 +110,8 @@ const MyCoinBox = () => {
             <th>적립/사용</th>
             <th>사유</th>
             <th>날짜</th>
-            <th>코인 변동</th>
-            <th>잔여 코인</th>
+            <th>BATT 변동</th>
+            <th>잔여 BATT</th>
           </tr>
         </thead>
         <tbody>
