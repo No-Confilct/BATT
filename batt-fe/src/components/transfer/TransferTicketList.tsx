@@ -179,6 +179,7 @@ const TransferList: React.FC = () => {
         });
 
         try {
+          console.log("SSE 업데이트 수신:", updated);
           if (memberId && updated.highestBidderId === memberId) {
             Swal.fire({
               icon: "info",
@@ -210,7 +211,25 @@ const TransferList: React.FC = () => {
     };
   }, [performanceId, isLoadedOnce]);
 
-  const handleOpenModal = (transfer: Transfer) => {
+   const handleOpenModal = (transfer: Transfer) => {
+    console.log("양도 티켓 클릭:", transfer);
+    console.log("현재 최고 입찰자 ID:", transfer.highestBidderId);
+    console.log("양도 티켓 판매자 ID:", transfer.transferSellerId);
+    if (memberId && transfer.highestBidderId === memberId) {
+      Swal.fire({
+        icon: "error",
+        text: "이미 최고 입찰자 입니다!",
+      });
+      return;
+    }
+    if (memberId && transfer.transferSellerId === memberId) {
+      Swal.fire({
+        icon: "error",
+        text: "본인 양도 티켓에는 입찰을 할 수 없습니다!",
+      });
+      return;
+    }
+
     setSelectedTransfer(transfer);
     setIsModalOpen(true);
   };
