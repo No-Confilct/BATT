@@ -9,7 +9,7 @@ const MypageSidebar = () => {
     { path: "/mypage/info", label: "개인정보 관리", isTitle: false },
     { path: "/mypage/bookings", label: "예매 내역", isTitle: false },
     { path: "/mypage/reviews", label: "리뷰 내역", isTitle: false },
-    { path: "/mypage/coin", label: "코인 내역", isTitle: false },
+    { path: "/mypage/coin", label: "BATT 내역", isTitle: false },
   ];
 
   return (

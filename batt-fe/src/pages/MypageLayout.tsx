@@ -36,7 +36,7 @@ const MyReviewPage = () => (
 
 const CoinPage = () => (
   <div className={styles.container}>
-    <h1 className={styles.title}>코인 내역</h1>
+    <h1 className={styles.title}>BATT 내역</h1>
     <MyCoinBox />
   </div>
 );
