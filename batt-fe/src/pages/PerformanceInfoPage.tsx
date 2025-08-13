@@ -53,8 +53,6 @@ const PerfomanceInfoPage = () => {
     return <div>공연 정보를 불러오지 못했습니다.</div>;
   }
 
-  const isEnded = performanceData.status === "END" || performanceData.status === "ENDED";
-
   return (
     <div className={styles.container}>
       <div className={styles.leftColumn}>
@@ -68,7 +66,6 @@ const PerfomanceInfoPage = () => {
           <BookingCalendar
             scheduleData={scheduleData}
             performanceId={parseInt(performanceId!, 10)}
-            isEnded={isEnded}
           />
         </div>
       </div>
