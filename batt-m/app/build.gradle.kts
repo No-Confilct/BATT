@@ -21,6 +21,7 @@ android {
         manifestPlaceholders["NATIVE_APP_KEY"] = getLocalProperty("NATIVE_APP_KEY")
         buildConfigField("String", "NAVER_CLIENT_ID", "\"${getLocalProperty("NAVER_CLIENT_ID")}\"")
         buildConfigField("String", "NAVER_CLIENT_SECRET_KEY", "\"${getLocalProperty("NAVER_CLIENT_SECRET_KEY")}\"")
+        buildConfigField("String", "TOSS_CERT_ACCESS_TOKEN", "\"${getLocalProperty("TOSS_CERT_ACCESS_TOKEN")}\"")
 
     }
 
@@ -57,9 +58,9 @@ dependencies {
      implementation(libs.v2.user)
      implementation(libs.oauth)
 
-    // QR 코드는 임시로 회색 배경으로 표시 (나중에 실제 QR 이미지 추가 예정)
-    // implementation("com.google.zxing:core:3.5.2")
-    // implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    // QR 코드 라이브러리
+    implementation("com.google.zxing:core:3.5.2")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
