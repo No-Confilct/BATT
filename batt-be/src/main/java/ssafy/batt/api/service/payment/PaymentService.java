@@ -78,7 +78,7 @@ public class PaymentService {
       throw new PaymentException(PaymentErrorCode.PAYMENT_CONFIRMATION_FAILED);
     }
 
-    seatReservationService.validateSeatAvailability(request.seatIds());
+    seatReservationService.validateSeatAvailability(request.seatIds(), request.performanceScheduleId());
 
     Member member = memberRepository.findById(request.userId())
         .orElseThrow(() -> new MemberException(MemberErrorCode.MEMBER_NOT_FOUND));
