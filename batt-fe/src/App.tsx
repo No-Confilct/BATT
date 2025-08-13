@@ -24,11 +24,11 @@ const LayoutWithHeader = () => {
   return (
     <>
       <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
-        <div style={{ flex: 1, overflow: "auto" }}>
-          <Header />
+        <Header />
+        <div style={{ flex: 1 }}>
           <Outlet />
-          <Footer />
         </div >
+        <Footer />
       </div >
     </>
   );
