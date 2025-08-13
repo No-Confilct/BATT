@@ -185,8 +185,8 @@ export default function BookingPage() {
     <div
       style={{
         height: "100vh",
-        display: "flex",
-        flexDirection: "column",
+        // display: "flex",
+        // flexDirection: "column",
         // overflow: "hidden"
       }}
     >
@@ -194,6 +194,8 @@ export default function BookingPage() {
         title={info.performance}
         venue={info.theater}
         posterUrl={posterUrl}
+        date={info.date}
+        time={info.time}
       />
       <div
         style={{

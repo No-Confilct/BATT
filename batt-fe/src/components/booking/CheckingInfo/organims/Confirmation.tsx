@@ -35,47 +35,61 @@ export default function Confirmation({
   const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
 
   return (
-    <Grid container spacing={1}>
-      <Grid
-        xs={12}
-        md={8}
+    <div
+      style={{
+        // overflowY: isMdUp ? "auto" : "hidden"
+      }}
+    >
+      <Grid container spacing={0.5}
         sx={{
-          padding: "50px",
-        }}
-      >
-        <BookinguserForm
-          userInfo={userInfo.user}
-          setUserInfo={(field, value) => {
-            setUserInfo((prev) => ({
-              ...prev,
-              [field]: value,
-              user: {
-                ...prev.user,
-                [field]: value,
-              },
-            }));
+          height: "100%",
+          minHeight: 0,
+
+        }}>
+        <Grid
+          xs={12}
+          md={8}
+          sx={{
+            padding: "50px",
+            overflowY: "auto",
           }}
-          agreed={userInfo.agreed}
-        />
-      </Grid>
-      <Grid
-        xs={12}
-        md={4}
-        sx={{
-          borderLeft: "1px solid #ccc",
-          padding: "50px",
-        }}
-      >
-        <Grid>
-          <Divider orientation={ isMdUp ? "vertical" : "horizontal" } />
+        >
+          <BookinguserForm
+            userInfo={userInfo.user}
+            setUserInfo={(field, value) => {
+              setUserInfo((prev) => ({
+                ...prev,
+                [field]: value,
+                user: {
+                  ...prev.user,
+                  [field]: value,
+                },
+              }));
+            }}
+            agreed={userInfo.agreed}
+          />
+        <Divider orientation={isMdUp ? "vertical" : "horizontal"} />
         </Grid>
-        <TicketInfo
-          bookingInfo={bookingInfo}
-          isAllChecked={isAllChecked}
-          handleNext={handleNext}
-          leftTime={leftTime}
-        />
+        <Grid
+          xs={12}
+          md={4}
+          sx={{
+            borderLeft: "1px solid #ccc",
+            padding: "50px",
+            position: "sticky",
+            top: 0,
+            height: "100%",
+          }}
+        >
+          <TicketInfo
+            bookingInfo={bookingInfo}
+            isAllChecked={isAllChecked}
+            handleNext={handleNext}
+            leftTime={leftTime}
+          />
+        </Grid>
       </Grid>
-    </Grid>
+
+    </div>
   );
 }

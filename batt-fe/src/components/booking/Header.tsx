@@ -1,12 +1,15 @@
 import { Typography } from "@mui/joy";
-import { Box } from "@mui/material";
+import { Box } from "@mui/joy";
 
 interface Props {
   title: string;
   venue: string;
+  date: String;
+  time: String;
   posterUrl?: string;
 }
-export default function Header({ title, venue, posterUrl }: Props) {
+export default function Header({ title, venue, posterUrl, date, time }: Props) {
+  console.log("Header component rendered with title:", title, "venue:", venue, "posterUrl:", posterUrl);
   return (
     <Box
       sx={{
@@ -20,7 +23,7 @@ export default function Header({ title, venue, posterUrl }: Props) {
     >
       <Box
         component="img"
-        src={posterUrl}
+        src={posterUrl || "../../assets/poster.png"}
         alt="뮤지컬 포스터"
         sx={{
           position: "absolute",
@@ -77,7 +80,7 @@ export default function Header({ title, venue, posterUrl }: Props) {
           }}
         >
           <Typography level="body-md" sx={{ color: "white" }}>
-            2025.07.21 14:30 <br />
+            {date} {time} <br />
             {venue}
           </Typography>
           {/* <Button
