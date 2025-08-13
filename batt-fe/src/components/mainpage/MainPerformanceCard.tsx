@@ -34,6 +34,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
         p: 1,
         flexShrink: 0,
         background: "transparent",
+        pointerEvents: performanceInfo.status === "SCHEDULE"? "none" : "auto",
       }}
       variant="plain"
     >
