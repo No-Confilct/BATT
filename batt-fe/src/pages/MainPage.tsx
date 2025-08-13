@@ -68,6 +68,7 @@ const MainPage = () => {
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
+        console.log("git 테스트");
       } catch (error) {
         console.log("공연 정보를 불러오는 데 실패했습니다.", error);
       } finally {
