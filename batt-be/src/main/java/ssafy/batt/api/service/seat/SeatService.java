@@ -27,7 +27,7 @@ public class SeatService {
   private final BookingSeatRepository bookingSeatRepository;
 
   public List<SeatResponse> getSeatsByPerformanceScheduleId(Long performanceScheduleId) {
-    List<Seat> seats = seatRepository.findByPerformanceScheduleId(performanceScheduleId);
+    List<Seat> seats = seatRepository.findAllByOrderByIdAsc();
     
     return seats.stream()
         .map(seat -> {
@@ -52,11 +52,14 @@ public class SeatService {
   }
 
   @Transactional
-  public boolean holdSeat(Long seatId, Long userId) {
+  public boolean holdSeat(Long seatId, Long performanceScheduleId, Long userId) {
     Seat seat = seatRepository.findById(seatId)
         .orElseThrow(() -> new SeatException(SeatErrorCode.SEAT_NOT_FOUND));
     
-    if (seat.getStatus() == SeatStatus.RESERVED) {
+    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+        seatId, performanceScheduleId, BookingStatus.CONFIRMED);
+    
+    if (isConfirmed) {
       return false;
     }
     
@@ -70,7 +73,7 @@ public class SeatService {
     List<Long> failedSeatIds = new ArrayList<>();
     
     for (Long seatId : seatIds) {
-      if (holdSeat(seatId, userId)) {
+      if (holdSeat(seatId, performanceScheduleId, userId)) {
         heldSeatIds.add(seatId);
       } else {
         failedSeatIds.add(seatId);
