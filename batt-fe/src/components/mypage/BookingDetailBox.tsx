@@ -19,6 +19,7 @@ import StarRating from "../common/StarRating";
 import TransferModal from "../common/TransferModal";
 import CancelModal from "../common/CancelModal";
 import { useAuthStore } from "../../stores/authStore";
+import Swal from "sweetalert2";
 
 interface BookingDetailBoxProps {
   bookingId: number;
@@ -103,7 +104,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       });
     },
     onSuccess: (data) => {
-      alert("리뷰가 작성되었습니다.");
+      Swal.fire({
+        icon: "success",
+        text: "리뷰가 작성되었습니다.",
+      });
 
       // 코인 정보 업데이트
       if (data && data.remainCoin !== undefined) {
@@ -117,7 +121,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("리뷰 작성 실패:", error);
-      alert("리뷰 작성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "리뷰 작성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -130,7 +137,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       });
     },
     onSuccess: () => {
-      alert("리뷰가 수정되었습니다.");
+      Swal.fire({
+        icon: "success",
+        text: "리뷰가 수정되었습니다.",
+      });
 
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
@@ -139,7 +149,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("리뷰 수정 실패:", error);
-      alert("리뷰 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "리뷰 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -147,7 +160,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     mutationFn: (cancelReason: string) =>
       cancelBooking(bookingId, cancelReason, booking?.totalAmount || 0),
     onSuccess: async () => {
-      alert("예매가 취소되었습니다.");
+      Swal.fire({
+        icon: "success",
+        text: "예매가 취소되었습니다.",
+      });
       setIsCancelModalOpen(false);
 
       await queryClient.invalidateQueries({
@@ -161,7 +177,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("예매 취소 실패:", error);
-      alert("예매 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "예매 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -169,7 +188,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     mutationFn: (transferEndDateTime: number) =>
       createTransfer(bookingId, { transferEndDateTime }),
     onSuccess: async () => {
-      alert("양도 신청이 완료되었습니다.");
+      Swal.fire({
+        icon: "success",
+        text: "양도 신청이 완료되었습니다.",
+      });
       setIsTransferModalOpen(false);
       await queryClient.invalidateQueries({
         queryKey: ["bookingDetail", memberId, bookingId],
@@ -181,7 +203,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("양도 신청 실패:", error);
-      alert("양도 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "양도 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -219,14 +244,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case "CANCELLED":
-        return "취소";
+      case "PENDING":
+        return "결제 대기 중";
       case "CONFIRMED":
         return "예매 완료";
+      case "TRANSFER_PENDING":
+        return "양도 진행 중";
+      case "USER_CANCELLED":
+        return "취소";
+      case "TRANSFER_FAILED_AUTO_CANCELLED":
+        return "양도 실패";
       case "TRANSFERRED":
-        return "양도";
-      case "TRANSFER_SUCCESS":
-        return "양도 성공";
+        return "양도 완료";
       default:
         return status;
     }
@@ -234,11 +263,17 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
 
   const handleReviewSubmit = () => {
     if (!reviewContent.trim()) {
-      alert("리뷰 내용을 입력해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "리뷰 내용을 입력해주세요.",
+      });
       return;
     }
     if (rating === 0) {
-      alert("별점을 선택해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "별점을 선택해주세요.",
+      });
       return;
     }
 
@@ -331,11 +366,11 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             </button>
           </>
         )}
-        {booking.status === "TRANSFER_SUCCESS" && (
+        {booking.status === "PENDING" && (
           <button
             className={styles.primaryButton}
             onClick={() => {
-              alert("결제 기능은 추후 구현 예정입니다.");
+              Swal.fire("결제 기능은 추후 구현 예정입니다.");
             }}
           >
             결제하기
@@ -349,6 +384,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <textarea
               className={styles.reviewTextarea}
               value={reviewContent}
+              maxLength={150}
               onChange={(e) => setReviewContent(e.target.value)}
               placeholder={
                 reviewData?.reviewInfo.hasReviewed

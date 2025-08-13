@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./Modal.module.css";
 import Modal from "./Modal";
+import Swal from "sweetalert2";
 
 interface CancelModalProps {
   isOpen: boolean;
@@ -184,11 +185,17 @@ const CancelModal: React.FC<CancelModalProps> = ({
           <button
             onClick={() => {
               if (feePercentage === -1) {
-                alert("공연 당일에는 취소가 불가합니다.");
+                Swal.fire({
+                  icon: "error",
+                  text: "공연 당일에는 취소가 불가합니다.",
+                });
                 return;
               }
               if (!cancelReason.trim()) {
-                alert("취소 사유를 입력해주세요.");
+                Swal.fire({
+                  icon: "error",
+                  text: "취소 사유를 입력해주세요.",
+                });
                 return;
               }
               onConfirm(cancelReason);

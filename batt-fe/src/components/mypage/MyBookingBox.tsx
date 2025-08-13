@@ -5,6 +5,7 @@ import styles from "../../styles/MyBookingBox.module.css";
 import type { BookingListPage } from "../../types/BookingListPage";
 import { fetchBookings } from "../../lib/api/bookings";
 import { useAuthStore } from "../../stores/authStore";
+import Swal from "sweetalert2";
 
 const MyBookingBox: React.FC = () => {
   const [page, setPage] = useState(0);
@@ -56,7 +57,10 @@ const MyBookingBox: React.FC = () => {
           : null;
 
     if (!validBookingId) {
-      alert("예매 정보를 불러올 수 없습니다.");
+      Swal.fire({
+        icon: "error",
+        text: "예매 정보를 불러올 수 없습니다.",
+      });
       return;
     }
 
@@ -124,12 +128,25 @@ const MyBookingBox: React.FC = () => {
               <td>{booking.performanceDate}</td>
               <td>{booking.seatCount}매</td>
               <td>
-                <span
-                  className={
-                    booking.status === "CANCELLED" ? styles.cancelled : ""
-                  }
-                >
-                  {booking.status === "CONFIRMED" ? "예매완료" : "취소"}
+                <span>
+                  {(() => {
+                    switch (booking.status) {
+                      case "PENDING":
+                        return "결제 대기 중";
+                      case "CONFIRMED":
+                        return "예매 완료";
+                      case "TRANSFER_PENDING":
+                        return "양도 진행 중";
+                      case "USER_CANCELLED":
+                        return "취소";
+                      case "TRANSFER_FAILED_AUTO_CANCELLED":
+                        return "양도 실패";
+                      case "TRANSFERRED":
+                        return "양도 완료";
+                      default:
+                        return booking.status;
+                    }
+                  })()}
                 </span>
               </td>
             </tr>
