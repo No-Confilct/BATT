@@ -23,9 +23,13 @@ import Footer from "./components/Footer";
 const LayoutWithHeader = () => {
   return (
     <>
-      <Header />
-      <Outlet />
-      <Footer />
+      <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+        <div style={{ flex: 1, overflow: "auto" }}>
+          <Header />
+          <Outlet />
+          <Footer />
+        </div >
+      </div >
     </>
   );
 };
