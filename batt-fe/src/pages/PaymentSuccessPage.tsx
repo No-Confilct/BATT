@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {  useNavigate, useSearchParams } from "react-router-dom";
 import style from "../styles/Payment.module.css";
 import apiClient from "../lib/axios";
 import type { BookingInfo } from "../types/BookingInfo";
