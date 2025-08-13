@@ -48,6 +48,7 @@ const SearchResultPage = () => {
 
   const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
     setSearchParams({ keyword, sort: sortType, page: value.toString() });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
