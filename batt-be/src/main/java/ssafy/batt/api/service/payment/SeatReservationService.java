@@ -26,13 +26,14 @@ public class SeatReservationService {
   private final SeatRepository seatRepository;
   private final BookingSeatRepository bookingSeatRepository;
 
-  public void validateSeatAvailability(List<Long> seatIds) {
+  public void validateSeatAvailability(List<Long> seatIds, Long performanceScheduleId) {
     for (Long seatId : seatIds) {
-      if (bookingSeatRepository.existsBySeatIdAndStatus(seatId, BookingSeatStatus.RESERVED)) {
+      if (bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+          seatId, performanceScheduleId, ssafy.batt.domain.booking.BookingStatus.CONFIRMED)) {
         throw new SeatException(SeatErrorCode.SEAT_ALREADY_RESERVED);
       }
     }
-    log.info("좌석 예약 가능 확인 완료 - seatIds: {}", seatIds);
+    log.info("좌석 예약 가능 확인 완료 - seatIds: {}, performanceScheduleId: {}", seatIds, performanceScheduleId);
   }
 
   @Transactional
@@ -44,8 +45,6 @@ public class SeatReservationService {
     }
 
     for (Seat seat : seats) {
-      seat.reserve();
-
       String bookingNumber = formattingReservationId();
 
       BookingSeat bookingSeat = new BookingSeat(
@@ -66,9 +65,8 @@ public class SeatReservationService {
     List<BookingSeat> bookingSeats = bookingSeatRepository.findByBooking(booking);
 
     for (BookingSeat bookingSeat : bookingSeats) {
-      bookingSeat.getSeat().release();
       bookingSeat.cancel();
-      log.info("좌석 해제 및 취소 처리 - seatId: {}, bookingSeatStatus: CANCELLED, seatStatus: AVAILABLE", bookingSeat.getSeat().getId());
+      log.info("좌석 해제 및 취소 처리 - seatId: {}, bookingSeatStatus: CANCELLED", bookingSeat.getSeat().getId());
     }
 
     bookingSeatRepository.saveAll(bookingSeats);

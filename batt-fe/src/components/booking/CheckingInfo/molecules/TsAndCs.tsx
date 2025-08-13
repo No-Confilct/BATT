@@ -40,22 +40,63 @@ export default function TsAndCs({ setUserInfo }: Props) {
           <Checkbox checked={checked[0]} onChange={handleSingleChange(0)} />
         }
       />
-      <div className={styles.feeInfo}>
-        <p>
-          • 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료
-        </p>
-        <p>
-          • 공연 7-6일 전: <strong>10%</strong> 수수료
-        </p>
-        <p>
-          • 공연 5-4일 전: <strong>20%</strong> 수수료
-        </p>
-        <p>
-          • 공연 3-1일 전: <strong>30%</strong> 수수료
-        </p>
-        <p>
-          • 공연 당일: <strong>취소 불가</strong>
-        </p>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <div
+          style={{
+            minWidth: "300px",
+          }}
+          className={styles.warningSection}>
+
+          <div className={styles.feeInfo}
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              justifyContent: "space-between",
+              textAlign: "center",
+            }}
+          >
+            <div>
+              <p>
+                예매 당일 ~ 공연 8일 전:
+              </p>
+              <p>
+                공연 7-6일 전:
+              </p>
+              <p>
+                공연 5-4일 전:
+              </p>
+              <p>
+                공연 3-1일 전:
+              </p>
+              <p>
+                공연 당일:
+              </p>
+            </div>
+            <div>
+              <p>
+                <strong>0%</strong> 수수료
+              </p>
+              <p>
+                <strong>10%</strong> 수수료
+              </p>
+              <p>
+                <strong>20%</strong> 수수료
+              </p>
+              <p>
+                <strong>30%</strong> 수수료
+              </p>
+              <p>
+                <strong>취소 불가</strong>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
       <FormControlLabel
         required

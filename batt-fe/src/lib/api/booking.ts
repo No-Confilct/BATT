@@ -8,7 +8,7 @@ interface SeatApiResponse {
   grade: string;
   number: string;
   price: number;
-  status: string;
+  status: boolean;
   heldByUserId: string;
   x: number;
   y: number;
@@ -34,7 +34,7 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
     },
     x: apiRes.x,
     y: apiRes.y,
-    status: apiRes.status as "AVAILABLE" | "RESERVED",
+    status: apiRes.status,
   };
 };
 
@@ -42,7 +42,6 @@ export async function getSeats(scheduleId: number) {
   const res = await axios.get<SeatApiResponse[]>(
     `/api/v1/performance-schedules/${scheduleId}/seats`,
   );
-  console.log(res.data);
   return res.data.map(resToSeat);
 }
 
@@ -64,7 +63,7 @@ export async function releaseSeats(
   seats: number[]
 ) {
   const res = await axios.delete<SeatReleaseApiResponse>(
-    `/api/v1/performance-schecdules/${scheduleId}/seats/hold/${memberId}`,
+    `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
     {data : {seatsIds: seats} }
   )
   return res.data
