@@ -31,7 +31,7 @@ public class SeatService {
     
     return seats.stream()
         .map(seat -> {
-          Long heldByUserId = seatRedisService.getHoldingUser(seat.getId());
+          Long heldByUserId = seatRedisService.getHoldingUser(seat.getId(), performanceScheduleId);
           boolean isAvailable = determineAvailability(seat.getId(), performanceScheduleId, heldByUserId);
           
           return SeatResponse.of(seat, isAvailable, heldByUserId);
@@ -63,7 +63,7 @@ public class SeatService {
       return false;
     }
     
-    return seatRedisService.holdSeat(seatId, userId);
+    return seatRedisService.holdSeat(seatId, performanceScheduleId, userId);
   }
 
 
@@ -90,13 +90,13 @@ public class SeatService {
   }
 
   @Transactional
-  public SeatReleaseResponse releaseSeatHolds(List<Long> seatIds, Long userId) {
+  public SeatReleaseResponse releaseSeatHolds(List<Long> seatIds, Long performanceScheduleId, Long userId) {
     List<Long> releasedSeatIds = new ArrayList<>();
     List<Long> failedSeatIds = new ArrayList<>();
     
     for (Long seatId : seatIds) {
-      if (seatRedisService.isHeldBySameUser(seatId, userId)) {
-        seatRedisService.releaseSeat(seatId);
+      if (seatRedisService.isHeldBySameUser(seatId, performanceScheduleId, userId)) {
+        seatRedisService.releaseSeat(seatId, performanceScheduleId);
         releasedSeatIds.add(seatId);
       } else {
         failedSeatIds.add(seatId);

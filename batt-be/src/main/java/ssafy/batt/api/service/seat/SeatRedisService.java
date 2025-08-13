@@ -15,8 +15,8 @@ public class SeatRedisService {
   private static final String SEAT_HOLD_PREFIX = "seat:hold:";
   private static final Duration HOLD_DURATION = Duration.ofMinutes(1);
 
-  public boolean holdSeat(Long seatId, Long userId) {
-    String key = SEAT_HOLD_PREFIX + seatId;
+  public boolean holdSeat(Long seatId, Long performanceScheduleId, Long userId) {
+    String key = SEAT_HOLD_PREFIX + performanceScheduleId + ":" + seatId;
     
     Boolean success = redisTemplate.opsForValue()
         .setIfAbsent(key, userId, HOLD_DURATION);
@@ -24,26 +24,26 @@ public class SeatRedisService {
     return Boolean.TRUE.equals(success);
   }
 
-  public void releaseSeat(Long seatId) {
-    String key = SEAT_HOLD_PREFIX + seatId;
+  public void releaseSeat(Long seatId, Long performanceScheduleId) {
+    String key = SEAT_HOLD_PREFIX + performanceScheduleId + ":" + seatId;
     redisTemplate.delete(key);
   }
 
-  public Long getHoldingUser(Long seatId) {
-    String key = SEAT_HOLD_PREFIX + seatId;
+  public Long getHoldingUser(Long seatId, Long performanceScheduleId) {
+    String key = SEAT_HOLD_PREFIX + performanceScheduleId + ":" + seatId;
     Object userId = redisTemplate.opsForValue().get(key);
     
     return userId != null ? Long.valueOf(userId.toString()) : null;
   }
 
-  public boolean isHeldBySameUser(Long seatId, Long userId) {
-    Long holdingUserId = getHoldingUser(seatId);
+  public boolean isHeldBySameUser(Long seatId, Long performanceScheduleId, Long userId) {
+    Long holdingUserId = getHoldingUser(seatId, performanceScheduleId);
     return holdingUserId != null && holdingUserId.equals(userId);
   }
 
-  public void extendHold(Long seatId, Long userId) {
-    if (isHeldBySameUser(seatId, userId)) {
-      String key = SEAT_HOLD_PREFIX + seatId;
+  public void extendHold(Long seatId, Long performanceScheduleId, Long userId) {
+    if (isHeldBySameUser(seatId, performanceScheduleId, userId)) {
+      String key = SEAT_HOLD_PREFIX + performanceScheduleId + ":" + seatId;
       redisTemplate.expire(key, HOLD_DURATION);
     }
   }
