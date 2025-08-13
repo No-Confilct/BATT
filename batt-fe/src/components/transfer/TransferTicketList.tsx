@@ -13,7 +13,8 @@ import Swal from "sweetalert2";
 const TransferItem: React.FC<{
   transfer: Transfer;
   onTransferClick: (transfer: Transfer) => void;
-}> = ({ transfer, onTransferClick }) => {
+  isNew: boolean;
+}> = ({ transfer, onTransferClick, isNew }) => {
   const [remainingLabel, setRemainingLabel] = useState<string>("");
   const isClosed = transfer.status === "ENDED";
   const isEnded = remainingLabel === "마감됨";
@@ -88,7 +89,16 @@ const TransferItem: React.FC<{
             )
           ) : (
             <>
-              남은시간 <span className={styles.timer}>{remainingLabel}</span>
+              <div>
+                {isNew ? (
+                  <span style={{ color: "#ff3b30", fontWeight: 800 }}>NEW</span>
+                ) : (
+                  "남은시간"
+                )}
+              </div>
+              <div>
+                <span className={styles.timer}>{remainingLabel}</span>
+              </div>
             </>
           )}
         </div>
@@ -134,6 +144,7 @@ const TransferList: React.FC = () => {
   const eventSourceRef = useRef<EventSource | null>(null);
   const userCoins = useAuthStore((s) => s.coin);
   const memberId = useAuthStore((s) => s.memberId);
+  const [newIds, setNewIds] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     const fetchTransfers = async () => {
@@ -172,7 +183,24 @@ const TransferList: React.FC = () => {
           const idx = prev.findIndex(
             (t) => t.transferId === updated.transferId,
           );
-          if (idx === -1) return prev.concat(updated);
+          if (idx === -1) {
+            // 새로 들어온 데이터는 맨 위에 추가
+            // NEW 마크는 순간적으로만 표시되도록 상태에 기록
+            setNewIds((prevIds) => {
+              const next = new Set(prevIds);
+              next.add(updated.transferId);
+              // 8초 후 자동 제거
+              window.setTimeout(() => {
+                setNewIds((inner) => {
+                  const after = new Set(inner);
+                  after.delete(updated.transferId);
+                  return after;
+                });
+              }, 8000);
+              return next;
+            });
+            return [updated, ...prev];
+          }
           const next = prev.slice();
           next[idx] = { ...next[idx], ...updated };
           return next;
@@ -258,6 +286,7 @@ const TransferList: React.FC = () => {
             key={transfer.transferId}
             transfer={transfer}
             onTransferClick={handleOpenModal}
+            isNew={newIds.has(transfer.transferId)}
           />
         ))}
         {totalPages > 1 && (
