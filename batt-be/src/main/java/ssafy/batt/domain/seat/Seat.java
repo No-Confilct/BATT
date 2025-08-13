@@ -67,7 +67,7 @@ public class Seat extends BaseEntity {
   }
 
   public String generateFormattingSeatNumber() {
-    return String.format("%d층 %s %d열 %d번",
+    return String.format("%d층 %s구역 %d열 %d번",
         this.floor,
         this.zone,
         this.row,
