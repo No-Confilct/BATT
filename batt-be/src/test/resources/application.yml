@@ -2,14 +2,22 @@ spring:
   config:
     import:
       - application-secret.yml
-  # Test DB config
-  datasource:
-    url: jdbc:h2:mem:test
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
+    activate:
+      on-profile: local
 
-  # JPA Config
+  # Local DB config
+  datasource:
+    url: ${DATABASE.LOCAL.url}
+    username: ${DATABASE.LOCAL.username}
+    password: ${DATABASE.LOCAL.password}
+    driver-class-name: ${DATABASE.LOCAL.driver-class-name}
+
+  data:
+    redis:
+      host: ${REDIS.LOCAL.host}
+      port: ${REDIS.LOCAL.port}
+
+  # Local JPA config
   jpa:
     hibernate:
       ddl-auto: create-drop
@@ -17,12 +25,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
-    database-platform: org.hibernate.dialect.H2Dialect
-
-  data:
-    redis:
-      host: ${REDIS.LOCAL.host}
-      port: ${REDIS.LOCAL.port}
+        dialect: org.hibernate.dialect.PostgreSQLDialect
 
   security:
     oauth2:
@@ -76,3 +79,19 @@ jwt:
 host:
   allowed-origins: ${HOST.ALLOWED-ORIGINS}
   frontend: ${HOST.FRONTEND}
+
+# Logging config
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: INFO
+
+cookie:
+  domain: ${COOKIE.DOMAIN.LOCAL}
+  secure-mode: ${COOKIE.SECURE-MODE.LOCAL}
+
+performance:
+  scheduler:
+    status-update-interval: ${PERFORMANCE.SCHEDULER.STATUS-UPDATE-INTERVAL:60000}
+    end-update-interval: ${PERFORMANCE.SCHEDULER.END-UPDATE-INTERVAL:60000}
+    batch-size: ${PERFORMANCE.SCHEDULER.BATCH-SIZE:100}

@@ -14,8 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.api.service.bid.request.BidCreateServiceRequest;
 import ssafy.batt.api.service.coin.CoinService;
-import ssafy.batt.api.service.coin.response.CoinResponse;
 import ssafy.batt.api.service.transfer.TransferSseService;
+import ssafy.batt.api.service.transfer.info.TransferParticipantInfo;
 import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
 import ssafy.batt.common.exception.transfer.TransferException;
 import ssafy.batt.domain.bid.Bid;
@@ -46,13 +46,16 @@ public class BidService {
     validateTransferStatus(transfer.getStatus());
     validateBidPrice(request.coin(), transfer.getCurrentHighestBid());
 
+    TransferParticipantInfo participantInfo = new TransferParticipantInfo();
+
     bidRepository
         .findFirstByTransferIdOrderByBidAmountDesc(transferId).ifPresent(
             currentHighestBid -> {
               Member currentHighestBidder = memberRepository.findByEmail(currentHighestBid.getBidder().getEmail());
 
-              validateBidAlreadyExists(bidder.getEmail(), currentHighestBid.getBidder().getEmail());
               validateBidderIsNotTransferOwner(bidder.getEmail(), transfer.getSeller().getEmail());
+              validateBidAlreadyExists(bidder.getEmail(), currentHighestBid.getBidder().getEmail());
+              participantInfo.setHighestBidderId(bidder.getId());
               coinService.updateCoinTransaction(currentHighestBidder, currentHighestBid.getBidAmount(), BID_FAIL);
             }
         );
@@ -61,9 +64,9 @@ public class BidService {
     coinService.updateCoinTransaction(bidder, request.coin(), BID_SUCCESS);
     transfer.updateHighestBid(request.coin());
 
+    participantInfo.setTransferSellerId(transfer.getSeller().getId());
     Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
-    TransferDetailResponse transferDetailResponse = TransferDetailResponse
-        .from(transfer, transfer.getBooking(), new RemainCoinResponse(bidder.getCoinBalance()));
+    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking(), participantInfo);
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
 
     return new RemainCoinResponse(bidder.getCoinBalance());

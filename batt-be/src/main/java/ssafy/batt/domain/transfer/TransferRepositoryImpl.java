@@ -14,14 +14,17 @@ import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.core.types.dsl.NumberExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
+import java.util.Comparator;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import ssafy.batt.api.controller.transfer.TransferSortType;
+import ssafy.batt.api.service.transfer.info.TransferParticipantInfo;
 import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
 import ssafy.batt.api.service.transfer.response.TransferResponse;
+import ssafy.batt.domain.bid.Bid;
 
 @RequiredArgsConstructor
 public class TransferRepositoryImpl implements TransferRepositoryCustom {
@@ -91,7 +94,16 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
 
     List<TransferDetailResponse> content = transfers
         .stream()
-        .map(transfer -> TransferDetailResponse.from(transfer, transfer.getBooking(), null))
+        .map(transfer -> {
+          Long transferSellerId = transfer.getSeller().getId();
+          Long highestBidderId = transfer.getBids().stream()
+              .max(Comparator.comparing(Bid::getBidAmount))
+              .map(bid -> bid.getBidder().getId())
+              .orElse(null);
+
+          TransferParticipantInfo participantInfo = new TransferParticipantInfo(transferSellerId, highestBidderId);
+          return TransferDetailResponse.from(transfer, transfer.getBooking(), participantInfo);
+        })
         .toList();
 
     Long countResult = queryFactory
