@@ -1,4 +1,3 @@
-import { isAxiosError } from "axios";
 import type { SeatCoordinate } from "../../types/SeatCoordinate.ts";
 import apiClient from "../axios.ts";
 
@@ -14,15 +13,20 @@ interface SeatApiResponse {
   x: number;
   y: number;
 }
-interface SeatHoldApiResponse {
+interface SeatHoldSuccessResponse {
   heldSeatIds: number[];
   failedSeatIds: number[];
   holdExpiresAt: string;
+}
+interface SeatHoldFailResponse {
+  httpStatus: string;
+  code: string;
 }
 interface SeatReleaseApiResponse {
   releasedSeatIds: number[];
   failedSeatIds: number[];
 }
+type SeatHoldApiResponse = SeatHoldSuccessResponse | SeatHoldFailResponse;
 const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
   return {
     id: apiRes.seatId,
@@ -56,16 +60,15 @@ export async function holdSeats(
       `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
       { seatIds: seats },
     );
-    return { success: true, data: res.data};
-
-  } catch (error) {
-    if (isAxiosError(error) && error.response) {
-      return {
-        success: false,
-        code: error.response.data.code
-      }
+    if ("code" in res.data && res.data.code === "BATT703") {
+      return { success: false, code: res.data.code };
+    } else {
+      const successData = res.data as SeatHoldSuccessResponse;
+      return { success: true, data: successData };
     }
-    throw error;
+  } catch (error) {
+    console.error(error);
+    return { success: false, error };
   }
 }
 
@@ -74,9 +77,9 @@ export async function releaseSeats(
   memberId: number,
   seats: number[]
 ) {
-  const res = await axios.delete<SeatReleaseApiResponse>(
-    `/api/v1/performance-schedules/${scheduleId}/seats/hold/${memberId}`,
-    {data : {seatsIds: seats} }
+  const res = await axios.post<SeatReleaseApiResponse>(
+    `/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
+    {seatsIds: seats}
   )
   return res.data
 }
