@@ -83,6 +83,7 @@ const MainPage = () => {
 
   const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
     setSearchParams({ sort: sortType, page: value.toString() });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -124,7 +125,13 @@ const MainPage = () => {
       ) : (
         <MainPerformanceList performances={performances} />
       )}
-      <Pagination count={totalPages} page={page} onChange={handlePageChange} />
+      {performances.length > 0 && (
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={handlePageChange}
+        />
+      )}
     </Box>
   );
 };

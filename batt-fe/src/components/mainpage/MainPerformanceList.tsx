@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/joy";
 import React from "react";
 import MainPerformanceCard from "./MainPerformanceCard";
 import type { Performance } from "../../types/Performance";
+import { SentimentDissatisfied } from "@mui/icons-material";
 
 interface OwnProp {
   performances: Performance[];
@@ -23,7 +24,21 @@ const MainPerformanceList: React.FC<OwnProp> = ({ performances }) => {
       }}
     >
       {performances.length === 0 ? (
-        <Typography level={"body-lg"}>공연 정보가 없습니다.</Typography>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            my: "30px",
+          }}
+        >
+          <SentimentDissatisfied
+            sx={{
+              fontSize: { xs: "80px", md: "150px" },
+            }}
+          />
+          <Typography level={"body-lg"}>공연 정보가 없습니다.</Typography>
+        </Box>
       ) : (
         <Box
           sx={{
