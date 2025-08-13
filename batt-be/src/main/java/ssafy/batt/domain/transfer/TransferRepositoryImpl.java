@@ -41,31 +41,22 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
             performance.venueName,
             performance.performanceStartDate,
             performance.performanceEndDate,
-            transfer.count()
+            select(transfer.count())
+                .from(transfer)
+                .innerJoin(transfer.booking, booking)
+                .innerJoin(booking.performanceSchedule, performanceSchedule)
+                .where(performanceSchedule.performance.eq(performance)
+                    .and(transfer.status.eq(ACTIVE)))
         ))
         .from(performance)
-        .innerJoin(performance.schedules, performanceSchedule)
-        .innerJoin(performanceSchedule.bookings, booking)
-        .leftJoin(booking.transfers, transfer).on(getTransferStatusCaseExpression().eq(0))
-        .groupBy(
-            performance.id,
-            performance.posterImageUrl,
-            performance.title,
-            performance.venueName,
-            performance.performanceStartDate,
-            performance.performanceEndDate
-        )
         .orderBy(getOrderSpecifier(sortType))
         .offset(pageable.getOffset())
         .limit(pageable.getPageSize())
         .fetch();
 
     Long countResult = queryFactory
-        .select(transfer.count())
+        .select(performance.count())
         .from(performance)
-        .innerJoin(performance.schedules, performanceSchedule)
-        .innerJoin(performanceSchedule.bookings, booking)
-        .leftJoin(booking.transfers, transfer).on(getTransferStatusCaseExpression().eq(0))
         .fetchOne();
 
     long total = countResult != null ? countResult : 0L;
