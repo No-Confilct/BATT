@@ -1,10 +1,10 @@
 import Header from "../components/booking/Header.tsx";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
 import { useBlocker, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { getSeats, holdSeats } from "../lib/api/booking.ts";
+import { getSeats, holdSeats, releaseSeats } from "../lib/api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
 import { isAxiosError } from "axios";
 import { getPerformanceDetail } from "../lib/api/performances.ts";
@@ -31,7 +31,6 @@ export default function BookingPage() {
     scheduleId: scheduleId,
   };
   const [ shoudBlock, setShouldBlock ] = useState(true);
-  const isInternalNavigation = useRef(false);
   const [info, setInfo] = useState<BookingInfo>(bookingInfo);
   const [seats, setSeats] = useState<SeatCoordinate[]>([]);
   const [user, setUser] = useState<User | null>(null);
@@ -128,7 +127,6 @@ export default function BookingPage() {
         alert("이미 선택된 좌석입니다.");
         window.location.reload();
       }
-      console.log(result);
     } catch (error) {
       if (isAxiosError(error) && error.response?.status === 409) {
         alert("이미 선택된 좌석입니다.");
@@ -137,6 +135,17 @@ export default function BookingPage() {
       console.error(error);
     }
   };
+  const handleReleaseSeats = async () => {
+    try {
+      await releaseSeats(
+        scheduleId,
+        user?.id!,
+        info.selectedSeats.map((s) => s.seatId),
+      )
+    } catch (error) {
+      console.error("좌석 해제 중 오류 발생:", error);
+    }
+  }
   useEffect(() => {
     if (!holdExpiredTime) return;
     const updateTime = setInterval(() => {
@@ -166,6 +175,7 @@ export default function BookingPage() {
       navigate("/login");
       return;
     }
+    setShouldBlock(false);
     navigateInternal("/payment", { state: { bookingData: info, userInfo: user } });
   };
 
@@ -179,7 +189,9 @@ export default function BookingPage() {
         event.preventDefault();
         const confirmMessage = "선점한 좌석을 해제하고 페이지를 나가시겠습니까?";
         event.returnValue = confirmMessage; // Chrome에서 경고 메시지를 표시하기 위해 필요함
-        console.log("좌석 해제 api 호출1");
+        handleReleaseSeats();
+        console.log("좌석 해제");
+        console.log(info.selectedSeats)
         //   const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
         // if (confirmLeave) {
         //   console.log("좌석 해제2")
@@ -220,7 +232,8 @@ export default function BookingPage() {
     if (blocker.state === "blocked")  {
       const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
       if (confirmLeave) {
-        console.log("좌석 해제2")
+        handleReleaseSeats();
+        console.log("좌석 해제");
         blocker.proceed();
       } else {
         blocker.reset();
