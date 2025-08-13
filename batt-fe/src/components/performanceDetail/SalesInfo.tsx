@@ -1,87 +1,103 @@
+import { useEffect, useRef } from "react";
 import styles from "../../styles/SalesInfo.module.css";
 
+declare global {
+  interface Window {
+    naver: any;
+  }
+}
+
+// 멀티캠퍼스 역삼 근처 좌표
+const NAVER_MAP_CENTER = { lat: 37.5013, lng: 127.0369 };
+
 const SalesInfo = () => {
-  const cast = [
-    "박강현",
-    "고은성",
-    "정택운",
-    "이창섭",
-    "정선아",
-    "유리아",
-    "손승연",
-    "최민철",
-    "심재현",
-    "최정원",
-    "김나윤(하은섬)",
-    "이종문",
-    "전재현",
-    "박광선",
-    "조성린",
-  ].join(", ");
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const clientId = import.meta.env.VITE_NAVER_MAP_CLIENT_ID;
+
+  useEffect(() => {
+    // 컨테이너가 없으면 초기화 중단
+    if (!mapContainerRef.current) return;
+
+    // 지도 초기화 함수
+    const initializeMap = () => {
+      if (!window.naver || !window.naver.maps) return;
+
+      const center = new window.naver.maps.LatLng(
+        NAVER_MAP_CENTER.lat,
+        NAVER_MAP_CENTER.lng,
+      );
+
+      const map = new window.naver.maps.Map(mapContainerRef.current, {
+        center,
+        zoom: 16,
+      });
+
+      new window.naver.maps.Marker({
+        position: center,
+        map,
+      });
+    };
+
+    // 이미 네이버 맵 스크립트가 로드되어 있다면 바로 초기화
+    if (window.naver && window.naver.maps) {
+      initializeMap();
+      return;
+    }
+
+    // 환경변수에 키가 없으면 중단 (콘솔 확인용)
+    if (!clientId) {
+      console.error("VITE_NAVER_MAP_CLIENT_ID 가 설정되지 않았습니다.");
+      return;
+    }
+
+    // 동일 스크립트가 중복 로드되지 않도록 기존 것을 먼저 확인
+    const EXISTING_ID = "naver-maps-script";
+    const existing = document.getElementById(
+      EXISTING_ID,
+    ) as HTMLScriptElement | null;
+
+    if (existing) {
+      // 이미 추가됐으면 onload만 연결 후 종료
+      if (window.naver && window.naver.maps) {
+        initializeMap();
+      } else {
+        existing.addEventListener("load", initializeMap, { once: true });
+      }
+      return;
+    }
+
+    // 공식 문서 기준: oapi.map.naver.com 사용, ncpKeyId 파라미터 사용
+    const script = document.createElement("script");
+    script.id = EXISTING_ID;
+    script.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${clientId}`;
+    script.async = true;
+    script.defer = true;
+    script.addEventListener("load", initializeMap, { once: true });
+    script.addEventListener("error", () => {
+      console.error("네이버 지도 스크립트 로드 실패");
+    });
+    document.head.appendChild(script);
+
+    // 언마운트 시 리스너 제거 (스크립트는 유지)
+    return () => {
+      script.removeEventListener("load", initializeMap);
+    };
+  }, [clientId]);
 
   return (
     <div className={styles.container}>
       <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>기획사 정보</h2>
+        <h2 className={styles.sectionTitle}>공연장 정보</h2>
         <div className={styles.infoBlock}>
           <p>
-            <strong>주최:</strong> 충무아트센터, ㈜SBS
+            <strong>공연장 이름:</strong> 멀티캠퍼스 역삼 극장
           </p>
-          <p>
-            <strong>기획제작:</strong> ㈜쇼노트
-          </p>
-          <p>
-            <strong>공연문의:</strong> 02-3485-8700
-          </p>
+          {/* 지도가 보이려면 컨테이너에 고정 높이가 반드시 있어야 함 */}
+          <div
+            ref={mapContainerRef}
+            style={{ width: "100%", height: "360px", borderRadius: "8px" }}
+          />
         </div>
-      </div>
-
-      <div className={styles.section}>
-        <h2 className={styles.sectionTitle}>상품관련 정보</h2>
-        <table className={styles.infoTable}>
-          <tbody>
-            <tr>
-              <th className={styles.label}>주최/기획</th>
-              <td>(주)쇼노트</td>
-              <th className={styles.label}>고객문의</th>
-              <td>02-3485-8700</td>
-            </tr>
-            <tr>
-              <th className={styles.label}>공연시간</th>
-              <td>160 분(인터미션 : 20분)</td>
-              <th className={styles.label}>관람등급</th>
-              <td>14세 이상 관람가</td>
-            </tr>
-            <tr>
-              <th className={styles.label}>주연</th>
-              <td colSpan={3}>{cast}</td>
-            </tr>
-            <tr>
-              <th className={styles.label}>공연장소</th>
-              <td colSpan={3}>충무아트센터 대극장</td>
-            </tr>
-            <tr>
-              <th className={styles.label}>예매수수료</th>
-              <td>장당 2,000원</td>
-              <th className={styles.label}>배송료</th>
-              <td>현장수령 무료 (배송불가)</td>
-            </tr>
-            <tr>
-              <th className={styles.label}>유효기간/이용조건</th>
-              <td colSpan={3}>
-                2025.06.17~2025.09.21 예매한 공연 날짜, 회차에 한해 이용가능
-              </td>
-            </tr>
-            <tr>
-              <th className={styles.label}>예매취소조건</th>
-              <td colSpan={3}>
-                취소일자에 따라서 아래와 같이 취소수수료가 부과됩니다. 예매 일
-                기준보다 관람일 기준이 우선 적용됩니다. 단, 예매 당일 밤 12시
-                이전 취소 시에는 취소수수료가 없으며, 예매수수료도 환불됩니다.
-              </td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   );

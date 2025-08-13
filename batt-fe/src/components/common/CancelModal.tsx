@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./Modal.module.css";
 import Modal from "./Modal";
+import Swal from "sweetalert2";
 
 interface CancelModalProps {
   isOpen: boolean;
@@ -37,10 +38,10 @@ const CancelModal: React.FC<CancelModalProps> = ({
 
   const isBookingToday = () => {
     if (!bookingCreatedAt) return false;
-    
+
     const today = new Date();
     let bookingDate;
-    
+
     // bookingCreatedAt이 초 단위인지 밀리초 단위인지 확인
     if (bookingCreatedAt < 10000000000) {
       // 초 단위라면 밀리초로 변환
@@ -49,15 +50,21 @@ const CancelModal: React.FC<CancelModalProps> = ({
       // 이미 밀리초 단위
       bookingDate = new Date(bookingCreatedAt);
     }
-    
+
     // 날짜만 비교 (시간 제외)
-    const todayStr = today.getFullYear() + '-' + 
-                    String(today.getMonth() + 1).padStart(2, '0') + '-' + 
-                    String(today.getDate()).padStart(2, '0');
-    const bookingStr = bookingDate.getFullYear() + '-' + 
-                      String(bookingDate.getMonth() + 1).padStart(2, '0') + '-' + 
-                      String(bookingDate.getDate()).padStart(2, '0');
-    
+    const todayStr =
+      today.getFullYear() +
+      "-" +
+      String(today.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(today.getDate()).padStart(2, "0");
+    const bookingStr =
+      bookingDate.getFullYear() +
+      "-" +
+      String(bookingDate.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(bookingDate.getDate()).padStart(2, "0");
+
     return todayStr === bookingStr;
   };
 
@@ -127,9 +134,15 @@ const CancelModal: React.FC<CancelModalProps> = ({
           ) : (
             <div className={styles.currentFee}>
               {isBookingToday() ? (
-                <p>현재 취소 수수료: <strong>0%</strong> <span style={{ color: '#2196F3' }}>(예매 당일 무료)</span></p>
+                <p>
+                  현재 취소 수수료: <strong>0%</strong>{" "}
+                  <span style={{ color: "#2196F3" }}>(예매 당일 무료)</span>
+                </p>
               ) : (
-                <p>현재 취소 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)</p>
+                <p>
+                  현재 취소 수수료: <strong>{feePercentage}%</strong> (공연까지{" "}
+                  {daysUntil}일)
+                </p>
               )}
               <p>수수료: {feeAmount.toLocaleString()}원</p>
               <p>
@@ -172,11 +185,17 @@ const CancelModal: React.FC<CancelModalProps> = ({
           <button
             onClick={() => {
               if (feePercentage === -1) {
-                alert("공연 당일에는 취소가 불가합니다.");
+                Swal.fire({
+                  icon: "error",
+                  text: "공연 당일에는 취소가 불가합니다.",
+                });
                 return;
               }
               if (!cancelReason.trim()) {
-                alert("취소 사유를 입력해주세요.");
+                Swal.fire({
+                  icon: "error",
+                  text: "취소 사유를 입력해주세요.",
+                });
                 return;
               }
               onConfirm(cancelReason);

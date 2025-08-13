@@ -53,6 +53,7 @@ const Header = () => {
         alignItems: "center",
         justifySelf: "center",
         p: 0,
+        marginTop: "5px",
       }}
     >
       <Box

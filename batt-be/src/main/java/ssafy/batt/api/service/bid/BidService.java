@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.api.service.bid.request.BidCreateServiceRequest;
 import ssafy.batt.api.service.coin.CoinService;
+import ssafy.batt.api.service.coin.response.CoinResponse;
 import ssafy.batt.api.service.transfer.TransferSseService;
 import ssafy.batt.api.service.transfer.response.TransferDetailResponse;
 import ssafy.batt.common.exception.transfer.TransferException;
@@ -36,7 +37,7 @@ public class BidService {
   private final TransferSseService transferSseService;
 
   @Transactional
-  public void createBid(BidCreateServiceRequest request, Member bidder, Long transferId) {
+  public RemainCoinResponse createBid(BidCreateServiceRequest request, Member bidder, Long transferId) {
 
     Transfer transfer = transferRepository.findById(transferId).orElseThrow(
         () -> new TransferException(TRANSFER_NOT_FOUND)
@@ -64,5 +65,7 @@ public class BidService {
     TransferDetailResponse transferDetailResponse = TransferDetailResponse
         .from(transfer, transfer.getBooking(), new RemainCoinResponse(bidder.getCoinBalance()));
     transferSseService.sendUpdate(performanceId, transferDetailResponse);
+
+    return new RemainCoinResponse(bidder.getCoinBalance());
   }
 }

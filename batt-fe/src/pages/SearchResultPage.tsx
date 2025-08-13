@@ -15,6 +15,9 @@ const SearchResultPage = () => {
   const page = parseInt(searchParams.get("page") || "1", 10);
   const sortType = searchParams.get("sort") || "rating_desc";
 
+  const displayKeyword =
+    keyword.length > 30 ? `${keyword.slice(0, 30)}...` : keyword;
+
   const [totalPages, setTotalPages] = useState<number>(0);
   const [performances, setPerformances] = useState<Performance[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -79,7 +82,7 @@ const SearchResultPage = () => {
             mb: "20px",
           }}
         >
-          "<span style={{ color: "#4A4A8C" }}>{keyword}</span>" 검색결과
+          "<span style={{ color: "#4A4A8C" }}>{displayKeyword}</span>" 검색결과
         </Typography>
         <SortSelector setSortType={handleSortChange} currentSort={sortType} />
         {isLoading ? (

@@ -1,6 +1,6 @@
 import { Box, Button, Typography, Link } from "@mui/joy";
 
-const baseURL = import.meta.env.VITE_API_URL;
+const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 const LoginPage = () => {
   const handleKakaoLogin = async () => {

@@ -8,14 +8,15 @@ import {
   openTransfersSSE,
 } from "../../lib/api/transfers";
 import { useAuthStore } from "../../stores/authStore";
+import Swal from "sweetalert2";
 
 const TransferItem: React.FC<{
   transfer: Transfer;
   onTransferClick: (transfer: Transfer) => void;
 }> = ({ transfer, onTransferClick }) => {
-  const isClosed = transfer.status === "ENDED";
-
   const [remainingLabel, setRemainingLabel] = useState<string>("");
+  const isClosed = transfer.status === "ENDED";
+  const isEnded = remainingLabel === "마감됨";
 
   useEffect(() => {
     if (isClosed || transfer.transferEndDateTime == null) {
@@ -101,11 +102,11 @@ const TransferItem: React.FC<{
       <div className={styles.rightSection}>
         <span className={styles.participants}>
           {isClosed ? "최종" : "현재"}:{" "}
-          {transfer.currentHighestBid.toLocaleString()} 코인
+          {transfer.currentHighestBid.toLocaleString()} BATT
         </span>
         <button
           className={styles.actionButton}
-          disabled={isClosed}
+          disabled={isClosed || isEnded}
           onClick={() => onTransferClick(transfer)}
         >
           참여하기 &gt;
@@ -132,6 +133,7 @@ const TransferList: React.FC = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const eventSourceRef = useRef<EventSource | null>(null);
   const userCoins = useAuthStore((s) => s.coin);
+  const memberId = useAuthStore((s) => s.memberId);
 
   useEffect(() => {
     const fetchTransfers = async () => {
@@ -175,6 +177,26 @@ const TransferList: React.FC = () => {
           next[idx] = { ...next[idx], ...updated };
           return next;
         });
+
+        try {
+          if (memberId && updated.highestBidderId === memberId) {
+            Swal.fire({
+              icon: "info",
+              text: "현재 최고 입찰자입니다.",
+              timer: 1500,
+              showConfirmButton: false,
+            });
+          } else if (memberId && updated.transferSellerId === memberId) {
+            Swal.fire({
+              icon: "info",
+              text: "현재 이 양도의 판매자입니다.",
+              timer: 1500,
+              showConfirmButton: false,
+            });
+          }
+        } catch (e) {
+          console.error("SSE 오류", e);
+        }
       },
       onError: (e) => {
         console.error("SSE 오류", e);

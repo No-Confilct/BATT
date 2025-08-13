@@ -18,12 +18,14 @@ import LoginRedirectPage from "./pages/LoginRedirectPage";
 import ProtectRoute from "./lib/auth/ProtectRoute";
 import ReverseProtectRoute from "./lib/auth/ReverseProtectRouter";
 import NotFoundPage from "./pages/NotFoundPage";
+import Footer from "./components/Footer";
 
 const LayoutWithHeader = () => {
   return (
     <>
       <Header />
       <Outlet />
+      <Footer />
     </>
   );
 };

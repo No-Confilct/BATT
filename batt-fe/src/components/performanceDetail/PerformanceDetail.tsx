@@ -74,7 +74,7 @@ export default function BasicTabs({ performanceData }: PerformanceDetailProps) {
           }}
         >
           <Tab label="공연정보" {...a11yProps(0)} />
-          <Tab label="판매정보" {...a11yProps(1)} />
+          <Tab label="위치정보" {...a11yProps(1)} />
           <Tab label="관람후기" {...a11yProps(2)} />
         </Tabs>
       </Box>

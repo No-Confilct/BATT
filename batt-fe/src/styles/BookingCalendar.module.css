@@ -105,9 +105,10 @@
 }
 
 .timeButton {
-  width: 145px;
+  width: 130px;
   padding: 14px;
   border-radius: 12px;
+  justify-content: space-between;
   border: 1px solid #ddd;
   background-color: #fff;
   cursor: pointer;
@@ -119,8 +120,8 @@
 }
 
 .timeButton.selected {
-  background-color: #fff;
-  color: #4a4a8c;
+  background-color: #4a4a8c;
+  color: #fff;
   border-color: #4a4a8c;
   font-weight: 600;
 }
@@ -138,10 +139,10 @@
 }
 
 .reservationButton {
-  background-color: #4a4a8c;
-  color: white;
+  background-color: #fff;
+  color: #4a4a8c;
   border-radius: 12px;
-  border: 1px solid #4a4a8c;
+  border: 2px solid #4a4a8c;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
