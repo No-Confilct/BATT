@@ -32,11 +32,11 @@ const TransferPerformanceList = ({ performances }: Props) => {
           <ConfirmationNumber
             sx={{
               fontSize: { xs: "80px", md: "150px" },
-
             }}
           />
-          <Typography level={"body-lg"}>양도 진행 중인 공연 정보가 없습니다.</Typography>
-
+          <Typography level={"body-lg"}>
+            양도 진행 중인 공연 정보가 없습니다.
+          </Typography>
         </Box>
       ) : (
         <Box

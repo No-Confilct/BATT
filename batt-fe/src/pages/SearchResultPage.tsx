@@ -91,7 +91,13 @@ const SearchResultPage = () => {
           <ResultList performances={performances} />
         )}
       </Box>
-      {performances.length > 0 && <Pagination count={totalPages} page={page} onChange={handlePageChange} />}
+      {performances.length > 0 && (
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={handlePageChange}
+        />
+      )}
     </Box>
   );
 };

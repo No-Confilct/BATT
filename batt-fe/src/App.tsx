@@ -23,13 +23,15 @@ import Footer from "./components/Footer";
 const LayoutWithHeader = () => {
   return (
     <>
-      <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+      <div
+        style={{ height: "100vh", display: "flex", flexDirection: "column" }}
+      >
         <Header />
         <div style={{ flex: 1 }}>
           <Outlet />
-        </div >
+        </div>
         <Footer />
-      </div >
+      </div>
     </>
   );
 };
@@ -40,7 +42,10 @@ const router = createBrowserRouter([
       { path: "/", element: <MainPage /> },
       { path: "search", element: <SearchResultPage /> },
       { path: "transfer", element: <TransferPerformancePage /> },
-      { path: "transfer-performance/:performanceId", element: <TransferPage /> },
+      {
+        path: "transfer-performance/:performanceId",
+        element: <TransferPage />,
+      },
       { path: "performance/:performanceId", element: <PerformanceInfoPage /> },
     ],
   },

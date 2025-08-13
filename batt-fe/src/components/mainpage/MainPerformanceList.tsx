@@ -25,12 +25,12 @@ const MainPerformanceList: React.FC<OwnProp> = ({ performances }) => {
     >
       {performances.length === 0 ? (
         <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          my: "30px"
-        }}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            my: "30px",
+          }}
         >
           <SentimentDissatisfied
             sx={{
@@ -38,7 +38,6 @@ const MainPerformanceList: React.FC<OwnProp> = ({ performances }) => {
             }}
           />
           <Typography level={"body-lg"}>공연 정보가 없습니다.</Typography>
-
         </Box>
       ) : (
         <Box
