@@ -11,7 +11,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
 import ssafy.batt.domain.booking.Booking;
-import ssafy.batt.domain.booking.Status;
+import ssafy.batt.domain.booking.BookingStatus;
 
 @Getter
 @JsonInclude(NON_NULL)
@@ -35,13 +35,13 @@ public class BookingResponse {
 
   private String venueName;
 
-  private Status status;
+  private BookingStatus status;
 
   private Instant bookingCreatedAt;
 
   @Builder
   private BookingResponse(Long bookingId, String title, List<String> bookingNumbers, String orderId,
-      LocalDate performanceDate, LocalTime performanceTime, Integer seatCount, String venueName, Status status,
+      LocalDate performanceDate, LocalTime performanceTime, Integer seatCount, String venueName, BookingStatus status,
       Instant bookingCreatedAt) {
     this.bookingId = bookingId;
     this.title = title;

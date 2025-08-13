@@ -11,7 +11,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.booking.PaymentMethod;
-import ssafy.batt.domain.booking.Status;
+import ssafy.batt.domain.booking.BookingStatus;
 import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.seat.Grade;
 
@@ -34,7 +34,7 @@ public class BookingDetailResponse {
 
   private Instant cancellationDeadline;
   private String memberName;
-  private Status status;
+  private BookingStatus status;
   private PaymentMethod paymentMethod;
   private int totalAmount;
   private int seatCount;
@@ -74,5 +74,4 @@ public class BookingDetailResponse {
             ).toList()
     );
   }
-
 }

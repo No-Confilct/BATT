@@ -7,8 +7,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.payment.request.PaymentSuccessRequest;
+import ssafy.batt.common.exception.seat.SeatErrorCode;
+import ssafy.batt.common.exception.seat.SeatException;
 import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booingSeat.BookingSeatRepository;
+import ssafy.batt.domain.booingSeat.BookingSeatStatus;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.seat.Seat;
 import ssafy.batt.domain.seat.SeatRepository;
@@ -25,8 +28,8 @@ public class SeatReservationService {
 
   public void validateSeatAvailability(List<Long> seatIds) {
     for (Long seatId : seatIds) {
-      if (bookingSeatRepository.existsBySeatId(seatId)) {
-        throw new RuntimeException("이미 예약된 좌석입니다. seatId: " + seatId);
+      if (bookingSeatRepository.existsBySeatIdAndStatus(seatId, BookingSeatStatus.RESERVED)) {
+        throw new SeatException(SeatErrorCode.SEAT_ALREADY_RESERVED);
       }
     }
     log.info("좌석 예약 가능 확인 완료 - seatIds: {}", seatIds);
@@ -37,7 +40,7 @@ public class SeatReservationService {
     List<Seat> seats = seatRepository.findAllById(request.seatIds());
 
     if (seats.size() != request.seatIds().size()) {
-      throw new RuntimeException("일부 좌석을 찾을 수 없습니다.");
+      throw new SeatException(SeatErrorCode.SEAT_NOT_FOUND);
     }
 
     for (Seat seat : seats) {

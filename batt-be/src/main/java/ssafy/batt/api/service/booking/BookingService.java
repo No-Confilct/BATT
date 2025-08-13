@@ -1,8 +1,8 @@
 package ssafy.batt.api.service.booking;
 
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
-import static ssafy.batt.domain.booking.Status.TRANSFERRED;
-import static ssafy.batt.domain.booking.Status.TRANSFER_FAILED_AUTO_CANCELLED;
+import static ssafy.batt.domain.booking.BookingStatus.TRANSFERRED;
+import static ssafy.batt.domain.booking.BookingStatus.TRANSFER_FAILED_AUTO_CANCELLED;
 import static ssafy.batt.domain.coin.Coin.calculateTransferRewardPoint;
 import static ssafy.batt.domain.coin.TransactionType.TRANSFER_FAIL;
 import static ssafy.batt.domain.coin.TransactionType.TRANSFER_SUCCESS;

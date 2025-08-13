@@ -1,5 +1,5 @@
 package ssafy.batt.domain.seat;
 
-public enum Status {
+public enum SeatStatus {
   AVAILABLE, RESERVED
 }

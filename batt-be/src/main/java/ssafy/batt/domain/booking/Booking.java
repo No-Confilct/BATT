@@ -5,9 +5,9 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 import static java.time.Instant.now;
 import static lombok.AccessLevel.PROTECTED;
 import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
-import static ssafy.batt.domain.booking.Status.CONFIRMED;
-import static ssafy.batt.domain.booking.Status.PENDING;
-import static ssafy.batt.domain.booking.Status.USER_CANCELLED;
+import static ssafy.batt.domain.booking.BookingStatus.CONFIRMED;
+import static ssafy.batt.domain.booking.BookingStatus.PENDING;
+import static ssafy.batt.domain.booking.BookingStatus.USER_CANCELLED;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -51,7 +51,7 @@ public class Booking extends BaseEntity {
   private Integer totalAmount;
 
   @Enumerated(STRING)
-  private Status status = CONFIRMED;
+  private BookingStatus status = CONFIRMED;
 
   @Enumerated(STRING)
   private PaymentMethod paymentMethod;
@@ -94,7 +94,7 @@ public class Booking extends BaseEntity {
     this.performanceSchedule = performanceSchedule;
   }
 
-  public void updateBookingStatus(Status updateStatus) {
+  public void updateBookingStatus(BookingStatus updateStatus) {
     this.status = updateStatus;
   }
 
@@ -104,7 +104,7 @@ public class Booking extends BaseEntity {
     this.cancellationFee = cancellationFee;
   }
 
-  private Booking(String orderId, Integer seatCount, Integer totalAmount, Status status, Member member,
+  private Booking(String orderId, Integer seatCount, Integer totalAmount, BookingStatus status, Member member,
       PerformanceSchedule performanceSchedule) {
     this.orderId = orderId;
     this.seatCount = seatCount;

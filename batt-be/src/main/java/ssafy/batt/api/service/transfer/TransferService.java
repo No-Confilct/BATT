@@ -4,7 +4,7 @@ import static java.time.ZoneId.systemDefault;
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_TRANSFER_DUPLICATE_REGISTRATION;
 import static ssafy.batt.common.validate.transfer.TransferValidator.validateTransferEndDateTime;
-import static ssafy.batt.domain.booking.Status.TRANSFER_PENDING;
+import static ssafy.batt.domain.booking.BookingStatus.TRANSFER_PENDING;
 
 import java.time.Instant;
 import lombok.RequiredArgsConstructor;
