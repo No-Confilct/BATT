@@ -117,6 +117,10 @@ export default function BookingPage() {
     }, 3000)
   }
 
+  const handleGoBack = function () {
+    navigate(`/performance/${performanceId}`, {replace: true});
+  }
+
   const handleHoldSeats = async () => {
 
     const result = await holdSeats(
@@ -153,7 +157,6 @@ export default function BookingPage() {
         memberId,
         savedSeats.map((s) => s.seatId),
       )
-      alert(`좌석 해제 API 호출: ${savedSeats.map(s => s.seatId).join(", ")}`);
       console.log(savedSeats)
     } catch (error) {
       console.error("좌석 해제 중 오류 발생:", error);
@@ -315,6 +318,7 @@ export default function BookingPage() {
             selectedSeats={info.selectedSeats}
             setInfo={setInfo}
             onClick={handleHoldSeats}
+            handlePrevBtn={handleGoBack}
           />
         )}
         {step === "confirm" && user && (
