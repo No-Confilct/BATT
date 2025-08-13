@@ -51,7 +51,7 @@ public class SeatController {
       @PathVariable Long memberId,
       @RequestBody SeatReleaseRequest request) {
     
-    SeatReleaseResponse response = seatService.releaseSeatHolds(request.getSeatIds(), memberId);
+    SeatReleaseResponse response = seatService.releaseSeatHolds(request.getSeatIds(), performanceScheduleId, memberId);
     return ResponseEntity.ok().body(response);
   }
 
