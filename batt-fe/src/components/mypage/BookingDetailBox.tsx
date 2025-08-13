@@ -48,11 +48,22 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         return "-";
       }
 
-      const dateStr = date.toISOString().split("T")[0];
-      const timeStr = date.toTimeString().split(" ")[0];
-      const [hours, minutes] = timeStr.split(":");
-
-      return `${dateStr} ${hours}:${minutes}`;
+      const formatter = new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      const parts = formatter
+        .formatToParts(date)
+        .reduce<Record<string, string>>((acc, p: Intl.DateTimeFormatPart) => {
+          acc[p.type] = p.value;
+          return acc;
+        }, {});
+      return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
     } catch {
       return "-";
     }
