@@ -42,10 +42,7 @@ const router = createBrowserRouter([
       { path: "/", element: <MainPage /> },
       { path: "search", element: <SearchResultPage /> },
       { path: "transfer", element: <TransferPerformancePage /> },
-      {
-        path: "transfer-performance/:performanceId",
-        element: <TransferPage />,
-      },
+      { path: "transfer-performance/:performanceId", element: <TransferPage /> },
       { path: "performance/:performanceId", element: <PerformanceInfoPage /> },
     ],
   },
