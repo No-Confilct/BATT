@@ -8,5 +8,7 @@ import org.springframework.stereotype.Repository;
 public interface SeatRepository extends JpaRepository<Seat, Long> {
 
   List<Seat> findByPerformanceScheduleId(Long performanceScheduleId);
+  
+  List<Seat> findAllByOrderByIdAsc();
 
 }

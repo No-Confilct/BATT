@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import ssafy.batt.domain.seat.Grade;
 import ssafy.batt.domain.seat.Seat;
-import ssafy.batt.domain.seat.Status;
 
 @Getter
 @AllArgsConstructor
@@ -16,10 +15,10 @@ public class SeatResponse {
   private Integer price;
   private Integer x;
   private Integer y;
-  private Status status;
+  private Boolean status;
   private Long heldByUserId;
 
-  public static SeatResponse of(Seat seat, Status effectiveStatus, Long heldByUserId) {
+  public static SeatResponse of(Seat seat, Boolean isAvailable, Long heldByUserId) {
     return new SeatResponse(
         seat.getId(),
         seat.generateFormattingSeatNumber(),
@@ -27,7 +26,7 @@ public class SeatResponse {
         seat.getPrice(),
         seat.getX(),
         seat.getY(),
-        effectiveStatus,
+        isAvailable,
         heldByUserId
     );
   }

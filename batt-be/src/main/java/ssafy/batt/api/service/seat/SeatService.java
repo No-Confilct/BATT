@@ -7,11 +7,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.seat.response.SeatHoldResponse;
+import ssafy.batt.api.controller.seat.response.SeatReleaseResponse;
 import ssafy.batt.api.controller.seat.response.SeatResponse;
-import ssafy.batt.common.exception.SeatHoldException;
+import ssafy.batt.common.exception.seat.SeatErrorCode;
+import ssafy.batt.common.exception.seat.SeatException;
+import ssafy.batt.domain.booingSeat.BookingSeatRepository;
+import ssafy.batt.domain.booking.BookingStatus;
+import ssafy.batt.domain.seat.SeatStatus;
 import ssafy.batt.domain.seat.Seat;
 import ssafy.batt.domain.seat.SeatRepository;
-import ssafy.batt.domain.seat.Status;
 
 @Service
 @RequiredArgsConstructor
@@ -20,59 +24,56 @@ public class SeatService {
 
   private final SeatRepository seatRepository;
   private final SeatRedisService seatRedisService;
+  private final BookingSeatRepository bookingSeatRepository;
 
   public List<SeatResponse> getSeatsByPerformanceScheduleId(Long performanceScheduleId) {
-    List<Seat> seats = seatRepository.findByPerformanceScheduleId(performanceScheduleId);
+    List<Seat> seats = seatRepository.findAllByOrderByIdAsc();
     
     return seats.stream()
         .map(seat -> {
           Long heldByUserId = seatRedisService.getHoldingUser(seat.getId());
-          Status effectiveStatus = determineEffectiveStatus(seat.getStatus(), heldByUserId);
+          boolean isAvailable = determineAvailability(seat.getId(), performanceScheduleId, heldByUserId);
           
-          return SeatResponse.of(seat, effectiveStatus, heldByUserId);
+          return SeatResponse.of(seat, isAvailable, heldByUserId);
         })
         .toList();
   }
 
-  private Status determineEffectiveStatus(Status dbStatus, Long heldByUserId) {
-    if (dbStatus == Status.RESERVED || heldByUserId != null) {
-      return Status.RESERVED;
+  private boolean determineAvailability(Long seatId, Long performanceScheduleId, Long heldByUserId) {
+
+    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+        seatId, performanceScheduleId, BookingStatus.CONFIRMED);
+    
+    if (isConfirmed || heldByUserId != null) {
+      return false;
     } else {
-      return Status.AVAILABLE;
+      return true;
     }
   }
 
   @Transactional
-  public boolean holdSeat(Long seatId, Long userId) {
+  public boolean holdSeat(Long seatId, Long performanceScheduleId, Long userId) {
     Seat seat = seatRepository.findById(seatId)
-        .orElseThrow(() -> new IllegalArgumentException("좌석을 찾을 수 없습니다."));
+        .orElseThrow(() -> new SeatException(SeatErrorCode.SEAT_NOT_FOUND));
     
-    if (seat.getStatus() == Status.RESERVED) {
+    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+        seatId, performanceScheduleId, BookingStatus.CONFIRMED);
+    
+    if (isConfirmed) {
       return false;
     }
     
     return seatRedisService.holdSeat(seatId, userId);
   }
 
-  @Transactional
-  public void releaseSeat(Long seatId, Long userId) {
-    if (seatRedisService.isHeldBySameUser(seatId, userId)) {
-      seatRedisService.releaseSeat(seatId);
-    }
-  }
 
   @Transactional
-  public void extendSeatHold(Long seatId, Long userId) {
-    seatRedisService.extendHold(seatId, userId);
-  }
-
-  @Transactional
-  public SeatHoldResponse holdSeats(List<Long> seatIds, Long userId) {
+  public SeatHoldResponse holdSeats(List<Long> seatIds, Long performanceScheduleId, Long userId) {
     List<Long> heldSeatIds = new ArrayList<>();
     List<Long> failedSeatIds = new ArrayList<>();
     
     for (Long seatId : seatIds) {
-      if (holdSeat(seatId, userId)) {
+      if (holdSeat(seatId, performanceScheduleId, userId)) {
         heldSeatIds.add(seatId);
       } else {
         failedSeatIds.add(seatId);
@@ -80,12 +81,29 @@ public class SeatService {
     }
     
     if (!failedSeatIds.isEmpty()) {
-      throw new SeatHoldException("요청하신 좌석 중 일부가 이미 다른 사용자에게 점유되었습니다.");
+      throw new SeatException(SeatErrorCode.SEAT_ALREADY_HELD);
     }
     
     Instant holdExpiresAt = Instant.now().plus(seatRedisService.getHoldDuration());
     
-    return new SeatHoldResponse(heldSeatIds, failedSeatIds, holdExpiresAt);
+    return new SeatHoldResponse(performanceScheduleId, heldSeatIds, failedSeatIds, holdExpiresAt);
+  }
+
+  @Transactional
+  public SeatReleaseResponse releaseSeatHolds(List<Long> seatIds, Long userId) {
+    List<Long> releasedSeatIds = new ArrayList<>();
+    List<Long> failedSeatIds = new ArrayList<>();
+    
+    for (Long seatId : seatIds) {
+      if (seatRedisService.isHeldBySameUser(seatId, userId)) {
+        seatRedisService.releaseSeat(seatId);
+        releasedSeatIds.add(seatId);
+      } else {
+        failedSeatIds.add(seatId);
+      }
+    }
+    
+    return new SeatReleaseResponse(releasedSeatIds, failedSeatIds);
   }
 
 }

@@ -4,7 +4,7 @@ import static java.time.ZoneId.systemDefault;
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_TRANSFER_DUPLICATE_REGISTRATION;
 import static ssafy.batt.common.validate.transfer.TransferValidator.validateTransferEndDateTime;
-import static ssafy.batt.domain.booking.Status.TRANSFER_PENDING;
+import static ssafy.batt.domain.booking.BookingStatus.TRANSFER_PENDING;
 
 import java.time.Instant;
 import lombok.RequiredArgsConstructor;
@@ -64,7 +64,7 @@ public class TransferService {
 
     booking.updateBookingStatus(TRANSFER_PENDING);
     Transfer transfer = transferRepository.save(Transfer.from(member, booking, transferEndDateTime));
-    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking, null);
+    TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, booking);
     Long performanceId = booking.getPerformanceSchedule().getPerformance().getId();
 
     transferSseService.sendUpdate(performanceId, transferDetailResponse);

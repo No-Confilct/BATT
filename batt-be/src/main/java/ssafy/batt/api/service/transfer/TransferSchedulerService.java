@@ -33,7 +33,7 @@ public class TransferSchedulerService {
     try {
       transfer.closeTransfer();
       transferRepository.save(transfer);
-      TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking(), null);
+      TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking());
       bookingService.updateBookingDetailsAfterTransfer(transfer);
 
       Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
