@@ -18,6 +18,10 @@ interface SeatHoldApiResponse {
   failedSeatIds: number[];
   holdExpiresAt: string;
 }
+interface SeatReleaseApiResponse {
+  releasedSeatIds: number[];
+  failedSeatIds: number[];
+}
 const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
   return {
     id: apiRes.seatId,
@@ -52,6 +56,18 @@ export async function holdSeats(
     { seatIds: seats },
   );
   return res.data;
+}
+
+export async function releaseSeats(
+  scheduleId:number,
+  memberId: number,
+  seats: number[]
+) {
+  const res = await axios.delete<SeatReleaseApiResponse>(
+    `/api/v1/performance-schecdules/${scheduleId}/seats/hold/${memberId}`,
+    {data : {seatsIds: seats} }
+  )
+  return res.data
 }
 
 export async function createOrderId() {
