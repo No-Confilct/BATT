@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import ChoosingSeats from "../components/booking/ChoosingSeats/organism/ChoosingSeats.tsx";
 import type { BookingInfo } from "../types/BookingInfo.ts";
 import Confirmation from "../components/booking/CheckingInfo/organims/Confirmation.tsx";
-import { useBlocker, useNavigate, useSearchParams } from "react-router-dom";
+import { useBlocker, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { getSeats, holdSeats } from "../lib/api/booking.ts";
 import type { SeatCoordinate } from "../types/SeatCoordinate.ts";
 import { isAxiosError } from "axios";
@@ -15,6 +15,7 @@ import type { User } from "../types/User.ts";
 
 export default function BookingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const scheduleId = Number(sessionStorage.getItem("scheduleId"));
   const performanceId = Number(sessionStorage.getItem("performanceId"));
   const performanceDate = sessionStorage.getItem("performanceDate");
@@ -29,6 +30,8 @@ export default function BookingPage() {
     theater: "예술의 전당",
     scheduleId: scheduleId,
   };
+  const [ shoudBlock, setShouldBlock ] = useState(true);
+  const isInternalNavigation = useRef(false);
   const [info, setInfo] = useState<BookingInfo>(bookingInfo);
   const [seats, setSeats] = useState<SeatCoordinate[]>([]);
   const [user, setUser] = useState<User | null>(null);
@@ -97,6 +100,16 @@ export default function BookingPage() {
     getPerformanceData();
     getSeatData();
   }, [performanceId, scheduleId, performanceDate, performanceTime]);
+  
+  const navigateInternal = (path: string, options?: any) => {
+    setShouldBlock(false);
+    navigate(path, options)
+
+    setTimeout(() => {
+      setShouldBlock(true);
+    }, 100)
+  }
+  
   const handleHoldSeats = async () => {
     try {
       const result = await holdSeats(
@@ -105,9 +118,12 @@ export default function BookingPage() {
         info.selectedSeats.map((s) => s.seatId),
       );
       if (result.failedSeatIds.length === 0) {
+        setShouldBlock(false);
         navigate("/booking?step=confirm");
-        isInternalNavigation.current = true
         setExpiredTime(new Date(Number(result.holdExpiresAt) * 1000));
+        setTimeout(() => {
+      setShouldBlock(true);
+    }, 100)
       } else {
         alert("이미 선택된 좌석입니다.");
         window.location.reload();
@@ -150,30 +166,82 @@ export default function BookingPage() {
       navigate("/login");
       return;
     }
-    navigate("/payment", { state: { bookingData: info, userInfo: user } });
+    navigateInternal("/payment", { state: { bookingData: info, userInfo: user } });
   };
 
-  const isInternalNavigation = useRef(false);
+
   useEffect(() => {
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (!isInternalNavigation.current) {
-        console.log("좌석 해제 api 호출");
-        
+    const handleBeforeUnload = async (event: BeforeUnloadEvent) => {
+      if (shoudBlock) {
+        // 동기 호출이어야 브라우저가 닫히기 전에 실행됨
+        // 근데 굳이 동기 호출이어야 할까?
+        //동기는 navigator.sendBeacon()을 사용해야 함
+        event.preventDefault();
+        const confirmMessage = "선점한 좌석을 해제하고 페이지를 나가시겠습니까?";
+        event.returnValue = confirmMessage; // Chrome에서 경고 메시지를 표시하기 위해 필요함
+        console.log("좌석 해제 api 호출1");
+        //   const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
+        // if (confirmLeave) {
+        //   console.log("좌석 해제2")
+        //   return false;
+        // } else {
+        //   return true;
+        // }
+        return confirmMessage
       }
-    }
+    };
+
+    // const handlePopState = async (e: PopStateEvent) => {
+    //   if (!isInternalNavigation.current) {
+    //     window.history.pushState(null, "", location.pathname);
+    //     const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
+    //     if (confirmLeave) {
+    //       console.log("좌석 해제2")
+    //       window.history.back()
+    //     }
+    //   }
+
+    // }
 
     window.addEventListener("beforeunload", handleBeforeUnload)
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload)
-  }, [])
+    // window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload)
+      // window.removeEventListener("popstate", handlePopState);
+    }
+  }, [location.pathname]);
 
-  // const blocker = useBlocker(({ currentLocation: _current, nextLocation: _next}) => {
-  //   if (!isInternalNavigation.current) {
-  //     console.log("좌석 해제 api 호출");
-  //     return true;
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) => {
+      return shoudBlock && currentLocation.pathname !== nextLocation.pathname
+    }
+  )
+  useEffect(() => {
+    if (blocker.state === "blocked")  {
+      const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
+      if (confirmLeave) {
+        console.log("좌석 해제2")
+        blocker.proceed();
+      } else {
+        blocker.reset();
+      }
+    }
+  }, [blocker.state])
+  // const blockerFunction = () => {
+  //   if (isInternalNavigation.current) {
+  //     // 내부 네비게이션이면 차단 안함
+  //     isInternalNavigation.current = false;
+  //     return false;
   //   }
-  //   // const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?")
-  //   // if (confirm )
-  // })
+  //   const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
+  //     if (confirmLeave) {
+  //       console.log("좌석 해제2")
+  //       return false;
+  //     } else {
+  //       return true;
+  //     }
+  // }
+  // const blocker = useBlocker(blockerFunction);
 
   const [searchParams] = useSearchParams();
   const step = searchParams.get("step") || "seat";
@@ -185,9 +253,6 @@ export default function BookingPage() {
     <div
       style={{
         height: "100vh",
-        // display: "flex",
-        // flexDirection: "column",
-        // overflow: "hidden"
       }}
     >
       <Header

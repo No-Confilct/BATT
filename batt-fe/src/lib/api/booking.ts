@@ -8,7 +8,7 @@ interface SeatApiResponse {
   grade: string;
   number: string;
   price: number;
-  status: string;
+  status: boolean;
   heldByUserId: string;
   x: number;
   y: number;
@@ -23,6 +23,7 @@ interface SeatReleaseApiResponse {
   failedSeatIds: number[];
 }
 const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
+  console.log(apiRes)
   return {
     id: apiRes.seatId,
     seat: {
@@ -34,11 +35,12 @@ const resToSeat = (apiRes: SeatApiResponse): SeatCoordinate => {
     },
     x: apiRes.x,
     y: apiRes.y,
-    status: apiRes.status as "AVAILABLE" | "RESERVED",
+    status: apiRes.status,
   };
 };
 
 export async function getSeats(scheduleId: number) {
+  console.log(scheduleId)
   const res = await axios.get<SeatApiResponse[]>(
     `/api/v1/performance-schedules/${scheduleId}/seats`,
   );
