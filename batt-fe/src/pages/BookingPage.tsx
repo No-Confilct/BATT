@@ -20,7 +20,8 @@ export default function BookingPage() {
   const performanceId = Number(sessionStorage.getItem("performanceId"));
   const performanceDate = sessionStorage.getItem("performanceDate");
   const performanceTime = sessionStorage.getItem("performanceTime");
-
+  const [searchParams] = useSearchParams();
+  const step = searchParams.get("step") || "seat";
   const bookingInfo: BookingInfo = {
     selectedSeats: [],
     date: "2023-10-01",
@@ -30,7 +31,7 @@ export default function BookingPage() {
     theater: "예술의 전당",
     scheduleId: scheduleId,
   };
-  const [ shoudBlock, setShouldBlock ] = useState(true);
+  const [shoudBlock, setShouldBlock] = useState(true);
   const [info, setInfo] = useState<BookingInfo>(bookingInfo);
   const [seats, setSeats] = useState<SeatCoordinate[]>([]);
   const [user, setUser] = useState<User | null>(null);
@@ -51,6 +52,11 @@ export default function BookingPage() {
     },
     enabled: !!memberId,
   });
+  useEffect(() => {
+    if (step==="confirm") {
+      window.location.replace("/booking");
+    }
+  }, [])
   useEffect(() => {
     if (isError) {
       console.error("사용자 정보를 불러오는 데 실패했습니다.");
@@ -99,16 +105,16 @@ export default function BookingPage() {
     getPerformanceData();
     getSeatData();
   }, [performanceId, scheduleId, performanceDate, performanceTime]);
-  
+
   const navigateInternal = (path: string, options?: any) => {
     setShouldBlock(false);
     navigate(path, options)
 
     setTimeout(() => {
       setShouldBlock(true);
-    }, 100)
+    }, 3000)
   }
-  
+
   const handleHoldSeats = async () => {
     try {
       const result = await holdSeats(
@@ -121,8 +127,8 @@ export default function BookingPage() {
         navigate("/booking?step=confirm");
         setExpiredTime(new Date(Number(result.holdExpiresAt) * 1000));
         setTimeout(() => {
-      setShouldBlock(true);
-    }, 100)
+          setShouldBlock(true);
+        }, 3000)
       } else {
         alert("이미 선택된 좌석입니다.");
         window.location.reload();
@@ -192,72 +198,39 @@ export default function BookingPage() {
         handleReleaseSeats();
         console.log("좌석 해제");
         console.log(info.selectedSeats)
-        //   const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
-        // if (confirmLeave) {
-        //   console.log("좌석 해제2")
-        //   return false;
-        // } else {
-        //   return true;
-        // }
         return confirmMessage
       }
     };
 
-    // const handlePopState = async (e: PopStateEvent) => {
-    //   if (!isInternalNavigation.current) {
-    //     window.history.pushState(null, "", location.pathname);
-    //     const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
-    //     if (confirmLeave) {
-    //       console.log("좌석 해제2")
-    //       window.history.back()
-    //     }
-    //   }
-
-    // }
-
     window.addEventListener("beforeunload", handleBeforeUnload)
-    // window.addEventListener("popstate", handlePopState);
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload)
-      // window.removeEventListener("popstate", handlePopState);
     }
   }, [location.pathname]);
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) => {
+      if (nextLocation.pathname === "/payment") return false; 
       return shoudBlock && currentLocation.pathname !== nextLocation.pathname
     }
   )
   useEffect(() => {
-    if (blocker.state === "blocked")  {
+    if (blocker.state === "blocked") {
       const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
       if (confirmLeave) {
-        handleReleaseSeats();
-        console.log("좌석 해제");
-        blocker.proceed();
+        (async () => {
+          
+          await handleReleaseSeats();
+          console.log("좌석 해제");
+          blocker.proceed();
+        })
       } else {
         blocker.reset();
       }
     }
   }, [blocker.state])
-  // const blockerFunction = () => {
-  //   if (isInternalNavigation.current) {
-  //     // 내부 네비게이션이면 차단 안함
-  //     isInternalNavigation.current = false;
-  //     return false;
-  //   }
-  //   const confirmLeave = window.confirm("선점한 좌석을 해제하고 페이지를 나가시겠습니까?");
-  //     if (confirmLeave) {
-  //       console.log("좌석 해제2")
-  //       return false;
-  //     } else {
-  //       return true;
-  //     }
-  // }
-  // const blocker = useBlocker(blockerFunction);
 
-  const [searchParams] = useSearchParams();
-  const step = searchParams.get("step") || "seat";
+  
 
   if (loading) {
     return <div>로딩 중.....</div>;

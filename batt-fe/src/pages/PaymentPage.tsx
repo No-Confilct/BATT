@@ -55,7 +55,7 @@ export default function PaymentPage() {
         const error = err as { code?: string; message?: string };
         if (error?.code === "USER_CANCEL") {
           console.log("사용자가 결제를 취소했습니다.");
-          navigate(`/booking`);
+          navigate(`/booking`, {replace: true});
         }
       }
     }
@@ -63,6 +63,18 @@ export default function PaymentPage() {
     sessionStorage.setItem("userInfo", JSON.stringify(userInfo));
     runPayment();
   }, []);
+  useEffect(() => {
+    const handlePopState = () => {
+      const confirmCancle = window.confirm("결제를 취소하시겠습니까?")
+      if (confirmCancle) {
+        navigate(`/booking`, { replace: true });
+      } else {
+        window.history.pushState(null, "", window.location.href);
+      }
+    }
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [navigate])
   return (
     <div>
       <p>결제 진행 중</p>
