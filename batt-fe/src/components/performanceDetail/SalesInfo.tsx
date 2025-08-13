@@ -90,9 +90,8 @@ const SalesInfo = () => {
         <h2 className={styles.sectionTitle}>공연장 정보</h2>
         <div className={styles.infoBlock}>
           <p>
-            <strong>공연장 이름:</strong> 멀티캠퍼스 역삼 극장
+            <strong>공연장 이름:</strong> 멀티 아트센터 역삼
           </p>
-          {/* 지도가 보이려면 컨테이너에 고정 높이가 반드시 있어야 함 */}
           <div
             ref={mapContainerRef}
             style={{ width: "100%", height: "360px", borderRadius: "8px" }}

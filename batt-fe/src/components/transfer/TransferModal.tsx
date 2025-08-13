@@ -32,10 +32,17 @@ const TransferModal: React.FC<TransferModalProps> = ({
   };
 
   const seatLabel = useMemo(() => {
-    const seats = Array.isArray(transfer.seatNumber)
-      ? transfer.seatNumber.join(", ")
-      : String(transfer.seatNumber ?? "");
-    return seats;
+    const seatArray = Array.isArray(transfer.seatNumber) 
+      ? transfer.seatNumber.filter(seat => seat && seat.trim() !== "")
+      : transfer.seatNumber 
+        ? [String(transfer.seatNumber)]
+        : [];
+    
+    if (seatArray.length === 0) {
+      return "좌석 정보 없음";
+    }
+    
+    return seatArray.join(", ");
   }, [transfer.seatNumber]);
 
   useEffect(() => {
@@ -127,81 +134,139 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
         {step === 1 && (
           <>
-            <div className={styles.infoGrid}>
-              <div className={styles.infoLabel}>공연 일시</div>
-              <div className={styles.infoValue}>
-                {formatDate(transfer.performanceDate)}
-                {transfer.performanceTime
-                  ? ` ${transfer.performanceTime}`
-                  : ""}
-              </div>
+            <div className={styles.modalHeader}>
+              <h2 className={styles.modalTitle}>양도 티켓 입찰</h2>
 
-              <div className={styles.infoLabel}>좌석 번호 - 가격</div>
-              <div className={styles.infoValue}>
-                {seatLabel} - {transfer.price.toLocaleString()}원
-              </div>
+            </div>
 
-              <div className={styles.infoLabel}>현재 최고 BATT</div>
-              <div className={styles.infoValueHighlight}>
-                {transfer.currentHighestBid.toLocaleString()} BATT
+            {/* 공연 정보 카드 */}
+            <div className={styles.performanceCard}>
+              <div className={styles.cardHeader}>
+                <h3>공연 정보</h3>
               </div>
-
-              <div className={styles.infoLabel}>사용 가능 BATT</div>
-              <div className={styles.infoValue}>
-                {userCoins.toLocaleString()} BATT
-              </div>
-
-              <div className={styles.infoLabel}>BATT 사용</div>
-              <div className={styles.inputWrapper}>
-                <input
-                  type="text"
-                  className={styles.coinInput}
-                  value={transferAmount}
-                  onChange={handleTransferAmountChange}
-                  placeholder="BATT"
-                />
-                <span className={styles.inputHint}>
-                  *현재 최고 BATT 초과 금액만 가능합니다.
-                </span>
+              <div className={styles.cardContent}>
+                <div className={styles.infoRow}>
+                  <span className={styles.label}>공연 일시</span>
+                  <span className={styles.value}>
+                    {formatDate(transfer.performanceDate)}
+                    {transfer.performanceTime ? ` ${transfer.performanceTime}` : ""}
+                  </span>
+                </div>
+                <div className={styles.infoRow}>
+                  <span className={styles.label}>티켓 가격</span>
+                  <span className={styles.value}>{transfer.price.toLocaleString()}원</span>
+                </div>
+                <div className={styles.infoRow}>
+                  <span className={styles.label}>좌석 정보</span>
+                  <span className={styles.value} title={seatLabel}>
+                    {seatLabel.length > 30 ? `${seatLabel.slice(0, 30)}...` : seatLabel}
+                  </span>
+                </div>
               </div>
             </div>
-            <button className={styles.submitButton} onClick={handleNextStep}>
-              다음
-            </button>
+
+            {/* 입찰 정보 카드 */}
+            <div className={styles.bidCard}>
+              <div className={styles.cardHeader}>
+                <h3>입찰 정보</h3>
+              </div>
+              <div className={styles.cardContent}>
+                <div className={styles.bidInfo}>
+                  <div className={styles.bidRow}>
+                    <span className={styles.bidLabel}>현재 최고 BATT</span>
+                    <span className={styles.bidValue}>{transfer.currentHighestBid.toLocaleString()} BATT</span>
+                  </div>
+                  <div className={styles.bidRow}>
+                    <span className={styles.bidLabel}>보유 BATT</span>
+                    <span className={styles.bidValue}>{userCoins.toLocaleString()} BATT</span>
+                  </div>
+                </div>
+                
+                <div className={styles.inputSection}>
+                  <label className={styles.inputLabel}>입찰 BATT</label>
+                  <input
+                    type="text"
+                    className={styles.battInput}
+                    value={transferAmount}
+                    onChange={handleTransferAmountChange}
+                    placeholder="BATT 입력"
+                  />
+                  <p className={styles.inputHint}>
+                    현재 최고 BATT보다 높은 금액을 입력해주세요
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.buttonContainer}>
+              <button className={styles.submitButton} onClick={handleNextStep}>
+                다음 단계
+              </button>
+            </div>
           </>
         )}
 
         {step === 2 && (
           <>
-            <h2 className={styles.stepTitle}>주의사항</h2>
-            <div className={styles.termsContainer}>
-              <p>
-                <strong>티켓 양도 거래 주의사항</strong>
-              </p>
-              <p>
-                - 티켓 양도 및 구매는 신중하게 결정해주세요. 거래가 시작된
-                이후에는 취소가 불가능합니다.
-              </p>
-              <p>
-                - 개인정보(실명, 연락처 등)는 거래 상대방에게 공개될 수
-                있습니다.
-              </p>
-              <p>
-                - 모든 거래는 본 사이트의 규정을 따르며, 규정 위반 시 서비스
-                이용에 제한을 받을 수 있습니다.
-              </p>
-              <p>
-                - 최종 결제 금액은 제한 시간내에 결제되어야 하며, 티켓은
-                환불되지 않습니다.
-              </p>
+            <div className={styles.modalHeader}>
+              <h2 className={styles.modalTitle}>입찰 확인</h2>
+              <p className={styles.modalSubtitle}>주의사항을 확인하고 입찰을 완료해주세요</p>
             </div>
-            <button
-              className={styles.submitButton}
-              onClick={handlePayment}
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "입찰 등록 중..." : "동의 및 결제하기"}
-            </button>
+
+            {/* 입찰 요약 */}
+            <div className={styles.summaryCard}>
+              <div className={styles.cardHeader}>
+                <h3>입찰 요약</h3>
+              </div>
+              <div className={styles.cardContent}>
+                <div className={styles.summaryRow}>
+                  <span className={styles.summaryLabel}>입찰 BATT</span>
+                  <span className={styles.summaryValue}>{parseInt(transferAmount, 10).toLocaleString()} BATT</span>
+                </div>
+                <div className={styles.summaryRow}>
+                  <span className={styles.summaryLabel}>공연</span>
+                  <span className={styles.summaryValue}>
+                    {formatDate(transfer.performanceDate)}
+                    {transfer.performanceTime ? ` ${transfer.performanceTime}` : ""}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 주의사항 */}
+            <div className={styles.termsCard}>
+              <div className={styles.cardHeader}>
+                <h3>주의사항</h3>
+              </div>
+              <div className={styles.termsContent}>
+                <div className={styles.termItem}>
+                  <span className={styles.termIcon}>⚠️</span>
+                  <p>티켓 양도 및 구매는 신중하게 결정해주세요. 거래가 시작된 이후에는 취소가 불가능합니다.</p>
+                </div>
+                <div className={styles.termItem}>
+                  <span className={styles.termIcon}>🔒</span>
+                  <p>개인정보(실명, 연락처 등)는 거래 상대방에게 공개될 수 있습니다.</p>
+                </div>
+                <div className={styles.termItem}>
+                  <span className={styles.termIcon}>📋</span>
+                  <p>모든 거래는 본 사이트의 규정을 따르며, 규정 위반 시 서비스 이용에 제한을 받을 수 있습니다.</p>
+                </div>
+                <div className={styles.termItem}>
+                  <span className={styles.termIcon}>💰</span>
+                  <p>최종 결제 금액은 제한 시간내에 결제되어야 하며, 티켓은 환불되지 않습니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.buttonContainer}>
+              <button
+                className={styles.submitButton}
+                onClick={handlePayment}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "입찰 등록 중..." : "동의 및 입찰하기"}
+              </button>
+            </div>
           </>
         )}
       </div>

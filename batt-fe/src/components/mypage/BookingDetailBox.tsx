@@ -109,7 +109,6 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         text: "리뷰가 작성되었습니다.",
       });
 
-      // 코인 정보 업데이트
       if (data && data.remainCoin !== undefined) {
         useAuthStore.getState().setCoin(data.remainCoin);
       }
