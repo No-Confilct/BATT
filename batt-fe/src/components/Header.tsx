@@ -53,7 +53,7 @@ const Header = () => {
         alignItems: "center",
         justifySelf: "center",
         p: 0,
-        marginTop: "5px",
+        marginTop: "10px",
       }}
     >
       <Box
@@ -69,7 +69,7 @@ const Header = () => {
       >
         <Box onClick={() => navigate("/")}>
           <img src="/images/Logo.png" alt="BATT 캐릭터" height="40px" />
-          <img src="/images/Logo(BATT).png" alt="BATT 로고 " height="40px" />
+          <img src="/images/Logo(BATT).png" alt="BATT 로고 " height="30px" />
         </Box>
         <Box
           sx={{
