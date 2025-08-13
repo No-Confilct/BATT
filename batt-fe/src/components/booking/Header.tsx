@@ -9,7 +9,7 @@ interface Props {
   posterUrl?: string;
 }
 export default function Header({ title, venue, posterUrl, date, time }: Props) {
-  console.log("Header component rendered with title:", title, "venue:", venue, "posterUrl:", posterUrl);
+  
   return (
     <Box
       sx={{

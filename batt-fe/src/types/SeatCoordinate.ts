@@ -5,5 +5,5 @@ export interface SeatCoordinate {
   seat: Seat;
   x: number;
   y: number;
-  status: "AVAILABLE" | "RESERVED";
+  status: boolean;
 }

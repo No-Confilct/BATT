@@ -1,10 +1,11 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import style from "../styles/Payment.module.css";
+import { Button } from "@mui/joy";
 
 export function FailPage() {
   const [searchParams] = useSearchParams();
   const performanceId = sessionStorage.getItem("performanceId");
-
+  const navigate = useNavigate();
   return (
     <div id="info" className={style.box_section} style={{ width: "600px" }}>
       <img
@@ -44,17 +45,13 @@ export function FailPage() {
       </div>
 
       <div className={style["p-grid-col"]}>
-        <Link to={`/performance/${Number(performanceId)}`}>
-          <button className="button p-grid-col5">처음으로</button>
-        </Link>
-        <Link to="/">
-          <button
-            className="button p-grid-col5"
-            style={{ backgroundColor: "#e8f3ff", color: "#1b64da" }}
-          >
-            홈
-          </button>
-        </Link>
+        <Button onClick={() => navigate(`/performance/${Number(performanceId)}`)}>
+          처음으로
+        </Button>
+        <Button onClick={() => navigate("/")}>
+          홈
+        </Button>
+
       </div>
     </div>
   );
