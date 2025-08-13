@@ -66,13 +66,30 @@ const TransferItem: React.FC<{
 
   const ticketDetails = useMemo(() => {
     const datePart = formatDate(transfer.performanceDate);
-    const timePart = transfer.performanceTime
-      ? ` ${transfer.performanceTime}`
-      : "";
-    const seats = Array.isArray(transfer.seatNumber)
-      ? transfer.seatNumber.join(", ")
-      : String(transfer.seatNumber ?? "");
-    return `${datePart}${timePart} - ${seats}`;
+    const timePart = transfer.performanceTime ? ` ${transfer.performanceTime}` : "";
+    
+    const seatArray = Array.isArray(transfer.seatNumber) 
+      ? transfer.seatNumber.filter(seat => seat && seat.trim() !== "")
+      : transfer.seatNumber 
+        ? [String(transfer.seatNumber)]
+        : [];
+    
+    let displaySeats = "";
+    if (seatArray.length === 0) {
+      displaySeats = "좌석 정보 없음";
+    } else if (seatArray.length === 1) {
+      displaySeats = seatArray[0];
+    } else if (seatArray.length <= 3) {
+      displaySeats = seatArray.join(", ");
+    } else {
+      displaySeats = `${seatArray.slice(0, 2).join(", ")} 외 ${seatArray.length - 2}개`;
+    }
+    
+    return {
+      dateTime: `${datePart}${timePart}`,
+      seats: displaySeats,
+      allSeats: seatArray
+    };
   }, [transfer.performanceDate, transfer.performanceTime, transfer.seatNumber]);
 
   const itemClassName = `${styles.ticketItem} ${isClosed ? styles.closed : ""}`;
@@ -104,10 +121,13 @@ const TransferItem: React.FC<{
         </div>
       </div>
       <div className={styles.centerSection}>
-        <span className={styles.details}>{ticketDetails}</span>
-        <span className={styles.price}>
+        <div className={styles.performanceInfo}>
+          <div className={styles.dateTime}>{ticketDetails.dateTime}</div>
+          <div className={styles.seats}>{ticketDetails.seats}</div>
+        </div>
+        <div className={styles.price}>
           {transfer.price.toLocaleString()}원
-        </span>
+        </div>
       </div>
       <div className={styles.rightSection}>
         <span className={styles.participants}>
@@ -126,7 +146,7 @@ const TransferItem: React.FC<{
   );
 };
 
-const TransferList: React.FC = () => {
+const TransferTicketList: React.FC = () => {
   const params = useParams();
   const [searchParams] = useSearchParams();
   const performanceId =
@@ -145,6 +165,7 @@ const TransferList: React.FC = () => {
   const userCoins = useAuthStore((s) => s.coin);
   const memberId = useAuthStore((s) => s.memberId);
   const [newIds, setNewIds] = useState<Set<number>>(new Set());
+  const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {
     const fetchTransfers = async () => {
@@ -273,42 +294,81 @@ const TransferList: React.FC = () => {
     );
   }
 
-  if (isLoading) {
-    return <div>로딩 중...</div>;
-  }
-
   return (
-    <>
+    <div className={styles.pageContainer}>
+      {/* 리스트 영역 - 전체 폭 사용 */}
       <div className={styles.listContainer}>
-        <h2 className={styles.title}>양도 티켓 리스트</h2>
-        {transfers.map((transfer) => (
-          <TransferItem
-            key={transfer.transferId}
-            transfer={transfer}
-            onTransferClick={handleOpenModal}
-            isNew={newIds.has(transfer.transferId)}
-          />
-        ))}
-        {totalPages > 1 && (
-          <div className={styles.pagination}>
+        <div className={styles.titleSection}>
+          <h2 className={styles.title}>양도 티켓 리스트</h2>
+          <div className={styles.helpIconContainer}>
             <button
-              onClick={() => setPage((p) => Math.max(p - 1, 0))}
-              disabled={page === 0}
+              className={styles.helpIcon}
+              onClick={() => setShowTooltip(!showTooltip)}
+              onBlur={() => setTimeout(() => setShowTooltip(false), 200)}
             >
-              이전
+              ?
             </button>
-            <span>
-              {page + 1} / {totalPages}
-            </span>
-            <button
-              onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
-              disabled={page >= totalPages - 1}
-            >
-              다음
-            </button>
+            {showTooltip && (
+              <div className={styles.tooltip}>
+                <div className={styles.tooltipContent}>
+                  <h4>양도 안내</h4>
+                  <p>실시간으로 업데이트되는 양도 티켓입니다.</p>
+                  <ul>
+                    <li><strong>NEW</strong>: 방금 등록된 티켓</li>
+                    <li><strong>남은시간</strong>: 입찰 마감까지의 시간</li>
+                    <li><strong>참여하기</strong>: 입찰 참여 버튼</li>
+                  </ul>
+                  <p className={styles.tooltipNote}>
+                    ※ 최고 입찰자나 판매자는 해당 티켓에 다시 입찰할 수 없습니다.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
-        )}
+        </div>
+          
+          {isLoading ? (
+            <div className={styles.loadingContainer}>
+              로딩 중...
+            </div>
+          ) : transfers.length === 0 ? (
+            <div className={styles.loadingContainer}>
+              등록된 양도 티켓이 없습니다.
+            </div>
+          ) : (
+            <>
+              {transfers.map((transfer) => (
+                <TransferItem
+                  key={transfer.transferId}
+                  transfer={transfer}
+                  onTransferClick={handleOpenModal}
+                  isNew={newIds.has(transfer.transferId)}
+                />
+              ))}
+              
+              {totalPages > 1 && (
+                <div className={styles.pagination}>
+                  <button
+                    onClick={() => setPage((p) => Math.max(p - 1, 0))}
+                    disabled={page === 0}
+                  >
+                    이전
+                  </button>
+                  <span>
+                    {page + 1} / {totalPages}
+                  </span>
+                  <button
+                    onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
+                    disabled={page >= totalPages - 1}
+                  >
+                    다음
+                  </button>
+                </div>
+              )}
+            </>
+          )}
       </div>
+
       {selectedTransfer && (
         <TransferModal
           isOpen={isModalOpen}
@@ -317,8 +377,8 @@ const TransferList: React.FC = () => {
           userCoins={userCoins}
         />
       )}
-    </>
+    </div>
   );
 };
 
-export default TransferList;
+export default TransferTicketList;
