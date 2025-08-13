@@ -34,7 +34,7 @@ public class SeatController {
   }
 
   @PostMapping("/performance-schedules/{performanceScheduleId}/seats/hold/{memberId}")
-//  @PreAuthorize("hasRole('USER')")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<SeatHoldResponse> holdSeats(
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
@@ -44,8 +44,8 @@ public class SeatController {
     return ResponseEntity.ok().body(response);
   }
 
-  @DeleteMapping("/performance-schedules/{performanceScheduleId}/seats/hold/{memberId}")
-//  @PreAuthorize("hasRole('USER')")
+  @PostMapping("/performance-schedules/{performanceScheduleId}/seats/release/{memberId}")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<SeatReleaseResponse> releaseSeats(
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
