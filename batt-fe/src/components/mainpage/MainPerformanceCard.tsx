@@ -106,7 +106,7 @@ const MainPerformanceCard: React.FC<OwnProp> = ({ performanceInfo }) => {
             }}
             level="body-md"
           >
-            {performanceInfo.venueName}
+            멀티 아트센터 역삼
           </Typography>
           <Typography level="body-md">{dateRange}</Typography>
         </CardContent>
