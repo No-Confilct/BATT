@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import styles from "./Modal.module.css";
 import Modal from "./Modal";
 import Swal from "sweetalert2";
+import dayjs, { Dayjs } from "dayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 
 interface TransferModalProps {
   isOpen: boolean;
@@ -20,8 +24,8 @@ const TransferModal: React.FC<TransferModalProps> = ({
   bookingCreatedAt,
   isLoading = false,
 }) => {
-  const [selectedDate, setSelectedDate] = useState("");
-  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedDateTime, setSelectedDateTime] = useState<Dayjs | null>(null);
+  const [showFeeInfo, setShowFeeInfo] = useState(false);
 
   const getDaysUntilPerformance = () => {
     const today = new Date();
@@ -75,12 +79,13 @@ const TransferModal: React.FC<TransferModalProps> = ({
   };
 
   const getSelectedDateFeePercentage = () => {
-    if (!selectedDate || !selectedTime) return null;
+    if (!selectedDateTime) return null;
 
-    const selectedDateTime = new Date(`${selectedDate}T${selectedTime}`);
-    const performance = new Date(performanceDate);
-    const diffTime = performance.getTime() - selectedDateTime.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const performance = dayjs(performanceDate);
+    const diffDays = Math.ceil(
+      (performance.startOf("day").valueOf() - selectedDateTime.valueOf()) /
+        (1000 * 60 * 60 * 24),
+    );
 
     if (diffDays >= 8) return 0;
     if (diffDays >= 6) return 10;
@@ -89,30 +94,31 @@ const TransferModal: React.FC<TransferModalProps> = ({
     return -1;
   };
 
-  const getMinDate = () => {
-    const today = new Date();
-    return today.toISOString().split("T")[0];
-  };
-
-  const getMaxDate = () => {
-    const performance = new Date(performanceDate);
-
-    performance.setDate(performance.getDate() - 1);
-    return performance.toISOString().split("T")[0];
-  };
+  const minDateTime = useMemo(() => dayjs().add(1, "hour").second(0).millisecond(0), []);
+  const maxDateTime = useMemo(() =>
+    dayjs(performanceDate).startOf("day").subtract(1, "day").endOf("day"),
+  [performanceDate]);
 
   const handleSubmit = () => {
-    if (!selectedDate || !selectedTime) {
+    if (!selectedDateTime) {
       Swal.fire({
         icon: "error",
-        text: "양도 마감 날짜와 시간을 모두 선택해주세요.",
+        text: "양도 마감 일시를 선택해주세요.",
       });
       return;
     }
 
-    const localDateTime = new Date(`${selectedDate}T${selectedTime}`);
-    const timestamp = Math.floor(localDateTime.getTime() / 1000); // 초 단위 타임스탬프
+    const isBeforeMin = selectedDateTime.isBefore(minDateTime);
+    const isAfterMax = selectedDateTime.isAfter(maxDateTime);
+    if (isBeforeMin || isAfterMax) {
+      Swal.fire({
+        icon: "error",
+        text: "선택 가능한 범위를 벗어났습니다.",
+      });
+      return;
+    }
 
+    const timestamp = selectedDateTime.unix(); // 초 단위 타임스탬프
     onConfirm(timestamp);
   };
 
@@ -125,59 +131,73 @@ const TransferModal: React.FC<TransferModalProps> = ({
         <h2 className={styles.modalTitle}>티켓 양도 신청</h2>
 
         <div className={styles.infoSection}>
-          <h3>수수료 안내</h3>
-          <div className={styles.feeInfo}>
-            <p>
-              • 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료
-            </p>
-            <p>
-              • 공연 7-6일 전: <strong>10%</strong> 수수료
-            </p>
-            <p>
-              • 공연 5-4일 전: <strong>20%</strong> 수수료
-            </p>
-            <p>
-              • 공연 3-1일 전: <strong>30%</strong> 수수료
-            </p>
-            <p>
-              • 공연 당일: <strong>양도 불가</strong>
-            </p>
-          </div>
+          <div className={styles.sectionHeader}></div>
           <div className={styles.currentFee}>
-            {feePercentage === -1 ? (
-              <span style={{ color: "red" }}>현재 양도 불가 (공연 당일)</span>
-            ) : isBookingToday() ? (
-              <span style={{ color: "#2196F3" }}>
-                현재 수수료: <strong>0%</strong> (예매 당일 무료)
-              </span>
-            ) : (
-              <>
-                현재 수수료: <strong>{feePercentage}%</strong> (공연까지{" "}
-                {daysUntil}일)
-              </>
-            )}
+            <div className={styles.currentFeeRow}>
+              {feePercentage === -1 ? (
+                <span style={{ color: "red" }}>현재 양도 불가 (공연 당일)</span>
+              ) : isBookingToday() ? (
+                <span>현재 수수료: <strong>0%</strong></span>
+              ) : (
+                <>
+                  현재 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)
+                </>
+              )}
+              <div className={styles.tooltipWrapper}>
+                <button
+                  type="button"
+                  aria-expanded={showFeeInfo}
+                  aria-label="수수료 안내 열기/닫기"
+                  className={styles.infoButton}
+                  onClick={() => setShowFeeInfo((prev) => !prev)}
+                >
+                  i
+                </button>
+                {showFeeInfo && (
+                  <div className={styles.tooltipBubble} role="dialog">
+                    <div className={styles.tooltipTitle}>수수료 안내</div>
+                    <div className={styles.tooltipBody}>
+                      <div className={styles.feeInfo}>
+                        <p>
+                          • 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료
+                        </p>
+                        <p>
+                          • 공연 7-6일 전: <strong>10%</strong> 수수료
+                        </p>
+                        <p>
+                          • 공연 5-4일 전: <strong>20%</strong> 수수료
+                        </p>
+                        <p>
+                          • 공연 3-1일 전: <strong>30%</strong> 수수료
+                        </p>
+                        <p>
+                          • 공연 당일: <strong>양도 불가</strong>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
-          {selectedDate && selectedTime && (
+          {selectedDateTime && (
             <div className={styles.selectedDateFee}>
               {(() => {
                 const selectedFee = getSelectedDateFeePercentage();
-                const selectedDateTime = new Date(
-                  `${selectedDate}T${selectedTime}`,
+                const performance = dayjs(performanceDate);
+                const diffDays = Math.ceil(
+                  (performance.startOf("day").valueOf() - selectedDateTime.valueOf()) /
+                    (1000 * 60 * 60 * 24),
                 );
-                const performance = new Date(performanceDate);
-                const diffTime =
-                  performance.getTime() - selectedDateTime.getTime();
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
                 return selectedFee === -1 ? (
                   <span style={{ color: "red" }}>
-                    ⚠️ 선택한 마감일({selectedDate} {selectedTime})은 양도 불가
-                    시점입니다
+                    ⚠️ 선택한 마감일({selectedDateTime.format("YYYY-MM-DD HH:mm")})은
+                    양도 불가 시점입니다
                   </span>
                 ) : (
                   <span style={{ color: "#2196F3", fontWeight: "bold" }}>
-                    📅 선택한 마감일 기준 수수료: {selectedFee}% (공연까지{" "}
-                    {diffDays}일)
+                    📅 선택한 마감일 기준 수수료: {selectedFee}% (공연까지 {diffDays}일)
                   </span>
                 );
               })()}
@@ -197,35 +217,19 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
         <div className={styles.inputSection}>
           <h3>양도 마감 시간 설정</h3>
-          <div className={styles.dateTimeInputs}>
-            <div className={styles.inputGroup}>
-              <label htmlFor="transfer-date">마감 날짜</label>
-              <input
-                id="transfer-date"
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-                min={getMinDate()}
-                max={getMaxDate()}
-                className={styles.dateInput}
-              />
-            </div>
-            <div className={styles.inputGroup}>
-              <label htmlFor="transfer-time">마감 시간</label>
-              <input
-                id="transfer-time"
-                type="time"
-                value={selectedTime}
-                onChange={(e) => setSelectedTime(e.target.value)}
-                className={styles.timeInput}
-              />
-            </div>
-          </div>
-          <p className={styles.timeZoneInfo}>
-            * 시간은 현재 사용 중인 시간대(
-            {Intl.DateTimeFormat().resolvedOptions().timeZone})를 기준으로
-            입력해주세요.
-          </p>
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DateTimePicker
+              value={selectedDateTime}
+              onChange={(newValue) => setSelectedDateTime(newValue)}
+              minDateTime={minDateTime}
+              maxDateTime={maxDateTime}
+              slotProps={{
+                textField: {
+                  fullWidth: true,
+                },
+              }}
+            />
+          </LocalizationProvider>
         </div>
 
         <div className={styles.modalActions}>
@@ -242,9 +246,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
             disabled={
               isLoading ||
               feePercentage === -1 ||
-              (!!selectedDate &&
-                !!selectedTime &&
-                getSelectedDateFeePercentage() === -1)
+              (!!selectedDateTime && getSelectedDateFeePercentage() === -1)
             }
           >
             {isLoading ? "처리 중..." : "양도 신청"}

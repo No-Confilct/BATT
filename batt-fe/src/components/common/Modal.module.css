@@ -146,10 +146,91 @@
   color: #666;
 }
 
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.infoButton {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #adb5bd;
+  background: #fff;
+  color: #495057;
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.infoButton:hover {
+  background-color: #f1f3f5;
+}
+
+.tooltipWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltipBubble {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  width: 280px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.tooltipBubble::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 10px;
+  border-width: 0 8px 8px 8px;
+  border-style: solid;
+  border-color: transparent transparent #dee2e6 transparent;
+}
+
+.tooltipBubble::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 11px;
+  border-width: 0 7px 7px 7px;
+  border-style: solid;
+  border-color: transparent transparent #fff transparent;
+}
+
+.tooltipTitle {
+  padding: 10px 12px 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.tooltipBody {
+  padding: 0 12px 12px 12px;
+}
+
 .currentFee {
   font-size: 16px;
   color: #007bff;
   font-weight: 600;
+}
+
+.currentFeeRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .warningSection {
@@ -264,4 +345,19 @@
   font-size: 16px;
   font-weight: 600;
   color: #d63384;
+}
+
+.reasonTextarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.charCount {
+  margin-top: 6px;
+  text-align: right;
+  font-size: 12px;
+  color: #868e96;
 }
