@@ -167,6 +167,7 @@ const CancelModal: React.FC<CancelModalProps> = ({
             onChange={(e) => setCancelReason(e.target.value)}
             placeholder="취소 사유를 입력해주세요"
             rows={3}
+            maxLength={100}
           />
         </div>
 
