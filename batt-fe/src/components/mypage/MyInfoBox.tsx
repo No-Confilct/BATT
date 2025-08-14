@@ -10,9 +10,10 @@ import { fetchUserInfo, withdrawMember } from "../../lib/api/members";
 import Modal from "../common/Modal";
 import { useAuthStore } from "../../stores/authStore";
 import Swal from "sweetalert2";
+import { DeleteToken } from "../../lib/api/auth";
 
 const MyInfoBox: React.FC = () => {
-  const { memberId, clearAccessToken } = useAuthStore();
+  const { memberId } = useAuthStore();
   const queryClient = useQueryClient();
 
   const {
@@ -39,7 +40,7 @@ const MyInfoBox: React.FC = () => {
       return withdrawMember(memberId);
     },
     onSuccess: () => {
-      clearAccessToken();
+      DeleteToken();
       queryClient.invalidateQueries({ queryKey: ["userInfo"] });
       setIsConfirmModalOpen(false);
       setIsCompleteModalOpen(true);
