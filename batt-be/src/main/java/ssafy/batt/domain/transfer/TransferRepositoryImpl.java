@@ -2,6 +2,7 @@ package ssafy.batt.domain.transfer;
 
 import static com.querydsl.core.types.dsl.Expressions.numberTemplate;
 import static com.querydsl.jpa.JPAExpressions.select;
+import static java.time.LocalDateTime.now;
 import static ssafy.batt.domain.booking.QBooking.booking;
 import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.review.QReview.review;
@@ -49,6 +50,8 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
                     .and(transfer.status.eq(ACTIVE)))
         ))
         .from(performance)
+        .where(performance.performanceStartDate.loe(now())
+            .and(performance.performanceEndDate.goe(now())))
         .orderBy(getOrderSpecifier(sortType))
         .offset(pageable.getOffset())
         .limit(pageable.getPageSize())
@@ -57,6 +60,8 @@ public class TransferRepositoryImpl implements TransferRepositoryCustom {
     Long countResult = queryFactory
         .select(performance.count())
         .from(performance)
+        .where(performance.performanceStartDate.loe(now())
+            .and(performance.performanceEndDate.goe(now())))
         .fetchOne();
 
     long total = countResult != null ? countResult : 0L;
