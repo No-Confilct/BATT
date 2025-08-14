@@ -78,9 +78,9 @@ const MyInfoBox: React.FC = () => {
     providerDetails[userInfo.providerType as keyof typeof providerDetails] ||
     providerDetails.NAVER;
 
-  const handleWithdrawClick = () => {
-    setIsConfirmModalOpen(true);
-  };
+  // const handleWithdrawClick = () => {
+  //   setIsConfirmModalOpen(true);
+  // };
 
   const handleConfirmWithdraw = () => {
     withdrawMutation.mutate();
@@ -116,11 +116,11 @@ const MyInfoBox: React.FC = () => {
           <span className={styles.label}>성별</span>
           <span className={styles.value}>{userInfo.sex}</span>
         </div>
-        <div className={styles.actions}>
+        {/* <div className={styles.actions}>
           <button onClick={handleWithdrawClick} className={styles.withdrawLink}>
             BATT 탈퇴
           </button>
-        </div>
+        </div> */}
       </div>
 
       <Modal isOpen={isConfirmModalOpen} onClose={handleCancelWithdraw}>
