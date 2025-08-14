@@ -1,17 +1,20 @@
 import SelectedSeatCard from "../molecules/SelectedSeatCard";
 import NextButton from "../atom/NextButton";
 import type { Seat } from "../../../../types/Seat";
+import { Button } from "@mui/joy";
 
 interface Props {
   selectedSeats: Seat[];
   onRemoveSeat: (id: number) => void;
   onClick: () => void;
+  handlePrevBtn : () => void;
 }
 
 export default function SelectedSeatsList({
   selectedSeats,
   onRemoveSeat,
   onClick,
+  handlePrevBtn,
 }: Props) {
   return (
     <div
@@ -61,8 +64,20 @@ export default function SelectedSeatsList({
           flexDirection: "row",
           justifyContent: "center",
           marginTop: "20px",
+          gap: "10px"
         }}
       >
+        <Button
+          fullWidth
+          // sx={{
+          //     width: "100%",
+          //     fontWeight: "bold",
+          // }}
+          variant="outlined"
+          onClick={handlePrevBtn}
+        >
+          이전
+        </Button>
         <NextButton
           isAble={selectedSeats.length > 0}
           onClick={onClick}
