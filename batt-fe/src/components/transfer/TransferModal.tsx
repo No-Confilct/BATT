@@ -158,8 +158,8 @@ const TransferModal: React.FC<TransferModalProps> = ({
                 </div>
                 <div className={styles.infoRow}>
                   <span className={styles.label}>좌석 정보</span>
-                  <span className={styles.value} title={seatLabel}>
-                    {seatLabel.length > 30 ? `${seatLabel.slice(0, 30)}...` : seatLabel}
+                  <span className={styles.value}>
+                    {seatLabel}
                   </span>
                 </div>
               </div>
