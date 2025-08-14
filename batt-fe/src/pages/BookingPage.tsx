@@ -18,6 +18,7 @@ import type { Seat } from "../types/Seat.ts";
 export default function BookingPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8080";
   const scheduleId = Number(sessionStorage.getItem("scheduleId"));
   const performanceId = Number(sessionStorage.getItem("performanceId"));
   const performanceDate = sessionStorage.getItem("performanceDate");
@@ -216,7 +217,7 @@ export default function BookingPage() {
         const blob = new Blob([payload], { type: "application/json" });
 
         navigator.sendBeacon(
-          `http://localhost:8080/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
+          `${baseURL}/api/v1/performance-schedules/${scheduleId}/seats/release/${memberId}`,
           blob
         );
 

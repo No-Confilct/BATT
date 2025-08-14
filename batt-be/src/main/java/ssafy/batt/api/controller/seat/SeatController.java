@@ -45,7 +45,7 @@ public class SeatController {
   }
 
   @PostMapping("/performance-schedules/{performanceScheduleId}/seats/release/{memberId}")
-  @PreAuthorize("hasRole('USER')")
+//  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<SeatReleaseResponse> releaseSeats(
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
