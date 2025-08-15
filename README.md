@@ -1,6 +1,6 @@
 # 🎫 BATT - 암표 방지 문화를 선도하는 예매 플랫폼
 
-<img width="1490" height="986" alt="Image" src="https://github.com/user-attachments/assets/1ad4da7d-704b-4c30-9e83-a95498f037f8" />
+![img](./img/batt_main_preview.png)
 
 - 배포 URL : https://i13a506.p.ssafy.io/
 
