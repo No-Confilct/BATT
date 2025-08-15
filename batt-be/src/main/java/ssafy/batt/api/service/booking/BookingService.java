@@ -1,6 +1,7 @@
 package ssafy.batt.api.service.booking;
 
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
+import static ssafy.batt.common.exception.member.MemberErrorCode.MEMBER_NOT_FOUND;
 import static ssafy.batt.domain.booking.BookingStatus.TRANSFERRED;
 import static ssafy.batt.domain.booking.BookingStatus.TRANSFER_FAILED_AUTO_CANCELLED;
 import static ssafy.batt.domain.coin.Coin.calculateTransferRewardPoint;
@@ -20,6 +21,7 @@ import ssafy.batt.api.controller.booking.response.BookingPageResponse;
 import ssafy.batt.api.service.coin.CoinService;
 import ssafy.batt.api.service.payment.RefundService;
 import ssafy.batt.common.exception.booking.BookingException;
+import ssafy.batt.common.exception.member.MemberException;
 import ssafy.batt.domain.bid.Bid;
 import ssafy.batt.domain.bid.BidRepository;
 import ssafy.batt.domain.booingSeat.BookingSeat;
@@ -60,11 +62,11 @@ public class BookingService {
 
     Member findMember = memberRepository.findById(memberId)
         .orElseThrow(
-            () -> new IllegalArgumentException("존재하지 않는 회원입니다.")
+            () -> new MemberException(MEMBER_NOT_FOUND)
         );
 
     Booking booking = bookingRepository.findByIdAndMemberId(bookingId, memberId).orElseThrow(
-        () -> new IllegalArgumentException("존재하지 않는 예매입니다.")
+        () -> new BookingException(BOOKING_NOT_FOUND)
     );
 
     return BookingDetailResponse.of(findMember, booking);
@@ -80,7 +82,7 @@ public class BookingService {
 
     if (hasBidInfo) {
       booking.updateBookingStatus(TRANSFERRED);
-      Bid highestBid = bidRepository.findFirstByTransferIdOrderByBidAmountDesc(transfer.getBooking().getId())
+      Bid highestBid = bidRepository.findFirstByTransferIdOrderByBidAmountDesc(transfer.getId())
           .orElseThrow(() -> new BookingException(BOOKING_NOT_FOUND));
 
       Member seller = memberRepository.findByEmail(transfer.getSeller().getEmail());
