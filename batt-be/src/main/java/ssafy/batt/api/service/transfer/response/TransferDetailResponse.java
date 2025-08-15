@@ -45,6 +45,7 @@ public class TransferDetailResponse {
   private TransferDetailResponse(Transfer transfer, Booking booking) {
     this.transferId = transfer.getId();
     this.currentHighestBid = transfer.getCurrentHighestBid();
+    this.transferSellerId = transfer.getSeller().getId();
     this.price = booking.getTotalAmount();
     this.performanceDate = booking.getPerformanceSchedule().getPerformanceDate();
     this.performanceTime = booking.getPerformanceSchedule().getPerformanceTime();
@@ -58,8 +59,8 @@ public class TransferDetailResponse {
 
   private TransferDetailResponse(Transfer transfer, Booking booking, TransferParticipantInfo participantInfo) {
     this(transfer, booking);
-    this.highestBidderId = participantInfo.getHighestBidderId();
-    this.transferSellerId = participantInfo.getTransferSellerId();
+    this.highestBidderId = participantInfo.highestBidderId();
+    this.transferSellerId = participantInfo.transferSellerId();
   }
 
   public static TransferDetailResponse from(Transfer transfer, Booking booking) {
