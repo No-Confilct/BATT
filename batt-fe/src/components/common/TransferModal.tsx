@@ -94,7 +94,7 @@ const TransferModal: React.FC<TransferModalProps> = ({
     return -1;
   };
 
-  const minDateTime = useMemo(() => dayjs().add(1, "hour").second(0).millisecond(0), []);
+  const minDateTime = useMemo(() => dayjs().add(1, "minute").second(0).millisecond(0), []);
   const maxDateTime = useMemo(() =>
     dayjs(performanceDate).startOf("day").subtract(1, "day").endOf("day"),
   [performanceDate]);
@@ -110,7 +110,16 @@ const TransferModal: React.FC<TransferModalProps> = ({
 
     const isBeforeMin = selectedDateTime.isBefore(minDateTime);
     const isAfterMax = selectedDateTime.isAfter(maxDateTime);
-    if (isBeforeMin || isAfterMax) {
+    
+    if (isBeforeMin) {
+      Swal.fire({
+        icon: "error",
+        text: "이미 지난 시간입니다!",
+      });
+      return;
+    }
+    
+    if (isAfterMax) {
       Swal.fire({
         icon: "error",
         text: "선택 가능한 범위를 벗어났습니다.",
