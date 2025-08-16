@@ -46,8 +46,6 @@ public class BidService {
     validateTransferStatus(transfer.getStatus());
     validateBidPrice(request.coin(), transfer.getCurrentHighestBid());
 
-    TransferParticipantInfo participantInfo = new TransferParticipantInfo();
-
     bidRepository
         .findFirstByTransferIdOrderByBidAmountDesc(transferId).ifPresent(
             currentHighestBid -> {
@@ -55,7 +53,6 @@ public class BidService {
 
               validateBidderIsNotTransferOwner(bidder.getEmail(), transfer.getSeller().getEmail());
               validateBidAlreadyExists(bidder.getEmail(), currentHighestBid.getBidder().getEmail());
-              participantInfo.setHighestBidderId(bidder.getId());
               coinService.updateCoinTransaction(currentHighestBidder, currentHighestBid.getBidAmount(), BID_FAIL);
             }
         );
@@ -64,7 +61,7 @@ public class BidService {
     coinService.updateCoinTransaction(bidder, request.coin(), BID_SUCCESS);
     transfer.updateHighestBid(request.coin());
 
-    participantInfo.setTransferSellerId(transfer.getSeller().getId());
+    TransferParticipantInfo participantInfo = new TransferParticipantInfo(transfer.getSeller().getId(), bidder.getId());
     Long performanceId = transfer.getBooking().getPerformanceSchedule().getPerformance().getId();
     TransferDetailResponse transferDetailResponse = TransferDetailResponse.from(transfer, transfer.getBooking(), participantInfo);
     transferSseService.sendUpdate(performanceId, transferDetailResponse);

@@ -10,7 +10,7 @@ public enum Grade {
       return Map.of(
           Grade.VIP, 180000,
           Grade.R, 140000,
-          Grade.S, 11000,
+          Grade.S, 110000,
           Grade.A, 80000
       );
     }

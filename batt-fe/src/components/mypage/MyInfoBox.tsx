@@ -10,9 +10,10 @@ import { fetchUserInfo, withdrawMember } from "../../lib/api/members";
 import Modal from "../common/Modal";
 import { useAuthStore } from "../../stores/authStore";
 import Swal from "sweetalert2";
+import { DeleteToken } from "../../lib/api/auth";
 
 const MyInfoBox: React.FC = () => {
-  const { memberId, clearAccessToken } = useAuthStore();
+  const { memberId } = useAuthStore();
   const queryClient = useQueryClient();
 
   const {
@@ -39,7 +40,7 @@ const MyInfoBox: React.FC = () => {
       return withdrawMember(memberId);
     },
     onSuccess: () => {
-      clearAccessToken();
+      DeleteToken();
       queryClient.invalidateQueries({ queryKey: ["userInfo"] });
       setIsConfirmModalOpen(false);
       setIsCompleteModalOpen(true);
@@ -77,9 +78,9 @@ const MyInfoBox: React.FC = () => {
     providerDetails[userInfo.providerType as keyof typeof providerDetails] ||
     providerDetails.NAVER;
 
-  const handleWithdrawClick = () => {
-    setIsConfirmModalOpen(true);
-  };
+  // const handleWithdrawClick = () => {
+  //   setIsConfirmModalOpen(true);
+  // };
 
   const handleConfirmWithdraw = () => {
     withdrawMutation.mutate();
@@ -115,11 +116,11 @@ const MyInfoBox: React.FC = () => {
           <span className={styles.label}>성별</span>
           <span className={styles.value}>{userInfo.sex}</span>
         </div>
-        <div className={styles.actions}>
+        {/* <div className={styles.actions}>
           <button onClick={handleWithdrawClick} className={styles.withdrawLink}>
             BATT 탈퇴
           </button>
-        </div>
+        </div> */}
       </div>
 
       <Modal isOpen={isConfirmModalOpen} onClose={handleCancelWithdraw}>

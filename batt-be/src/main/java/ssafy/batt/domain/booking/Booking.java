@@ -114,13 +114,13 @@ public class Booking extends BaseEntity {
     this.performanceSchedule = performanceSchedule;
   }
 
-  public static Booking createBookingFromTransfer(Booking originalBooking, Member bidder) {
+  public static Booking createBookingFromTransfer(Booking originalBooking, Member highestBidder) {
     return new Booking(
         formattingReservationId(),
         originalBooking.getSeatCount(),
         originalBooking.getTotalAmount(),
         PENDING,
-        bidder,
+        highestBidder,
         originalBooking.getPerformanceSchedule()
     );
   }
