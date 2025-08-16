@@ -20,6 +20,10 @@ import TransferModal from "../common/TransferModal";
 import CancelModal from "../common/CancelModal";
 import { useAuthStore } from "../../stores/authStore";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
+import type { BookingInfo } from "../../types/BookingInfo";
+import type { User } from "../../types/User";
+import { fetchUserInfo } from "../../lib/api/members";
 
 interface BookingDetailBoxProps {
   bookingId: number;
@@ -33,6 +37,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const { memberId } = useAuthStore();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  
 
   const formatDateTime = (timestamp: number | null | undefined): string => {
     if (!timestamp) return "-";
@@ -82,6 +88,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     enabled: !!memberId,
   });
+    const {
+      data: userInfo,
+      isLoading: isUserLoading,
+      isError: isUserError,
+    } = useQuery<User, Error>({
+      queryKey: ["userInfo", memberId],
+      queryFn: () => {
+        if (!memberId) throw new Error("사용자 정보가 없습니다.");
+        return fetchUserInfo(memberId);
+      },
+      enabled: !!memberId,
+    });
 
   // 리뷰 정보 조회 (booking 데이터가 로드된 후에 실행)
   const { data: reviewData } = useQuery({
@@ -220,11 +238,11 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
   });
 
-  if (isLoading) {
+  if (isLoading || isUserLoading) {
     return <div>로딩 중...</div>;
   }
 
-  if (isError) {
+  if (isError || isUserError) {
     return <div>에러: {error?.message}</div>;
   }
 
@@ -292,6 +310,20 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     } else {
       createReviewMutation.mutate();
     }
+  };
+
+  const info : BookingInfo = {
+    performance: booking.title,
+    date: booking.performanceDate,
+    time: booking.performanceTime,
+    theater: booking.venueName,
+    selectedSeats: booking.seatDetails,
+    price: booking.totalAmount,
+    scheduleId: booking.performanceScheduleId
+  }
+
+  const goToPayment = function () {
+    navigate("/payment", { state: { bookingData: info, userInfo: userInfo } });
   };
 
   return (
@@ -380,7 +412,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
           <button
             className={styles.primaryButton}
             onClick={() => {
-              Swal.fire("결제 기능은 추후 구현 예정입니다.");
+              goToPayment();
+              // Swal.fire("결제 기능은 추후 구현 예정입니다.");
             }}
           >
             결제하기
