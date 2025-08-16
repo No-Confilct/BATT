@@ -8,6 +8,7 @@ export interface BookingDetail {
   bookingCreatedAt: number; // timestamp로 변경
   performanceDate: string;
   performanceTime: string;
+  performanceScheduleId: number;
   cancellationDeadline: string;
   memberName: string;
   status:
