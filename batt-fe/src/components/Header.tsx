@@ -16,7 +16,7 @@ import { DeleteToken, refreshRemainCoin } from "../lib/api/auth";
 import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
-  const accessToken = localStorage.getItem("accessToken");
+  const accessToken = useAuthStore((state) => state.accessToken);
   const navigate = useNavigate();
   const location = useLocation();
 
