@@ -28,7 +28,7 @@ public class SeatReservationService {
 
   public void validateSeatAvailability(List<Long> seatIds, Long performanceScheduleId) {
     for (Long seatId : seatIds) {
-      if (bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+      if (bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
           seatId, performanceScheduleId, ssafy.batt.domain.booking.BookingStatus.CONFIRMED)) {
         throw new SeatException(SeatErrorCode.SEAT_ALREADY_RESERVED);
       }
