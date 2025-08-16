@@ -79,4 +79,6 @@ dependencies {
     implementation(libs.logging.interceptor)
 
     implementation("androidx.datastore:datastore-preferences:1.1.7")
+
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.9.2")
 }

@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import com.a506.batticket.VerificationActivity
 import com.a506.batticket.databinding.ActivityLoginBinding
 import com.kakao.sdk.auth.model.OAuthToken
@@ -20,13 +21,22 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private lateinit var naverLoginLauncher: ActivityResultLauncher<Intent>
+    private lateinit var memberViewModel: MemberViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initActivity()
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        memberViewModel = ViewModelProvider(this)[MemberViewModel::class.java]
 
+        memberViewModel.jwtToken.observe(this) { token ->
+            if (token != null) {
+                Log.d("token", "저장된 토큰: $token")
+                openVerificationScreen()
+            }
+        }
         // 카카오 로그인 버튼 클릭 시
         binding.kakaoLoginButton.setOnClickListener {
             // (실제로는 카카오 SDK 로그인 로직 호출 후 성공 시 화면 전환)
@@ -53,7 +63,8 @@ class LoginActivity : AppCompatActivity() {
                     val tokenType= NaverIdLoginSDK.getTokenType()
                     val state = NaverIdLoginSDK.getState()
                     Log.d("naver login", "accessToken=$accessToken")
-                    openVerificationScreen()
+                    memberViewModel.getJwtToken("naver", accessToken.toString())
+
                 }
                 RESULT_CANCELED -> {
                     val errorCode = NaverIdLoginSDK.getLastErrorCode().code
@@ -71,7 +82,7 @@ class LoginActivity : AppCompatActivity() {
             }
             else if (token != null) {
                 Log.i("kakao", "로그인 성공 ${token.accessToken}")
-                openVerificationScreen()
+                memberViewModel.getJwtToken("kakao", token.accessToken)
             }
 
         }
@@ -90,7 +101,8 @@ class LoginActivity : AppCompatActivity() {
                     UserApiClient.Companion.instance.loginWithKakaoAccount(context, callback = callback)
                 } else if (token != null) {
                     Log.i(ContentValues.TAG, "카카오톡으로 로그인 성공 ${token.accessToken}")
-                    openVerificationScreen()
+                    memberViewModel.getJwtToken("kakao", token.accessToken)
+
                 }
             }
         } else {

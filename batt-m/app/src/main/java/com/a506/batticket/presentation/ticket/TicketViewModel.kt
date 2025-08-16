@@ -1,6 +1,8 @@
 package com.a506.batticket.presentation.ticket
 
+import android.app.Application
 import android.util.Log
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -14,8 +16,8 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class TicketViewModel : ViewModel() {
-    private val retrofitService = RetrofitService().getRetrofit().create(TicketApiService::class.java)
+class TicketViewModel(application : Application) : AndroidViewModel(application) {
+    private val retrofitService = RetrofitService(application).getRetrofit().create(TicketApiService::class.java)
 
     private val _ticketList = MutableLiveData<List<Booking>>()
     val ticketList: LiveData<List<Booking>> get() = _ticketList
@@ -23,7 +25,7 @@ class TicketViewModel : ViewModel() {
     private val _ticketDetail = MutableLiveData<Performance>()
     val ticketDetail: LiveData<Performance> get() = _ticketDetail
 
-    fun getTicketList(memberId : Int) {
+    fun getTicketList(memberId : Long) {
         retrofitService.getTicketList(memberId).enqueue(object : Callback<TicketListResponseDto> {
             override fun onResponse(
                 p0: Call<TicketListResponseDto?>,

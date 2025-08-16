@@ -5,13 +5,17 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.a506.batticket.R
+import com.a506.batticket.data.datastore.AuthRepository
 import com.a506.batticket.databinding.ActivityTicketDetailBinding
 import com.a506.batticket.presentation.ticket.TicketViewModel
 import com.a506.batticket.domain.model.Performance
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class TicketDetailActivity : AppCompatActivity() {
 
@@ -22,18 +26,19 @@ class TicketDetailActivity : AppCompatActivity() {
     private lateinit var tabLayout: TabLayout
     private lateinit var performanceTitleText: TextView
     private lateinit var performanceInfoText: TextView
-
+    private lateinit var authRepository: AuthRepository
     private var bookingId: Long = 0
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTicketDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        authRepository = AuthRepository(applicationContext)
 
         initViews()
         observeLiveData()
         Log.d("bookingId", bookingId.toString())
-        viewModel.getTicketDetail(1, bookingId)
+        loadTicket()
     }
     
     private fun initViews() {
@@ -49,6 +54,12 @@ class TicketDetailActivity : AppCompatActivity() {
     private fun observeLiveData() {
         viewModel.ticketDetail.observe(this) {
             setupData(it)
+        }
+    }
+    private fun loadTicket() {
+        lifecycleScope.launch {
+            var memberId : Long? = authRepository.userIdFlow.first()
+            viewModel.getTicketDetail(memberId ?: 1, bookingId)
         }
     }
     
