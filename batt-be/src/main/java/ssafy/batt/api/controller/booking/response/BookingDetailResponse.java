@@ -10,8 +10,8 @@ import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import ssafy.batt.domain.booking.Booking;
-import ssafy.batt.domain.booking.PaymentMethod;
 import ssafy.batt.domain.booking.BookingStatus;
+import ssafy.batt.domain.booking.PaymentMethod;
 import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.seat.Grade;
 
@@ -23,6 +23,7 @@ public class BookingDetailResponse {
   private String title;
   private String venueName;
   private String orderId;
+  private Long performanceScheduleId;
 
   private Instant bookingCreatedAt;
 
@@ -56,6 +57,7 @@ public class BookingDetailResponse {
         booking.getPerformanceSchedule().getPerformance().getTitle(),
         booking.getPerformanceSchedule().getPerformance().getVenueName(),
         booking.getOrderId(),
+        booking.getPerformanceSchedule().getId(),
         booking.getCreatedAt(),
         booking.getPerformanceSchedule().getPerformanceDate(),
         booking.getPerformanceSchedule().getPerformanceTime(),
