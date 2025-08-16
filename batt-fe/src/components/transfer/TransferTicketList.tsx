@@ -229,21 +229,7 @@ const TransferTicketList: React.FC = () => {
 
         try {
           console.log("SSE 업데이트 수신:", updated);
-          if (memberId && updated.highestBidderId === memberId) {
-            Swal.fire({
-              icon: "info",
-              text: "현재 최고 입찰자입니다.",
-              timer: 1500,
-              showConfirmButton: false,
-            });
-          } else if (memberId && updated.transferSellerId === memberId) {
-            Swal.fire({
-              icon: "info",
-              text: "현재 이 양도의 판매자입니다.",
-              timer: 1500,
-              showConfirmButton: false,
-            });
-          }
+          // 최고 입찰자 및 양도자 안내는 직접 클릭할 때만 표시하도록 제거
         } catch (e) {
           console.error("SSE 오류", e);
         }
@@ -258,7 +244,7 @@ const TransferTicketList: React.FC = () => {
     return () => {
       es.close();
     };
-  }, [performanceId, isLoadedOnce]);
+  }, [performanceId, isLoadedOnce, memberId]);
 
    const handleOpenModal = (transfer: Transfer) => {
     console.log("양도 티켓 클릭:", transfer);
