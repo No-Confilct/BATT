@@ -7,12 +7,12 @@ import {
   IconButton,
   Breadcrumbs,
   Link,
-  Typography,
+  Button,
 } from "@mui/joy";
 import { useNavigate, useLocation } from "react-router-dom";
 import React, { useState } from "react";
-import { Search } from "@mui/icons-material";
-import { DeleteToken } from "../lib/api/auth";
+import { Cached, Search } from "@mui/icons-material";
+import { DeleteToken, refreshRemainCoin } from "../lib/api/auth";
 import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
@@ -25,6 +25,7 @@ const Header = () => {
   const currentTab = tabMap.indexOf(currentPath);
 
   const [searchInput, setSearchInput] = useState<string>("");
+  const [hovered, setHovered] = useState(false);
 
   const battPoint = useAuthStore((state) => state.coin);
 
@@ -40,6 +41,10 @@ const Header = () => {
   const handleLogout = async () => {
     await DeleteToken();
     navigate("/", { replace: true });
+  };
+
+  const handleRefresh = () => {
+    refreshRemainCoin();
   };
 
   return (
@@ -104,9 +109,33 @@ const Header = () => {
         <Box>
           {accessToken ? (
             <Breadcrumbs separator="" sx={{ "--Breadcrumbs-gap": "10px" }}>
-              <Typography sx={{ color: "#755345" }} level="title-sm">
-                {battPoint.toLocaleString("ko-KR")} BATT
-              </Typography>
+              <Button
+                size="sm"
+                sx={{
+                  bgcolor: "transparent",
+                  color: "#755345",
+                  "&:hover": {
+                    bgcolor: "transparent",
+                  },
+                }}
+                endDecorator={
+                  <Cached
+                    sx={{
+                      color: "#755345",
+                      fontSize: "15px",
+                    }}
+                  />
+                }
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+                onClick={handleRefresh}
+              >
+                <span>
+                  {hovered
+                    ? "새로고침"
+                    : `${battPoint.toLocaleString("ko-KR")} BATT`}
+                </span>
+              </Button>
               <Link color="neutral" level="title-sm" href="/mypage">
                 마이 페이지
               </Link>
