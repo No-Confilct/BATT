@@ -88,7 +88,7 @@ public class BookingService {
       Member seller = memberRepository.findByEmail(transfer.getSeller().getEmail());
       Member highestBidder = memberRepository.findByEmail(highestBid.getBidder().getEmail());
       Booking savedBooking = bookingRepository.save(Booking.createBookingFromTransfer(booking, highestBidder));
-      List<BookingSeat> bookingSeats = savedBooking.getBookingSeats()
+      List<BookingSeat> bookingSeats = booking.getBookingSeats()
           .stream()
           .map(bookingSeat -> BookingSeat.of(
               savedBooking,

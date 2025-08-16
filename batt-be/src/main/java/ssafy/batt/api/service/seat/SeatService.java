@@ -47,7 +47,10 @@ public class SeatService {
     boolean isTransferPending = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
         seatId, performanceScheduleId, BookingStatus.TRANSFER_PENDING);
     
-    if (isConfirmed || isTransferPending || heldByUserId != null) {
+    boolean isTransferred = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+        seatId, performanceScheduleId, BookingStatus.TRANSFERRED);
+    
+    if (isConfirmed || isTransferPending || isTransferred || heldByUserId != null) {
       return false;
     } else {
       return true;
@@ -65,7 +68,10 @@ public class SeatService {
     boolean isTransferPending = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
         seatId, performanceScheduleId, BookingStatus.TRANSFER_PENDING);
     
-    if (isConfirmed || isTransferPending) {
+    boolean isTransferred = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+        seatId, performanceScheduleId, BookingStatus.TRANSFERRED);
+    
+    if (isConfirmed || isTransferPending || isTransferred) {
       return false;
     }
     
