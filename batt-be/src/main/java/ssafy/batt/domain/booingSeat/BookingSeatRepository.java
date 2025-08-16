@@ -10,8 +10,6 @@ import ssafy.batt.domain.booking.BookingStatus;
 public interface BookingSeatRepository extends JpaRepository<BookingSeat, Integer> {
     
     List<BookingSeat> findByBooking(Booking booking);
-    
-    boolean existsBySeatIdAndStatus(Long seatId, BookingSeatStatus status);
-    
-    boolean existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(Long seatId, Long performanceScheduleId, BookingStatus status);
+
+    boolean existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(Long seatId, Long performanceScheduleId, BookingStatus status);
 }

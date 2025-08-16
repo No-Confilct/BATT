@@ -41,13 +41,16 @@ public class SeatService {
 
   private boolean determineAvailability(Long seatId, Long performanceScheduleId, Long heldByUserId) {
 
-    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
         seatId, performanceScheduleId, BookingStatus.CONFIRMED);
     
-    boolean isTransferPending = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+    boolean isTransferPending = bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
         seatId, performanceScheduleId, BookingStatus.TRANSFER_PENDING);
     
-    if (isConfirmed || isTransferPending || heldByUserId != null) {
+    boolean isTransferred = bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
+        seatId, performanceScheduleId, BookingStatus.TRANSFERRED);
+    
+    if (isConfirmed || isTransferPending || isTransferred || heldByUserId != null) {
       return false;
     } else {
       return true;
@@ -59,13 +62,16 @@ public class SeatService {
     Seat seat = seatRepository.findById(seatId)
         .orElseThrow(() -> new SeatException(SeatErrorCode.SEAT_NOT_FOUND));
     
-    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+    boolean isConfirmed = bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
         seatId, performanceScheduleId, BookingStatus.CONFIRMED);
     
-    boolean isTransferPending = bookingSeatRepository.existsBySeatIdAndBooking_PerformanceScheduleIdAndBooking_Status(
+    boolean isTransferPending = bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
         seatId, performanceScheduleId, BookingStatus.TRANSFER_PENDING);
     
-    if (isConfirmed || isTransferPending) {
+    boolean isTransferred = bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
+        seatId, performanceScheduleId, BookingStatus.TRANSFERRED);
+    
+    if (isConfirmed || isTransferPending || isTransferred) {
       return false;
     }
     
