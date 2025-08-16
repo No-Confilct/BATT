@@ -42,7 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:text="총 3매"
+            android:text="총 매"
             android:textColor="@color/ticket_text_secondary"
             android:textSize="14sp" />
 

@@ -9,4 +9,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class MobileJwtResponse {
   private String token;
+  private Long memberId;
 }

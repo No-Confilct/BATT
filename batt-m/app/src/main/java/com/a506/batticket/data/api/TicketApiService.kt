@@ -9,7 +9,7 @@ import retrofit2.http.Query
 interface TicketApiService {
     @GET("/api/v1/bookings")
     fun getTicketList(
-        @Query("memberId") memberId: Int,
+        @Query("memberId") memberId: Long,
     ): Call<TicketListResponseDto>
 
     @GET("/api/v1/bookings")

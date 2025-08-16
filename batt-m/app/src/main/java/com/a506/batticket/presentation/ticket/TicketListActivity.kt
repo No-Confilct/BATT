@@ -2,15 +2,20 @@ package com.a506.batticket.presentation.ticket
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.a506.batticket.R
+import com.a506.batticket.data.datastore.AuthRepository
 import com.a506.batticket.databinding.ActivityTicketListBinding
 import com.a506.batticket.presentation.ticket.TicketViewModel
 import com.a506.batticket.domain.model.Booking
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class TicketListActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTicketListBinding
@@ -18,15 +23,18 @@ class TicketListActivity : AppCompatActivity() {
     private lateinit var ticketRecyclerView: RecyclerView
     private lateinit var emptyView: View
     private lateinit var ticketCountText: TextView
+    private lateinit var authRepository : AuthRepository
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTicketListBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        
+
+        authRepository = AuthRepository(applicationContext)
+
         initViews()
         observeLiveData()
-        ticketViewModel.getTicketList(1)
+        loadTickets()
     }
     
     private fun initViews() {
@@ -39,6 +47,14 @@ class TicketListActivity : AppCompatActivity() {
     private fun observeLiveData() {
         ticketViewModel.ticketList.observe(this) {
             updateUI(it)
+        }
+    }
+
+    private fun loadTickets() {
+        lifecycleScope.launch {
+            var memberId : Long? = authRepository.userIdFlow.first()
+            Log.d("member id", memberId.toString())
+            ticketViewModel.getTicketList(memberId ?: 1)
         }
     }
     

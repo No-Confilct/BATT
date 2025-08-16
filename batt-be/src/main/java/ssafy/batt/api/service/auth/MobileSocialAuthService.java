@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import ssafy.batt.api.controller.token.response.MobileJwtResponse;
 import ssafy.batt.api.service.auth.info.KakaoUserInfo;
 import ssafy.batt.api.service.auth.info.SocialUserInfo;
 import ssafy.batt.api.service.member.MemberService;
@@ -34,8 +35,9 @@ public class MobileSocialAuthService {
     private final NaverApiService naverApiService;
     private final JwtTokenProvider jwtTokenProvider;
     private final MemberService memberService;
+    private final MemberRepository memberRepository;
 
-    public String mobileSocialLogin(String provider, String accessToken) {
+    public MobileJwtResponse mobileSocialLogin(String provider, String accessToken) {
         SocialUserInfo userInfo;
         if ("kakao".equalsIgnoreCase(provider)) {
             userInfo = kakaoApiService.getKakaoUserInfoFromAccessToken(accessToken);
@@ -51,7 +53,9 @@ public class MobileSocialAuthService {
             accountContext, null, accountContext.getAuthorities()
         );
         AuthToken authToken = jwtTokenProvider.createToken(authentication, ACCESS);
-        return authToken.token();
+      //        Member member = memberRepository.findById(accountContext.getMemberId())
+//            .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
+        return new MobileJwtResponse(authToken.token(), member.getId());
     }
 
 }
