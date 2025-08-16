@@ -107,7 +107,7 @@
 ### 2. 좌석 임시 점유 시스템의 Redis 활용
 
 - SeatRedisService 구현: Redis를 활용한 좌석 임시 점유 관리
-- TTL 설정: Duration.ofMinutes(1)로 1분간 임시 점유 유지
+- TTL 설정: Duration.ofMinutes(10)로 10분간 임시 점유 유지
 - Redis와 DB 연계: determineAvailability()에서 Redis 점유 상태와 DB 예약 상태 통합 검증
 
 ### 3. 복잡한 좌석 가용성 판단 로직
