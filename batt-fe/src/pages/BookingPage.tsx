@@ -26,6 +26,7 @@ export default function BookingPage() {
   const [searchParams] = useSearchParams();
   const step = searchParams.get("step") || "seat";
   const bookingInfo: BookingInfo = {
+    bookingId: null,
     selectedSeats: [],
     date: "2023-10-01",
     time: "19:00",
