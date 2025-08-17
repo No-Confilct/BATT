@@ -61,6 +61,7 @@ export function PaymentSuccessPage() {
           orderId: orderId,
           amount: amount,
           paymentKey: paymentKey,
+          bookingId: bookingData.bookingId
         };
         const response = await axios.post<paymentResponseData>(
           "/api/v1/payments/success",

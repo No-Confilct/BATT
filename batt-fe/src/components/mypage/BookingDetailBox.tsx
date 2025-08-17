@@ -313,6 +313,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   };
 
   const info : BookingInfo = {
+    bookingId: bookingId,
     performance: booking.title,
     date: booking.performanceDate,
     time: booking.performanceTime,
