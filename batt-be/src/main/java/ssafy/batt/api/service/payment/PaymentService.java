@@ -1,6 +1,11 @@
 package ssafy.batt.api.service.payment;
 
 import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
+import static ssafy.batt.common.exception.member.MemberErrorCode.MEMBER_NOT_FOUND;
+import static ssafy.batt.common.exception.payment.PaymentErrorCode.PAYMENT_ALREADY_CANCELLED;
+import static ssafy.batt.common.exception.payment.PaymentErrorCode.PAYMENT_CONFIRMATION_FAILED;
+import static ssafy.batt.common.exception.payment.PaymentErrorCode.PAYMENT_NOT_FOUND;
+import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
 import static ssafy.batt.domain.booking.BookingStatus.CONFIRMED;
 import static ssafy.batt.domain.payment.Method.TOSS;
 
@@ -15,9 +20,7 @@ import ssafy.batt.api.controller.payment.request.PaymentSuccessRequest;
 import ssafy.batt.api.controller.payment.response.PaymentCancelResponse;
 import ssafy.batt.api.controller.payment.response.PaymentSuccessResponse;
 import ssafy.batt.common.exception.booking.BookingException;
-import ssafy.batt.common.exception.member.MemberErrorCode;
 import ssafy.batt.common.exception.member.MemberException;
-import ssafy.batt.common.exception.payment.PaymentErrorCode;
 import ssafy.batt.common.exception.payment.PaymentException;
 import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleErrorCode;
 import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleException;
@@ -75,36 +78,65 @@ public class PaymentService {
     );
 
     if (!paymentConfirmed) {
-      throw new PaymentException(PaymentErrorCode.PAYMENT_CONFIRMATION_FAILED);
+      throw new PaymentException(PAYMENT_CONFIRMATION_FAILED);
     }
 
     seatReservationService.validateSeatAvailability(request.seatIds(), request.performanceScheduleId());
 
     Member member = memberRepository.findById(request.userId())
-        .orElseThrow(() -> new MemberException(MemberErrorCode.MEMBER_NOT_FOUND));
+        .orElseThrow(() -> new MemberException(MEMBER_NOT_FOUND));
 
     PerformanceSchedule performanceSchedule = performanceScheduleRepository.findById(request.performanceScheduleId())
         .orElseThrow(() -> new PerformanceScheduleException(PerformanceScheduleErrorCode.PERFORMANCE_SCHEDULE_NOT_FOUND));
 
-
     Booking booking = createBooking(request, member, performanceSchedule);
-    Booking savedBooking = bookingRepository.save(booking);
+    bookingRepository.save(booking);
 
-    Payment payment = createPayment(request, savedBooking);
+    Payment payment = createPayment(request, booking);
     paymentRepository.save(payment);
 
-    seatReservationService.reserveSeats(request, savedBooking);
+    seatReservationService.reserveSeats(request, booking);
 
-    List<String> bookingNumbers = savedBooking.getBookingSeats().stream()
+    List<String> bookingNumbers = booking.getBookingSeats().stream()
         .map(BookingSeat::getBookingNumber)
         .toList();
 
     log.info("결제 성공 처리 완료 - orderId: {}, bookingNumbers: {}", request.orderId(), bookingNumbers);
 
     return new PaymentSuccessResponse(
-        savedBooking.getId(),
+        booking.getId(),
         request.orderId(),
         bookingNumbers,
+        Status.COMPLETED
+    );
+  }
+
+  public PaymentSuccessResponse processAfterTransferPaymentSuccess(PaymentSuccessRequest request) {
+
+    Booking bidderBooking = bookingRepository.findById(request.bookingId())
+        .orElseThrow(() -> new BookingException(BOOKING_NOT_FOUND));
+    bidderBooking.updateBookingStatus(CONFIRMED);
+    bidderBooking.updateBookingOrderId();
+    Booking savedBooking = bookingRepository.save(bidderBooking);
+
+    List<BookingSeat> existingBookingSeats = bookingSeatRepository.findByBooking(bidderBooking);
+    for (BookingSeat bookingSeat : existingBookingSeats) {
+      String newBookingNumber = formattingReservationId();
+      bookingSeat.updateBookingNumber(newBookingNumber);
+    }
+    bookingSeatRepository.saveAll(existingBookingSeats);
+
+    Payment newPayment = createPayment(request, savedBooking);
+    paymentRepository.save(newPayment);
+
+    List<String> newBookingNumbers = bidderBooking.getBookingSeats().stream()
+        .map(BookingSeat::getBookingNumber)
+        .toList();
+
+    return new PaymentSuccessResponse(
+        bidderBooking.getId(),
+        bidderBooking.getOrderId(),
+        newBookingNumbers,
         Status.COMPLETED
     );
   }
@@ -134,7 +166,6 @@ public class PaymentService {
     return payment;
   }
 
-
   @Transactional
   public PaymentCancelResponse cancelPayment(PaymentCancelRequest request) {
 
@@ -142,10 +173,10 @@ public class PaymentService {
         .orElseThrow(() -> new BookingException(BOOKING_NOT_FOUND));
 
     Payment payment = paymentRepository.findByBooking(booking)
-        .orElseThrow(() -> new PaymentException(PaymentErrorCode.PAYMENT_NOT_FOUND));
+        .orElseThrow(() -> new PaymentException(PAYMENT_NOT_FOUND));
 
     if (payment.isCancelled()) {
-      throw new PaymentException(PaymentErrorCode.PAYMENT_ALREADY_CANCELLED);
+      throw new PaymentException(PAYMENT_ALREADY_CANCELLED);
     }
 
     int cancellationFee = refundService.processRefund(payment, request.getCancelAmount(), request.getCancelReason());
@@ -160,5 +191,4 @@ public class PaymentService {
 
     return new PaymentCancelResponse(request.getBookingId(), "결제가 성공적으로 취소되었습니다");
   }
-
 }
