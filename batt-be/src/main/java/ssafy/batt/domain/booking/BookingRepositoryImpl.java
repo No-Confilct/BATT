@@ -57,7 +57,7 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
         .innerJoin(booking.performanceSchedule.performance, performance).fetchJoin()
         .leftJoin(booking.bookingSeats).fetchJoin()
         .where(booking.member.id.eq(memberId)
-            .and(booking.performanceSchedule.performanceDate.between(now(), now().plusDays(3))))
+            .and(booking.performanceSchedule.performanceDate.between(now(), now().plusDays(20))))
         .orderBy(
             booking.performanceSchedule.performanceDate.asc(),
             booking.performanceSchedule.performanceTime.asc()
