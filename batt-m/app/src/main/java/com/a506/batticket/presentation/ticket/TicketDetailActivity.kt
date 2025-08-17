@@ -3,6 +3,8 @@ package com.a506.batticket.presentation.ticket
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
+import android.view.Window
+import android.view.WindowManager
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -34,6 +36,11 @@ class TicketDetailActivity : AppCompatActivity() {
         binding = ActivityTicketDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
         authRepository = AuthRepository(applicationContext)
+
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE
+        )
 
         initViews()
         observeLiveData()
