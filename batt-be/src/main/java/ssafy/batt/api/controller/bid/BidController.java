@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.controller.bid.request.BidCreateRequest;
+import ssafy.batt.api.controller.coin.response.RemainCoinResponse;
 import ssafy.batt.api.service.bid.BidService;
 import ssafy.batt.api.service.bid.request.BidCreateServiceRequest;
 import ssafy.batt.domain.member.Member;
@@ -23,12 +24,12 @@ public class BidController {
 
   @PostMapping("/api/v1/transfers/{transferId}/bids")
   @PreAuthorize("hasRole('USER')")
-  public ResponseEntity<HttpStatus> createdBid(
+  public ResponseEntity<RemainCoinResponse> createdBid(
       Member member,
       @RequestBody BidCreateRequest request,
       @PathVariable Long transferId
   ) {
-    bidService.createBid(BidCreateServiceRequest.from(request), member, transferId);
-    return ResponseEntity.status(OK).build();
+    RemainCoinResponse remainCoinResponse = bidService.createBid(BidCreateServiceRequest.from(request), member, transferId);
+    return ResponseEntity.status(OK).body(remainCoinResponse);
   }
 }

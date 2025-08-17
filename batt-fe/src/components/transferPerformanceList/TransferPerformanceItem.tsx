@@ -90,7 +90,7 @@ const TransferPerformanceItem: React.FC<Props> = ({ performanceInfo }) => {
           }}
           level="title-md"
         >
-          {performanceInfo.venueName}
+          멀티 아트센터 역삼
         </Typography>
         <Typography level="body-md">{dateRange}</Typography>
       </Box>

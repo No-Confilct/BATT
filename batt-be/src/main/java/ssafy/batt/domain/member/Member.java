@@ -61,8 +61,6 @@ public class Member extends BaseEntity {
 
   private Integer coinBalance = 0;
 
-  private Integer availableCoin = 0;
-
   private Boolean isActive = true;
 
   private Instant deletedAt;
@@ -112,7 +110,7 @@ public class Member extends BaseEntity {
   }
 
   public void updateCoinBalance(int amount) {
-    if (amount < 0) {
+    if (this.coinBalance + amount < 0) {
       throw new CoinException(COIN_INSUFFICIENT);
     }
     this.coinBalance += amount;

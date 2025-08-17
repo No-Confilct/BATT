@@ -4,6 +4,7 @@ import java.util.List;
 
 public record PaymentSuccessRequest(
     Long userId,
+    Long bookingId,
     Long performanceScheduleId,
     int seatCount,
     List<Long> seatIds,

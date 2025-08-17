@@ -2,7 +2,7 @@ package ssafy.batt.domain.seat;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
-import static ssafy.batt.domain.seat.Status.AVAILABLE;
+import static ssafy.batt.domain.seat.SeatStatus.AVAILABLE;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -49,7 +49,7 @@ public class Seat extends BaseEntity {
   private Integer y;
 
   @Enumerated(STRING)
-  private Status status = AVAILABLE;
+  private SeatStatus status = AVAILABLE;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "performance_schedule_id", nullable = false)
@@ -59,11 +59,11 @@ public class Seat extends BaseEntity {
   private final List<BookingSeat> bookingSeats = new ArrayList<>();
 
   public void reserve() {
-    this.status = Status.RESERVED;
+    this.status = SeatStatus.RESERVED;
   }
   
   public void release() {
-    this.status = Status.AVAILABLE;
+    this.status = SeatStatus.AVAILABLE;
   }
 
   public String generateFormattingSeatNumber() {

@@ -5,6 +5,12 @@ export interface BookingList {
   performanceDate: string;
   seatCount: number;
   venueName: string;
-  status: string;
-  bookingCreatedAt: number; // timestamp로 변경
+  status:
+    | "PENDING"
+    | "CONFIRMED"
+    | "TRANSFER_PENDING"
+    | "USER_CANCELLED"
+    | "TRANSFER_FAILED_AUTO_CANCELLED"
+    | "TRANSFERRED";
+  bookingCreatedAt: number;
 }

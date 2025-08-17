@@ -58,6 +58,10 @@ services:
       HOST_ALLOWED_ORIGINS: ${HOST_ALLOWED_ORIGINS}
       HOST_FRONTEND: ${HOST_FRONTEND}
 
+      # 쿠키 설정 추가
+      COOKIE_DOMAIN_DOCKER: ${COOKIE_DOMAIN_DOCKER}
+      COOKIE_SECURE_MODE_DOCKER: ${COOKIE_SECURE_MODE_DOCKER}
+
     depends_on:
       - redis
     networks:
@@ -80,6 +84,8 @@ services:
       # SSL 인증서 마운트
       - /home/ubuntu/ssl/certbot/conf:/etc/letsencrypt:ro
       - /home/ubuntu/ssl/certbot/www:/var/www/certbot:ro
+      - /home/ubuntu/img:/home/ubuntu/img:ro
+      
     depends_on:
       - backend
       - certbot

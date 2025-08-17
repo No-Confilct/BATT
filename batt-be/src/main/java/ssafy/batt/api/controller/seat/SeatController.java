@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import ssafy.batt.api.controller.seat.request.SeatHoldRequest;
+import ssafy.batt.api.controller.seat.request.SeatReleaseRequest;
 import ssafy.batt.api.controller.seat.response.SeatHoldResponse;
+import ssafy.batt.api.controller.seat.response.SeatReleaseResponse;
 import ssafy.batt.api.controller.seat.response.SeatResponse;
 import ssafy.batt.api.service.seat.SeatService;
 
@@ -25,7 +27,7 @@ public class SeatController {
   @GetMapping("/performance-schedules/{performanceScheduleId}/seats")
   public ResponseEntity<List<SeatResponse>> getSeats(
       @PathVariable Long performanceScheduleId) {
-    
+
     List<SeatResponse> seats = seatService.getSeatsByPerformanceScheduleId(performanceScheduleId);
     return ResponseEntity.ok().body(seats);
   }
@@ -36,9 +38,19 @@ public class SeatController {
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
       @RequestBody SeatHoldRequest request) {
-    
-    SeatHoldResponse response = seatService.holdSeats(request.getSeatIds(), memberId);
+
+    SeatHoldResponse response = seatService.holdSeats(request.getSeatIds(), performanceScheduleId, memberId);
     return ResponseEntity.ok().body(response);
   }
 
+  @PostMapping("/performance-schedules/{performanceScheduleId}/seats/release/{memberId}")
+  @PreAuthorize("hasRole('USER')")
+  public ResponseEntity<SeatReleaseResponse> releaseSeats(
+      @PathVariable Long performanceScheduleId,
+      @PathVariable Long memberId,
+      @RequestBody SeatReleaseRequest request) {
+
+    SeatReleaseResponse response = seatService.releaseSeatHolds(request.getSeatIds(), performanceScheduleId, memberId);
+    return ResponseEntity.ok().body(response);
+  }
 }

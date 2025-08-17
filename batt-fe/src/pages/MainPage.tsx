@@ -16,6 +16,11 @@ const settings = {
   speed: 500,
   slidesToShow: 1,
   slidesToScroll: 1,
+  autoplay: true,
+  autoplaySpeed: 10000,
+  pauseOnHover: false,
+  pauseOnFocus: false,
+  arrows: false,
 };
 
 type imageInfo = {
@@ -64,7 +69,7 @@ const MainPage = () => {
       setIsLoading(true);
       try {
         const response = await apiClient.get(
-          `/api/v1/performances?sort=${sortType}&page=${currentPage}&limit=${pageLimit}`,
+          `/api/v1/performances?sort=${sortType}&page=${currentPage}&limit=${pageLimit}&status=OPEN&status=SCHEDULE`,
         );
         setTotalPages(response.data.pageInfo.totalPages);
         setPerformances(response.data.performances);
@@ -83,6 +88,7 @@ const MainPage = () => {
 
   const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
     setSearchParams({ sort: sortType, page: value.toString() });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -124,7 +130,13 @@ const MainPage = () => {
       ) : (
         <MainPerformanceList performances={performances} />
       )}
-      <Pagination count={totalPages} page={page} onChange={handlePageChange} />
+      {performances.length > 0 && (
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={handlePageChange}
+        />
+      )}
     </Box>
   );
 };

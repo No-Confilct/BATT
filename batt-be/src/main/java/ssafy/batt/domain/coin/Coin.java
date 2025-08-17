@@ -2,8 +2,8 @@ package ssafy.batt.domain.coin;
 
 import static jakarta.persistence.EnumType.STRING;
 import static jakarta.persistence.GenerationType.IDENTITY;
-import static lombok.AccessLevel.PROTECTED;
 import static ssafy.batt.domain.coin.TransactionType.BID_SUCCESS;
+import static lombok.AccessLevel.PROTECTED;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Enumerated;
@@ -54,7 +54,7 @@ public class Coin extends BaseEntity {
       amount = -amount;
     }
     member.updateCoinBalance(amount);
-    return new Coin(member, amount, member.getCoinBalance() + amount, transactionType, description);
+    return new Coin(member, amount, member.getCoinBalance(), transactionType, description);
   }
 
   public static int calculateTransferRewardPoint(int highestBidPoint) {

@@ -9,6 +9,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public class SeatHoldResponse {
 
+  private Long performanceScheduleId;
   private List<Long> heldSeatIds;
   private List<Long> failedSeatIds;
   private Instant holdExpiresAt;

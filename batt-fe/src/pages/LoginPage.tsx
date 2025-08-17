@@ -1,6 +1,6 @@
 import { Box, Button, Typography, Link } from "@mui/joy";
 
-const baseURL = import.meta.env.VITE_API_URL;
+const baseURL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 const LoginPage = () => {
   const handleKakaoLogin = async () => {
@@ -78,7 +78,7 @@ const LoginPage = () => {
             }}
           >
             <img
-              src="/src/assets/images/logo_kakao_20.svg"
+              src="/images/logo_kakao_20.svg"
               style={{ position: "absolute", left: 0 }}
             />
             카카오로 시작하기
@@ -101,7 +101,7 @@ const LoginPage = () => {
             }}
           >
             <img
-              src="/src/assets/images/logo_naver_20.svg"
+              src="/images/logo_naver_20.svg"
               style={{ position: "absolute", left: 0 }}
             />
             네이버로 시작하기

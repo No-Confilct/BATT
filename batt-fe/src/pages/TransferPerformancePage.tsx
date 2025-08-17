@@ -27,10 +27,6 @@ const TransferPerformancePage = () => {
 
   useEffect(() => {
     const currentPage = parseInt(searchParams.get("page") || "1");
-
-    console.log(page);
-    console.log(sortType);
-
     const fetchData = async () => {
       setIsLoading(true);
       try {
@@ -55,6 +51,7 @@ const TransferPerformancePage = () => {
 
   const handlePageChange = (_: React.ChangeEvent<unknown>, value: number) => {
     setSearchParams({ sort: sortType, page: value.toString() });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -72,12 +69,18 @@ const TransferPerformancePage = () => {
     >
       <SortSelector setSortType={handleSortChange} currentSort={sortType} />
 
-      {isLoading && performances.length !== 0 ? (
+      {isLoading ? (
         <p>공연 목록을 불러오는 중입니다</p>
       ) : (
         <TransferPerformanceList performances={performances} />
       )}
-      <Pagination count={totalPages} page={page} onChange={handlePageChange} />
+      {performances.length > 0 && (
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={handlePageChange}
+        />
+      )}
     </Box>
   );
 };

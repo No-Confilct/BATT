@@ -7,4 +7,6 @@ export interface Transfer {
   performanceDate?: string;
   performanceTime?: string;
   transferEndDateTime: number;
+  highestBidderId?: number;
+  transferSellerId?: number;
 }

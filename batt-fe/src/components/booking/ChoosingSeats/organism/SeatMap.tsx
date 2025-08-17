@@ -16,8 +16,7 @@ interface Props {
 export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
   const [scale, setScale] = useState(1);
   const toggle = (seat: Seat) => {
-    console.log("토글 호출");
-    if (selectedSeats.length > 4) {
+    if (selectedSeats.length >= 4) {
       alert("좌석은 최대 4개까지 선택할 수 있습니다.");
       return;
     }
@@ -57,7 +56,7 @@ export default function SeatMap({ seats, selectedSeats, setInfo }: Props) {
               <SeatItem
                 key={seat.id}
                 id={seat.id}
-                isAvailable={seat.status === "AVAILABLE" ? true : false}
+                isAvailable={seat.status}
                 x={Number(seat.x) + 5}
                 y={Number(seat.y) + 5}
                 seatGrade={seat.seat.grade}

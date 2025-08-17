@@ -128,8 +128,8 @@ const MyPageHome = () => {
         />
 
         <MypageBox
-          title="코인 내역"
-          description="BATT 코인의 내역을 확인할 수 있습니다."
+          title="BATT 내역"
+          description="자사 포인트인 BATT의 내역을 확인할 수 있습니다."
           linkTo="/mypage/coin"
           icon={<CoinIcon />}
         />

@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_URL: string;
+  readonly VITE_NAVER_MAP_CLIENT_ID: string;
 }
 
 interface ImportMeta {
@@ -33,6 +34,11 @@ declare module "*.jpeg" {
 }
 
 declare module "*.gif" {
+  const value: string;
+  export default value;
+}
+
+declare module "*.svg" {
   const value: string;
   export default value;
 }

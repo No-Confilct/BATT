@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {  useNavigate, useSearchParams } from "react-router-dom";
 import style from "../styles/Payment.module.css";
 import apiClient from "../lib/axios";
 import type { BookingInfo } from "../types/BookingInfo";
 import type { User } from "../types/User";
+import { Button } from "@mui/joy";
 
 interface paymentResponseData {
-  bookingId: Number;
+  bookingId: number;
   orderID: string;
   bookingNumber: string[];
   paymentStatus: string;
@@ -60,6 +61,7 @@ export function PaymentSuccessPage() {
           orderId: orderId,
           amount: amount,
           paymentKey: paymentKey,
+          bookingId: bookingData.bookingId
         };
         const response = await axios.post<paymentResponseData>(
           "/api/v1/payments/success",
@@ -159,10 +161,16 @@ export function PaymentSuccessPage() {
             </div>
           </div>
           <div className={style["p-grid-col"]}>
-            <Link to="/">
+            <Button onClick={() => navigate("/")}>
+              메인 페이지로 
+            </Button>
+            <Button onClick={() => navigate(`../mypage/bookings/${responseData?.bookingId || ""}`)}>
+              예매 내역 확인
+            </Button>
+            {/* <Link to="/">
               <button className="button p-grid-col5">메인 페이지로</button>
-              {/* TODO: 공연 상세페이지로 이동 */}
-            </Link>
+              {/* TODO: 공연 상세페이지로 이동 
+            </Link> 
             <Link to={`../mypage/bookings/${responseData?.bookingId || ""}`}>
               <button
                 className="button p-grid-col5"
@@ -170,7 +178,7 @@ export function PaymentSuccessPage() {
               >
                 예매내역 확인
               </button>
-            </Link>
+            </Link>*/}
           </div>
         </div>
       )}

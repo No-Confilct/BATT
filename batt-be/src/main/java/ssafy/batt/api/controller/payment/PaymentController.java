@@ -23,7 +23,9 @@ public class PaymentController {
 
   @PostMapping("/success")
   public ResponseEntity<PaymentSuccessResponse> processPaymentSuccess(@RequestBody PaymentSuccessRequest request) {
-    PaymentSuccessResponse response = paymentService.processPaymentSuccess(request);
+    PaymentSuccessResponse response = request.bookingId() == null ?
+        paymentService.processPaymentSuccess(request) :
+        paymentService.processAfterTransferPaymentSuccess(request);
     return ResponseEntity.ok().body(response);
   }
 

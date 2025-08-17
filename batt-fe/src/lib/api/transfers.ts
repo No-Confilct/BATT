@@ -57,7 +57,7 @@ export function openTransfersSSE(
       type: event.type,
       data: event.data,
       lastEventId: event.lastEventId,
-      origin: event.origin
+      origin: event.origin,
     });
     try {
       const payload: Transfer = JSON.parse(event.data);
@@ -73,7 +73,7 @@ export function openTransfersSSE(
       type: event.type,
       data: event.data,
       lastEventId: event.lastEventId,
-      origin: event.origin
+      origin: event.origin,
     });
     try {
       const payload: Transfer = JSON.parse(event.data);
@@ -91,19 +91,29 @@ export interface BidRequest {
   coin: number;
 }
 
-export interface BidResponse {
+export type BidResponse = Partial<Transfer> & {
   remainCoin?: number;
-}
+};
 
 export async function createBid(
   transferId: number,
   bidData: BidRequest,
 ): Promise<BidResponse> {
-  const response = await apiClient.post(`/api/v1/transfers/${transferId}/bids`, bidData);
-  
-  if (response.data && response.data.remainCoin !== undefined) {
-    useAuthStore.getState().setCoin(response.data.remainCoin);
-  }
-  
-  return response.data;
+  const response = await apiClient.post(
+    `/api/v1/transfers/${transferId}/bids`,
+    bidData,
+  );
+
+  console.log(response.data);
+
+  const data: BidResponse = response.data;
+  const remainCoin = data.remainCoin;
+  console.log("data", data);
+  console.log("remainCoin", remainCoin);
+  if(remainCoin) {
+
+    useAuthStore.getState().setCoin(remainCoin);
+    }
+
+  return data;
 }

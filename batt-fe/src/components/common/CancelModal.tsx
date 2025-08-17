@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./Modal.module.css";
 import Modal from "./Modal";
+import Swal from "sweetalert2";
 
 interface CancelModalProps {
   isOpen: boolean;
@@ -26,6 +27,7 @@ const CancelModal: React.FC<CancelModalProps> = ({
   isLoading = false,
 }) => {
   const [cancelReason, setCancelReason] = useState("");
+  const [showFeeInfo, setShowFeeInfo] = useState(false);
 
   const getDaysUntilPerformance = () => {
     const today = new Date();
@@ -37,10 +39,10 @@ const CancelModal: React.FC<CancelModalProps> = ({
 
   const isBookingToday = () => {
     if (!bookingCreatedAt) return false;
-    
+
     const today = new Date();
     let bookingDate;
-    
+
     // bookingCreatedAt이 초 단위인지 밀리초 단위인지 확인
     if (bookingCreatedAt < 10000000000) {
       // 초 단위라면 밀리초로 변환
@@ -49,15 +51,21 @@ const CancelModal: React.FC<CancelModalProps> = ({
       // 이미 밀리초 단위
       bookingDate = new Date(bookingCreatedAt);
     }
-    
+
     // 날짜만 비교 (시간 제외)
-    const todayStr = today.getFullYear() + '-' + 
-                    String(today.getMonth() + 1).padStart(2, '0') + '-' + 
-                    String(today.getDate()).padStart(2, '0');
-    const bookingStr = bookingDate.getFullYear() + '-' + 
-                      String(bookingDate.getMonth() + 1).padStart(2, '0') + '-' + 
-                      String(bookingDate.getDate()).padStart(2, '0');
-    
+    const todayStr =
+      today.getFullYear() +
+      "-" +
+      String(today.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(today.getDate()).padStart(2, "0");
+    const bookingStr =
+      bookingDate.getFullYear() +
+      "-" +
+      String(bookingDate.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(bookingDate.getDate()).padStart(2, "0");
+
     return todayStr === bookingStr;
   };
 
@@ -85,7 +93,7 @@ const CancelModal: React.FC<CancelModalProps> = ({
         <h2 className={styles.modalTitle}>예매 취소</h2>
 
         <div className={styles.bookingInfo}>
-          <h3>취소할 예매 정보</h3>
+          <h3>티켓 정보</h3>
           <div className={styles.infoGrid}>
             <span>공연명</span>
             <span>{bookingInfo.title}</span>
@@ -101,24 +109,6 @@ const CancelModal: React.FC<CancelModalProps> = ({
         </div>
 
         <div className={styles.warningSection}>
-          <h3>취소 수수료 안내</h3>
-          <div className={styles.feeInfo}>
-            <p>
-              • 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료
-            </p>
-            <p>
-              • 공연 7-6일 전: <strong>10%</strong> 수수료
-            </p>
-            <p>
-              • 공연 5-4일 전: <strong>20%</strong> 수수료
-            </p>
-            <p>
-              • 공연 3-1일 전: <strong>30%</strong> 수수료
-            </p>
-            <p>
-              • 공연 당일: <strong>취소 불가</strong>
-            </p>
-          </div>
 
           {feePercentage === -1 ? (
             <div className={styles.currentFee} style={{ color: "red" }}>
@@ -126,11 +116,48 @@ const CancelModal: React.FC<CancelModalProps> = ({
             </div>
           ) : (
             <div className={styles.currentFee}>
-              {isBookingToday() ? (
-                <p>현재 취소 수수료: <strong>0%</strong> <span style={{ color: '#2196F3' }}>(예매 당일 무료)</span></p>
-              ) : (
-                <p>현재 취소 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)</p>
-              )}
+              <div className={styles.currentFeeRow}>
+                {isBookingToday() ? (
+                  <p>현재 취소 수수료: <strong>0%</strong></p>
+                ) : (
+                  <p>현재 취소 수수료: <strong>{feePercentage}%</strong> (공연까지 {daysUntil}일)</p>
+                )}
+                <div className={styles.tooltipWrapper}>
+                  <button
+                    type="button"
+                    aria-expanded={showFeeInfo}
+                    aria-label="수수료 안내 열기/닫기"
+                    className={styles.infoButton}
+                    onClick={() => setShowFeeInfo((prev) => !prev)}
+                  >
+                    i
+                  </button>
+                  {showFeeInfo && (
+                    <div className={styles.tooltipBubble} role="dialog">
+                      <div className={styles.tooltipTitle}>취소 수수료 안내</div>
+                      <div className={styles.tooltipBody}>
+                        <div className={styles.feeInfo}>
+                          <p>
+                            • 예매 당일 및 공연 8일 전까지: <strong>0%</strong> 수수료
+                          </p>
+                          <p>
+                            • 공연 7-6일 전: <strong>10%</strong> 수수료
+                          </p>
+                          <p>
+                            • 공연 5-4일 전: <strong>20%</strong> 수수료
+                          </p>
+                          <p>
+                            • 공연 3-1일 전: <strong>30%</strong> 수수료
+                          </p>
+                          <p>
+                            • 공연 당일: <strong>취소 불가</strong>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
               <p>수수료: {feeAmount.toLocaleString()}원</p>
               <p>
                 <strong>
@@ -154,7 +181,9 @@ const CancelModal: React.FC<CancelModalProps> = ({
             onChange={(e) => setCancelReason(e.target.value)}
             placeholder="취소 사유를 입력해주세요"
             rows={3}
+            maxLength={100}
           />
+          <div className={styles.charCount}>{cancelReason.length} / 100</div>
         </div>
 
         <div className={styles.confirmSection}>
@@ -172,11 +201,17 @@ const CancelModal: React.FC<CancelModalProps> = ({
           <button
             onClick={() => {
               if (feePercentage === -1) {
-                alert("공연 당일에는 취소가 불가합니다.");
+                Swal.fire({
+                  icon: "error",
+                  text: "공연 당일에는 취소가 불가합니다.",
+                });
                 return;
               }
               if (!cancelReason.trim()) {
-                alert("취소 사유를 입력해주세요.");
+                Swal.fire({
+                  icon: "error",
+                  text: "취소 사유를 입력해주세요.",
+                });
                 return;
               }
               onConfirm(cancelReason);

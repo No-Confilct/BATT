@@ -19,6 +19,11 @@ import StarRating from "../common/StarRating";
 import TransferModal from "../common/TransferModal";
 import CancelModal from "../common/CancelModal";
 import { useAuthStore } from "../../stores/authStore";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
+import type { BookingInfo } from "../../types/BookingInfo";
+import type { User } from "../../types/User";
+import { fetchUserInfo } from "../../lib/api/members";
 
 interface BookingDetailBoxProps {
   bookingId: number;
@@ -32,6 +37,8 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const { memberId } = useAuthStore();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  
 
   const formatDateTime = (timestamp: number | null | undefined): string => {
     if (!timestamp) return "-";
@@ -47,11 +54,22 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
         return "-";
       }
 
-      const dateStr = date.toISOString().split("T")[0];
-      const timeStr = date.toTimeString().split(" ")[0];
-      const [hours, minutes] = timeStr.split(":");
-
-      return `${dateStr} ${hours}:${minutes}`;
+      const formatter = new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      const parts = formatter
+        .formatToParts(date)
+        .reduce<Record<string, string>>((acc, p: Intl.DateTimeFormatPart) => {
+          acc[p.type] = p.value;
+          return acc;
+        }, {});
+      return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
     } catch {
       return "-";
     }
@@ -70,6 +88,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     enabled: !!memberId,
   });
+    const {
+      data: userInfo,
+      isLoading: isUserLoading,
+      isError: isUserError,
+    } = useQuery<User, Error>({
+      queryKey: ["userInfo", memberId],
+      queryFn: () => {
+        if (!memberId) throw new Error("사용자 정보가 없습니다.");
+        return fetchUserInfo(memberId);
+      },
+      enabled: !!memberId,
+    });
 
   // 리뷰 정보 조회 (booking 데이터가 로드된 후에 실행)
   const { data: reviewData } = useQuery({
@@ -103,13 +133,15 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       });
     },
     onSuccess: (data) => {
-      alert("리뷰가 작성되었습니다.");
-      
-      // 코인 정보 업데이트
+      Swal.fire({
+        icon: "success",
+        text: "리뷰가 작성되었습니다.",
+      });
+
       if (data && data.remainCoin !== undefined) {
         useAuthStore.getState().setCoin(data.remainCoin);
       }
-      
+
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
         queryKey: ["reviewInfo", memberId, bookingId],
@@ -117,7 +149,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("리뷰 작성 실패:", error);
-      alert("리뷰 작성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "리뷰 작성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -130,8 +165,11 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
       });
     },
     onSuccess: () => {
-      alert("리뷰가 수정되었습니다.");
-      
+      Swal.fire({
+        icon: "success",
+        text: "리뷰가 수정되었습니다.",
+      });
+
       // 리뷰 정보 새로고침
       queryClient.invalidateQueries({
         queryKey: ["reviewInfo", memberId, bookingId],
@@ -139,7 +177,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("리뷰 수정 실패:", error);
-      alert("리뷰 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "리뷰 수정 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -147,7 +188,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     mutationFn: (cancelReason: string) =>
       cancelBooking(bookingId, cancelReason, booking?.totalAmount || 0),
     onSuccess: async () => {
-      alert("예매가 취소되었습니다.");
+      Swal.fire({
+        icon: "success",
+        text: "예매가 취소되었습니다.",
+      });
       setIsCancelModalOpen(false);
 
       await queryClient.invalidateQueries({
@@ -161,7 +205,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("예매 취소 실패:", error);
-      alert("예매 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "예매 취소 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
@@ -169,7 +216,10 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     mutationFn: (transferEndDateTime: number) =>
       createTransfer(bookingId, { transferEndDateTime }),
     onSuccess: async () => {
-      alert("양도 신청이 완료되었습니다.");
+      Swal.fire({
+        icon: "success",
+        text: "양도 신청이 완료되었습니다.",
+      });
       setIsTransferModalOpen(false);
       await queryClient.invalidateQueries({
         queryKey: ["bookingDetail", memberId, bookingId],
@@ -181,15 +231,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     },
     onError: (error) => {
       console.error("양도 신청 실패:", error);
-      alert("양도 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "양도 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      });
     },
   });
 
-  if (isLoading) {
+  if (isLoading || isUserLoading) {
     return <div>로딩 중...</div>;
   }
 
-  if (isError) {
+  if (isError || isUserError) {
     return <div>에러: {error?.message}</div>;
   }
 
@@ -219,14 +272,18 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case "CANCELLED":
-        return "취소";
+      case "PENDING":
+        return "결제 대기 중";
       case "CONFIRMED":
         return "예매 완료";
+      case "TRANSFER_PENDING":
+        return "양도 진행 중";
+      case "USER_CANCELLED":
+        return "취소";
+      case "TRANSFER_FAILED_AUTO_CANCELLED":
+        return "양도 실패";
       case "TRANSFERRED":
-        return "양도";
-      case "TRANSFER_SUCCESS":
-        return "양도 성공";
+        return "양도 완료";
       default:
         return status;
     }
@@ -234,11 +291,17 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
 
   const handleReviewSubmit = () => {
     if (!reviewContent.trim()) {
-      alert("리뷰 내용을 입력해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "리뷰 내용을 입력해주세요.",
+      });
       return;
     }
     if (rating === 0) {
-      alert("별점을 선택해주세요.");
+      Swal.fire({
+        icon: "error",
+        text: "별점을 선택해주세요.",
+      });
       return;
     }
 
@@ -247,6 +310,21 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
     } else {
       createReviewMutation.mutate();
     }
+  };
+
+  const info : BookingInfo = {
+    bookingId: bookingId,
+    performance: booking.title,
+    date: booking.performanceDate,
+    time: booking.performanceTime,
+    theater: booking.venueName,
+    selectedSeats: booking.seatDetails,
+    price: booking.totalAmount,
+    scheduleId: booking.performanceScheduleId
+  }
+
+  const goToPayment = function () {
+    navigate("/payment", { state: { bookingData: info, userInfo: userInfo } });
   };
 
   return (
@@ -331,11 +409,12 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             </button>
           </>
         )}
-        {booking.status === "TRANSFER_SUCCESS" && (
+        {booking.status === "PENDING" && (
           <button
             className={styles.primaryButton}
             onClick={() => {
-              alert("결제 기능은 추후 구현 예정입니다.");
+              goToPayment();
+              // Swal.fire("결제 기능은 추후 구현 예정입니다.");
             }}
           >
             결제하기
@@ -349,6 +428,7 @@ const BookingDetailBox: React.FC<BookingDetailBoxProps> = ({ bookingId }) => {
             <textarea
               className={styles.reviewTextarea}
               value={reviewContent}
+              maxLength={150}
               onChange={(e) => setReviewContent(e.target.value)}
               placeholder={
                 reviewData?.reviewInfo.hasReviewed

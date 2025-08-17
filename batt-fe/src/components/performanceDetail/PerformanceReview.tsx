@@ -10,6 +10,41 @@ interface PerformanceReviewProps {
   performanceId: number;
 }
 
+const formatDateTime = (timestamp: number | null | undefined): string => {
+  if (!timestamp) return "-";
+
+  try {
+    let timestampMs = timestamp;
+    if (timestamp < 10000000000) {
+      timestampMs = timestamp * 1000;
+    }
+
+    const date = new Date(timestampMs);
+    if (isNaN(date.getTime())) {
+      return "-";
+    }
+
+    const formatter = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    const parts = formatter
+      .formatToParts(date)
+      .reduce<Record<string, string>>((acc, p: Intl.DateTimeFormatPart) => {
+        acc[p.type] = p.value;
+        return acc;
+      }, {});
+    return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+  } catch {
+    return "-";
+  }
+};
+
 const PerformanceReview: React.FC<PerformanceReviewProps> = ({
   performanceId,
 }) => {
@@ -82,8 +117,8 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
         특히 티켓 매매 및 양도의 글은 발견 즉시 임의 삭제되며 전화번호, 이메일
         등의 개인정보는 악용될 우려가 있으므로 게시를 삼가 주시기 바랍니다.{" "}
         <br />
-        사전 경고에도 불구하고 불량 게시물을 계속적으로 게재한 게시자의 경우 NOL
-        티켓 게시판 작성 권한이 제한됩니다.
+        사전 경고에도 불구하고 불량 게시물을 계속적으로 게재한 게시자의 경우
+        BATT 티켓 게시판 작성 권한이 제한됩니다.
       </p>
 
       <div className={styles.ratingSection}>
@@ -118,7 +153,8 @@ const PerformanceReview: React.FC<PerformanceReviewProps> = ({
                     <StarRating rating={review.rating} readOnly={true} />
                   </div>
                   <div className={styles.reviewMeta}>
-                    <span>{maskedEmail}</span> | <span>{review.createdAt}</span>
+                    <span>{maskedEmail}</span> |{" "}
+                    <span>{formatDateTime(review.createdAt)}</span>
                   </div>
                 </div>
                 <p className={styles.reviewContent}>{review.content}</p>

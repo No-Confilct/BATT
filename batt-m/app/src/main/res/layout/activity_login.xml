@@ -7,7 +7,7 @@
     android:gravity="center"
     android:padding="40dp"
     android:background="@color/white"
-    tools:context=".LoginActivity">
+    tools:context=".presentation.login.LoginActivity">
 
     <!-- 상단 여백 -->
     <View
@@ -34,7 +34,7 @@
         android:src="@drawable/batt" />
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/NaverLoginButton"
+        android:id="@+id/naver_login_button"
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:background="@drawable/btn_naver_background"

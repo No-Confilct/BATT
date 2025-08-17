@@ -7,12 +7,12 @@ import {
   IconButton,
   Breadcrumbs,
   Link,
-  Typography,
+  Button,
 } from "@mui/joy";
 import { useNavigate, useLocation } from "react-router-dom";
 import React, { useState } from "react";
-import { Search } from "@mui/icons-material";
-import { DeleteToken } from "../lib/api/auth";
+import { Cached, Search } from "@mui/icons-material";
+import { DeleteToken, refreshRemainCoin } from "../lib/api/auth";
 import { useAuthStore } from "../stores/authStore";
 
 const Header = () => {
@@ -25,6 +25,7 @@ const Header = () => {
   const currentTab = tabMap.indexOf(currentPath);
 
   const [searchInput, setSearchInput] = useState<string>("");
+  const [hovered, setHovered] = useState(false);
 
   const battPoint = useAuthStore((state) => state.coin);
 
@@ -42,6 +43,10 @@ const Header = () => {
     navigate("/", { replace: true });
   };
 
+  const handleRefresh = () => {
+    refreshRemainCoin();
+  };
+
   return (
     <Box
       sx={{
@@ -49,10 +54,12 @@ const Header = () => {
         maxWidth: "1440px",
         mx: "auto",
         display: "flex",
+        position: "relative",
         flexDirection: "column",
         alignItems: "center",
         justifySelf: "center",
         p: 0,
+        marginTop: "10px",
       }}
     >
       <Box
@@ -68,7 +75,7 @@ const Header = () => {
       >
         <Box onClick={() => navigate("/")}>
           <img src="/images/Logo.png" alt="BATT 캐릭터" height="40px" />
-          <img src="/images/Logo(BATT).png" alt="BATT 로고 " height="40px" />
+          <img src="/images/Logo(BATT).png" alt="BATT 로고 " height="30px" />
         </Box>
         <Box
           sx={{
@@ -102,9 +109,33 @@ const Header = () => {
         <Box>
           {accessToken ? (
             <Breadcrumbs separator="" sx={{ "--Breadcrumbs-gap": "10px" }}>
-              <Typography sx={{ color: "#755345" }} level="title-sm">
-                {battPoint.toLocaleString("ko-KR")} BATT
-              </Typography>
+              <Button
+                size="sm"
+                sx={{
+                  bgcolor: "transparent",
+                  color: "#755345",
+                  "&:hover": {
+                    bgcolor: "transparent",
+                  },
+                }}
+                endDecorator={
+                  <Cached
+                    sx={{
+                      color: "#755345",
+                      fontSize: "15px",
+                    }}
+                  />
+                }
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+                onClick={handleRefresh}
+              >
+                <span>
+                  {hovered
+                    ? "새로고침"
+                    : `${battPoint.toLocaleString("ko-KR")} BATT`}
+                </span>
+              </Button>
               <Link color="neutral" level="title-sm" href="/mypage">
                 마이 페이지
               </Link>

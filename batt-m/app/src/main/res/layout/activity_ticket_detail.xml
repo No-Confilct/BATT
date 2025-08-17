@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/ticket_background"
-    tools:context=".TicketDetailActivity">
+    tools:context=".presentation.ticket.TicketDetailActivity">
 
     <!-- 상단 헤더 -->
     <LinearLayout
@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="뮤지컬 라이온킹"
+            android:text=""
             android:textColor="@color/ticket_text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
@@ -33,7 +33,7 @@
             android:id="@+id/performanceInfoText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="2024.12.25 (수) 19:30 | 샤롯데씨어터"
+            android:text=""
             android:textColor="@color/ticket_text_secondary"
             android:textSize="16sp" />
 

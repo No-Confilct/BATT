@@ -10,6 +10,7 @@ interface Props {
   selectedSeats: Seat[];
   setInfo: React.Dispatch<React.SetStateAction<BookingInfo>>;
   onClick: () => void;
+  handlePrevBtn: () => void;
 }
 
 export default function ChoosingSeats({
@@ -17,6 +18,7 @@ export default function ChoosingSeats({
   selectedSeats,
   setInfo,
   onClick,
+  handlePrevBtn,
 }: Props) {
   return (
     <Grid container spacing={1}>
@@ -58,6 +60,7 @@ export default function ChoosingSeats({
             });
           }}
           onClick={onClick}
+          handlePrevBtn={handlePrevBtn}
         />
       </Grid>
     </Grid>

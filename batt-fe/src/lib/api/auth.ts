@@ -37,3 +37,15 @@ export const getAccessToken = (): boolean => {
 
   return true;
 };
+
+// remainCoin 새로고침.
+export const refreshRemainCoin = async () => {
+  try {
+    const response = await apiClient.get("/api/v1/coins/refresh");
+    useAuthStore.getState().setCoin(response.data.remainCoin);
+    return true;
+  } catch (error) {
+    console.log("batt 갱신 중 오류 발생:", error);
+    return false;
+  }
+};
