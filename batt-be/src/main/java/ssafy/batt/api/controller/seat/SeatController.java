@@ -4,7 +4,6 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,7 +27,7 @@ public class SeatController {
   @GetMapping("/performance-schedules/{performanceScheduleId}/seats")
   public ResponseEntity<List<SeatResponse>> getSeats(
       @PathVariable Long performanceScheduleId) {
-    
+
     List<SeatResponse> seats = seatService.getSeatsByPerformanceScheduleId(performanceScheduleId);
     return ResponseEntity.ok().body(seats);
   }
@@ -39,20 +38,19 @@ public class SeatController {
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
       @RequestBody SeatHoldRequest request) {
-    
+
     SeatHoldResponse response = seatService.holdSeats(request.getSeatIds(), performanceScheduleId, memberId);
     return ResponseEntity.ok().body(response);
   }
 
   @PostMapping("/performance-schedules/{performanceScheduleId}/seats/release/{memberId}")
-//  @PreAuthorize("hasRole('USER')")
+  @PreAuthorize("hasRole('USER')")
   public ResponseEntity<SeatReleaseResponse> releaseSeats(
       @PathVariable Long performanceScheduleId,
       @PathVariable Long memberId,
       @RequestBody SeatReleaseRequest request) {
-    
+
     SeatReleaseResponse response = seatService.releaseSeatHolds(request.getSeatIds(), performanceScheduleId, memberId);
     return ResponseEntity.ok().body(response);
   }
-
 }
