@@ -1,9 +1,11 @@
 package ssafy.batt.api.service.payment;
 
+import static ssafy.batt.common.exception.booking.BookingErrorCode.BOOKING_NOT_FOUND;
 import static ssafy.batt.domain.booking.BookingStatus.CONFIRMED;
 import static ssafy.batt.domain.payment.Method.TOSS;
 
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -12,6 +14,13 @@ import ssafy.batt.api.controller.payment.request.PaymentCancelRequest;
 import ssafy.batt.api.controller.payment.request.PaymentSuccessRequest;
 import ssafy.batt.api.controller.payment.response.PaymentCancelResponse;
 import ssafy.batt.api.controller.payment.response.PaymentSuccessResponse;
+import ssafy.batt.common.exception.booking.BookingException;
+import ssafy.batt.common.exception.member.MemberErrorCode;
+import ssafy.batt.common.exception.member.MemberException;
+import ssafy.batt.common.exception.payment.PaymentErrorCode;
+import ssafy.batt.common.exception.payment.PaymentException;
+import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleErrorCode;
+import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleException;
 import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booingSeat.BookingSeatRepository;
 import ssafy.batt.domain.booking.Booking;
@@ -21,17 +30,9 @@ import ssafy.batt.domain.member.Member;
 import ssafy.batt.domain.member.MemberRepository;
 import ssafy.batt.domain.payment.Payment;
 import ssafy.batt.domain.payment.PaymentRepository;
+import ssafy.batt.domain.payment.Status;
 import ssafy.batt.domain.schedule.PerformanceSchedule;
 import ssafy.batt.domain.schedule.PerformanceScheduleRepository;
-import ssafy.batt.common.exception.payment.PaymentException;
-import ssafy.batt.common.exception.booking.BookingErrorCode;
-import ssafy.batt.common.exception.booking.BookingException;
-import ssafy.batt.common.exception.member.MemberErrorCode;
-import ssafy.batt.common.exception.member.MemberException;
-import ssafy.batt.common.exception.payment.PaymentErrorCode;
-import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleErrorCode;
-import ssafy.batt.common.exception.performanceSchedule.PerformanceScheduleException;
-import ssafy.batt.domain.payment.Status;
 
 @Slf4j
 @Service
@@ -47,11 +48,10 @@ public class PaymentService {
   private final SeatReservationService seatReservationService;
   private final RefundService refundService;
 
-
   @Transactional
   public PaymentSuccessResponse processPaymentSuccess(PaymentSuccessRequest request) {
 
-    java.util.Optional<Payment> existingPayment = paymentRepository.findByPaymentKey(request.paymentKey());
+    Optional<Payment> existingPayment = paymentRepository.findByPaymentKey(request.paymentKey());
     if (existingPayment.isPresent()) {
       log.info("이미 처리된 결제 - paymentKey: {}", request.paymentKey());
       Booking existingBooking = existingPayment.get().getBooking();
@@ -59,7 +59,7 @@ public class PaymentService {
           .stream()
           .map(BookingSeat::getBookingNumber)
           .toList();
-      
+
       return new PaymentSuccessResponse(
           existingBooking.getId(),
           existingBooking.getOrderId(),
@@ -69,11 +69,11 @@ public class PaymentService {
     }
 
     boolean paymentConfirmed = tossPaymentClient.confirmPayment(
-        request.paymentKey(), 
-        request.orderId(), 
+        request.paymentKey(),
+        request.orderId(),
         request.amount()
     );
-    
+
     if (!paymentConfirmed) {
       throw new PaymentException(PaymentErrorCode.PAYMENT_CONFIRMATION_FAILED);
     }
@@ -82,32 +82,33 @@ public class PaymentService {
 
     Member member = memberRepository.findById(request.userId())
         .orElseThrow(() -> new MemberException(MemberErrorCode.MEMBER_NOT_FOUND));
-    
+
     PerformanceSchedule performanceSchedule = performanceScheduleRepository.findById(request.performanceScheduleId())
         .orElseThrow(() -> new PerformanceScheduleException(PerformanceScheduleErrorCode.PERFORMANCE_SCHEDULE_NOT_FOUND));
 
-    Booking booking = createBooking(request, member, performanceSchedule);
-    bookingRepository.save(booking);
 
-    Payment payment = createPayment(request, booking);
+    Booking booking = createBooking(request, member, performanceSchedule);
+    Booking savedBooking = bookingRepository.save(booking);
+
+    Payment payment = createPayment(request, savedBooking);
     paymentRepository.save(payment);
 
-    seatReservationService.reserveSeats(request, booking);
+    seatReservationService.reserveSeats(request, savedBooking);
 
-    List<String> bookingNumbers = booking.getBookingSeats().stream()
+    List<String> bookingNumbers = savedBooking.getBookingSeats().stream()
         .map(BookingSeat::getBookingNumber)
         .toList();
-    
+
     log.info("결제 성공 처리 완료 - orderId: {}, bookingNumbers: {}", request.orderId(), bookingNumbers);
-    
+
     return new PaymentSuccessResponse(
-        booking.getId(),
+        savedBooking.getId(),
         request.orderId(),
         bookingNumbers,
         Status.COMPLETED
     );
   }
-  
+
   private Booking createBooking(PaymentSuccessRequest request, Member member, PerformanceSchedule performanceSchedule) {
     Booking booking = new Booking(
         request.orderId(),
@@ -121,7 +122,7 @@ public class PaymentService {
     booking.updateBookingStatus(CONFIRMED);
     return booking;
   }
-  
+
   private Payment createPayment(PaymentSuccessRequest request, Booking booking) {
     Payment payment = new Payment(
         booking,
@@ -132,13 +133,13 @@ public class PaymentService {
     payment.completePayment();
     return payment;
   }
-  
+
 
   @Transactional
   public PaymentCancelResponse cancelPayment(PaymentCancelRequest request) {
 
     Booking booking = bookingRepository.findById(request.getBookingId())
-        .orElseThrow(() -> new BookingException(BookingErrorCode.BOOKING_NOT_FOUND));
+        .orElseThrow(() -> new BookingException(BOOKING_NOT_FOUND));
 
     Payment payment = paymentRepository.findByBooking(booking)
         .orElseThrow(() -> new PaymentException(PaymentErrorCode.PAYMENT_NOT_FOUND));

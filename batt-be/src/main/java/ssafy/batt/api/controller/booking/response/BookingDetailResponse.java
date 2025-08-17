@@ -45,6 +45,7 @@ public class BookingDetailResponse {
   @AllArgsConstructor(access = PRIVATE)
   public static class SeatDetail {
 
+    private Long seatId;
     private int price;
     private Grade grade;
     private String seatNumber;
@@ -69,6 +70,7 @@ public class BookingDetailResponse {
         booking.getSeatCount(),
         booking.getBookingSeats().stream()
             .map(seat -> new SeatDetail(
+                seat.getId(),
                 seat.getPrice(),
                 seat.getSeat().getGrade(),
                 seat.getSeat().generateFormattingSeatNumber(),
