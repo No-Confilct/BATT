@@ -94,6 +94,10 @@ public class Booking extends BaseEntity {
     this.performanceSchedule = performanceSchedule;
   }
 
+  public void updateBookingOrderId() {
+    this.orderId = formattingReservationId();
+  }
+
   public void updateBookingStatus(BookingStatus updateStatus) {
     this.status = updateStatus;
   }

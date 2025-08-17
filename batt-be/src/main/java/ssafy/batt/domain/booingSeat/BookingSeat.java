@@ -57,6 +57,10 @@ public class BookingSeat extends BaseEntity {
     this.status = BookingSeatStatus.CANCELLED;
   }
 
+  public void updateBookingNumber(String bookingNumber) {
+    this.bookingNumber = bookingNumber;
+  }
+
   public static BookingSeat of(Booking booking, Seat seat, Integer price) {
     return new BookingSeat(booking, seat, formattingReservationId(), price);
   }

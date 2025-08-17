@@ -1,22 +1,22 @@
 package ssafy.batt.api.service.payment;
 
-import static ssafy.batt.common.snowflake.Snowflake.*;
+import static ssafy.batt.common.exception.seat.SeatErrorCode.SEAT_ALREADY_RESERVED;
+import static ssafy.batt.common.exception.seat.SeatErrorCode.SEAT_NOT_FOUND;
+import static ssafy.batt.common.snowflake.Snowflake.formattingReservationId;
+import static ssafy.batt.domain.booking.BookingStatus.CONFIRMED;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ssafy.batt.api.controller.payment.request.PaymentSuccessRequest;
-import ssafy.batt.common.exception.seat.SeatErrorCode;
 import ssafy.batt.common.exception.seat.SeatException;
 import ssafy.batt.domain.booingSeat.BookingSeat;
 import ssafy.batt.domain.booingSeat.BookingSeatRepository;
-import ssafy.batt.domain.booingSeat.BookingSeatStatus;
 import ssafy.batt.domain.booking.Booking;
 import ssafy.batt.domain.seat.Seat;
 import ssafy.batt.domain.seat.SeatRepository;
-
-import java.util.List;
 
 @Slf4j
 @Service
@@ -26,11 +26,11 @@ public class SeatReservationService {
   private final SeatRepository seatRepository;
   private final BookingSeatRepository bookingSeatRepository;
 
-  public void validateSeatAvailability(List<Long> seatIds, Long performanceScheduleId) {
+  public void validateSeatAvailability(List<Long> seatIds, Long performanceScheduleId) throws SeatException {
     for (Long seatId : seatIds) {
       if (bookingSeatRepository.existsBySeatIdAndBookingPerformanceScheduleIdAndBookingStatus(
-          seatId, performanceScheduleId, ssafy.batt.domain.booking.BookingStatus.CONFIRMED)) {
-        throw new SeatException(SeatErrorCode.SEAT_ALREADY_RESERVED);
+          seatId, performanceScheduleId, CONFIRMED)) {
+        throw new SeatException(SEAT_ALREADY_RESERVED);
       }
     }
     log.info("좌석 예약 가능 확인 완료 - seatIds: {}, performanceScheduleId: {}", seatIds, performanceScheduleId);
@@ -41,7 +41,7 @@ public class SeatReservationService {
     List<Seat> seats = seatRepository.findAllById(request.seatIds());
 
     if (seats.size() != request.seatIds().size()) {
-      throw new SeatException(SeatErrorCode.SEAT_NOT_FOUND);
+      throw new SeatException(SEAT_NOT_FOUND);
     }
 
     for (Seat seat : seats) {
