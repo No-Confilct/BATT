@@ -1,6 +1,7 @@
 package ssafy.batt.domain.booking;
 
 import static java.time.LocalDate.now;
+import static ssafy.batt.domain.booking.BookingStatus.CONFIRMED;
 import static ssafy.batt.domain.booking.QBooking.booking;
 import static ssafy.batt.domain.performance.QPerformance.performance;
 import static ssafy.batt.domain.schedule.QPerformanceSchedule.performanceSchedule;
@@ -57,7 +58,9 @@ public class BookingRepositoryImpl implements BookingRepositoryCustom {
         .innerJoin(booking.performanceSchedule.performance, performance).fetchJoin()
         .leftJoin(booking.bookingSeats).fetchJoin()
         .where(booking.member.id.eq(memberId)
-            .and(booking.performanceSchedule.performanceDate.between(now(), now().plusDays(20))))
+            .and(booking.performanceSchedule.performanceDate.between(now(), now().plusDays(20))
+                .and(booking.status.eq(CONFIRMED))
+        ))
         .orderBy(
             booking.performanceSchedule.performanceDate.asc(),
             booking.performanceSchedule.performanceTime.asc()
