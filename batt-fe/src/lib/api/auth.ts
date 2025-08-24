@@ -25,14 +25,15 @@ export const AccessTokenIssue = async () => {
 export const DeleteToken = async () => {
   const response = await apiClient.post("/api/v1/members/logout");
   if (response.status === 200) {
-    useAuthStore.getState().clearAccessToken();
+    useAuthStore.getState().clearAuth();
+    sessionStorage.removeItem("auth");
     console.log("로그아웃, 엑세스 토큰 삭제");
   }
 };
 
 // 헤더에 엑세스 토큰이 있으면 true, 없으면 false를 반환하는 함수.
 export const getAccessToken = (): boolean => {
-  const accessToken = localStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
   if (!accessToken) return false;
 
   return true;
