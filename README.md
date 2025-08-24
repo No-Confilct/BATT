@@ -37,12 +37,15 @@
 - Back-end : Spring Boot, Spring Data JPA, Querydsl, PostgreSQL, Redis
 - 버전 및 이슈관리 : Gitlab, Jira
 - 협업 툴 : Discord, Notion
-- 서비스 배포 환경 : AWS EC2, AWS RDS, Docker, Nginx, Jenkins CI/CD
+- 서비스 배포 환경 : AWS EC2, Docker, Nginx, Jenkins CI/CD
 - 디자인: [Figma](https://www.figma.com/design/pZKd7c4FbVKbZ53znpoWzA/A506?node-id=2-2&p=f&t=dClHtF36TljvKVul-0)
 
 <br>
 
 ## 2. 채택한 개발 기술과 브랜치 전략
+
+![img](./img/batt_tech_stack.png)
+
 
 <br>
 
@@ -80,6 +83,14 @@
 <br>
 
 ### 😃 김서원
+
+#### 담당 역할 : 인프라
+
+- GitLab Webhook - Jenkins CI/CD 파이프라인 구축
+- Docker Compose 기반 멀티 서비스 환경 구성
+- Nginx Reverse Proxy + SSL 인증서 적용
+- PostgreSQL/Redis 환경 관리
+
 
 <br>
 
@@ -235,3 +246,17 @@
 <br>
 
 ### 😃 김서원
+
+이번 프로젝트에서는 익숙하지 않은 인프라 파트에 도전하며 Jenkins 기반 CI/CD 파이프라인 구축과 SSL 적용 등 실무적인 경험을 많이 쌓을 수 있었습니다.
+
+인프라 담당으로서 느낀 점은, 단순한 서버 설정을 넘어서 형상관리 도구 활용, 팀 기술 스택 전반에 대한 이해, 그리고 프로젝트 구조에 대한 명확한 파악이 필수적이라는 것이었습니다.
+
+인프라 구축 과정을 꼼꼼히 문서화하려다보니 초반에는 작업 속도가 더뎌보여 기록의 필요성에 대해 고민하기도 했습니다.
+
+하지만 이후 동일 작업 재진행, 포팅 메뉴얼 작성 등에 큰 도움이 되며 기록의 중요성을 다시 한 번 체감했습니다.
+
+협업 측면에서는, 유능한 팀장님을 만나 Jira를 통한 프로젝트 관리와 팀 컨벤션의 체계적인 적용 등을 배우며 개발 과정에서의 협업 문화를 깊이 이해할 수 있었습니다.
+
+No-Conflict라는 팀명처럼, 서로 배려하고 부족한 부분도 이해해주고 격려해주는 분위기 덕분에 프로젝트를 잘 마무리할 수 있었다고 생각합니다.
+
+좋은 팀원들을 만나게 되어서, 그리고 인프라 담당으로 6인 규모의 프로젝트에서 배포 경험을 쌓을 수 있어서 감사했습니다.
