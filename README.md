@@ -42,8 +42,12 @@
 
 <br>
 
-## 2. 채택한 개발 기술과 브랜치 전략
+## 2. 시스템 아키텍처 및 사용한 기술 스택
 
+### 시스템 아키텍처 
+![img](./img/batt_system_architecture.png)
+
+### 기술 스택 
 ![img](./img/batt_tech_stack.png)
 
 
