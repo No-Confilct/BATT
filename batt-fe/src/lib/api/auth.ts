@@ -33,7 +33,7 @@ export const DeleteToken = async () => {
 
 // 헤더에 엑세스 토큰이 있으면 true, 없으면 false를 반환하는 함수.
 export const getAccessToken = (): boolean => {
-  const accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = useAuthStore.getState().accessToken;
   if (!accessToken) return false;
 
   return true;

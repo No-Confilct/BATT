@@ -10,6 +10,16 @@ import "slick-carousel/slick/slick-theme.css";
 import { Pagination } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 
+// interface AuthState {
+//   state: {
+//     accessToken: string;
+//     memberId: number;
+//     coin: number;
+//   };
+//   version: number;
+// }
+
+
 const settings = {
   dots: true,
   infinite: true,
@@ -54,6 +64,17 @@ const images: imageInfo[] = [
 const pageLimit = 12;
 
 const MainPage = () => {
+
+  // const authString = sessionStorage.getItem("auth");
+
+  // if (authString) {
+  //   const authObj: AuthState = JSON.parse(authString);
+
+    // console.log(authObj.state.accessToken); // string
+    // console.log(authObj.state.memberId);    // number
+    // console.log(authObj.state.coin);        // number
+  // }
+
   const [searchParams, setSearchParams] = useSearchParams();
   const page = parseInt(searchParams.get("page") || "1", 10);
   const sortType = searchParams.get("sort") || "rating_desc";
