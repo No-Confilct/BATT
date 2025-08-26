@@ -37,10 +37,10 @@ class TicketDetailActivity : AppCompatActivity() {
         setContentView(binding.root)
         authRepository = AuthRepository(applicationContext)
 
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE
-        )
+//        window.setFlags(
+//            WindowManager.LayoutParams.FLAG_SECURE,
+//            WindowManager.LayoutParams.FLAG_SECURE
+//        )
 
         initViews()
         observeLiveData()

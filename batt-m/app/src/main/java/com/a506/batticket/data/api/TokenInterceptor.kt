@@ -13,6 +13,12 @@ class TokenInterceptor (
         return runBlocking {
             val accessToken : String? = authRepository.jwtTokenFlow.first()
             val originalRequest = chain.request()
+
+            val url = originalRequest.url.encodedPath
+            if (url.startsWith("/api/v1/token/mobile-login")) {
+                return@runBlocking chain.proceed(originalRequest)
+            }
+
             val newRequest = if (accessToken != null) {
                 originalRequest.newBuilder()
                     .header("Authorization", "Bearer $accessToken")
