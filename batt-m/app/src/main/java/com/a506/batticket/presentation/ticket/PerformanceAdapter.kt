@@ -47,7 +47,7 @@ class PerformanceAdapter(
 //        }
 
         binding.performanceTitleText.text = performance.title
-        binding.ticketCountBadge.text = "${itemCount}매"
+//        binding.ticketCountBadge.text = "${itemCount}매"
         binding.performanceDateTimeText.text = performance.showDateTime
         binding.performanceVenueText.text = performance.venueName
         binding.root.setOnClickListener {
