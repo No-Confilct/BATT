@@ -28,7 +28,7 @@ class RetrofitService(private val context: Context) {
             .build()
 
         retrofit = Retrofit.Builder()
-            .baseUrl("http://192.168.16.9:8080/")
+            .baseUrl("https://i13a506.p.ssafy.io/")
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
