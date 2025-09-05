@@ -56,4 +56,13 @@ public class SeatRedisService {
     return HOLD_DURATION;
   }
 
+  public void clearAllSeatHoldsForPerformance(Long performanceScheduleId) {
+    String pattern = SEAT_HOLD_PREFIX + performanceScheduleId + ":*";
+    Set<String> keys = redisTemplate.keys(pattern);
+    
+    if (keys != null && !keys.isEmpty()) {
+      redisTemplate.delete(keys);
+    }
+  }
+
 }
